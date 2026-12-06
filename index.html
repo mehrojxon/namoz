@@ -2001,6 +2001,9 @@ nav{box-shadow:0 14px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)}
 
 html.shl body{overflow:hidden}
 .sheet .box,.sheet #abody,.sheet #ndbody{overscroll-behavior:contain}
+#scr{display:inline-flex;align-items:center;height:36px;padding:3px;border-radius:999px;border:1px solid rgba(240,201,105,.55);background:rgba(3,24,22,.55);box-shadow:inset 0 0 0 1px rgba(255,255,255,.04)}
+#scr button{height:100%;margin:0;padding:0 13px;border:0;border-radius:999px;background:none;color:#bfe0da;font:600 13.5px system-ui;letter-spacing:0;min-height:0;width:auto}
+#scr button.on{background:linear-gradient(180deg,#e9c973,#b98d2c);color:#1a1405;box-shadow:0 1px 0 rgba(255,255,255,.25) inset}
 /* namoz vaqtlari admin */
 
 #abody .nv-sec{font:600 12px system-ui;letter-spacing:.14em;text-transform:uppercase;color:#8fc9c0;margin:24px 4px 10px;display:flex;justify-content:space-between;align-items:baseline}
@@ -3267,7 +3270,7 @@ if(k0!=="zumrad"&&X.ok(k0))X.set(k0,true);
 <div id="prt"></div>
 <div id="upd" role="status"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.2L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.2L20 15"/></svg><span><b>Ilovaga yangilanish keldi</b><span id="updv">Yangi versiya tayyor</span></span><button id="updb" type="button">Yangilash</button><button id="updx" type="button" aria-label="Yopish">×</button></div>
 <main>
-<div class="top"><h1 id="ttl">Jannat sari</h1><div class="acts"><button id="bell" class="ib" aria-label="Bildirishnoma" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button></div></div>
+<div class="top"><h1 id="ttl">Jannat sari</h1><div id="scr" role="group" aria-label="Yozuv"><button type="button" data-s="l" class="on" aria-pressed="true">Lotin</button><button type="button" data-s="c" aria-pressed="false">Кирилл</button></div><div class="acts"><button id="bell" class="ib" aria-label="Bildirishnoma" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button></div></div>
 <div id="sbar"><button id="sback" aria-label="Orqaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span id="stt"></span></div>
 <section class="tab on" id="t0">
   <div class="lrow"><span class="hr-loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><i class="rgn">Qashqadaryo viloyati</i><s class="dm"></s><i class="hln" aria-hidden="true"><b></b></i></span><span class="dch"><span id="hdate"></span><i class="hln" aria-hidden="true"><b></b></i></span></div>
@@ -7750,7 +7753,7 @@ function planBuild(){
       const q=String(T[k]||"").split(":"),h=+q[0],m=+q[1];if(q.length<2||isNaN(h)||isNaN(m))continue;
       const mm=h*60+m+(+UA[k]||0),ms=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),0,mm-300-o);
       if(ms<now-120000)continue;
-      out.push({t:new Date(ms).toISOString(),ti:o?BLN[k]+" vaqtiga "+o+" daqiqa qoldi":BLN[k]+" vaqti",bo:EL.name+" · "+fT(mm),f:fT(mm-o)});
+      out.push({t:new Date(ms).toISOString(),ti:LC.t(o?BLN[k]+" vaqtiga "+o+" daqiqa qoldi":BLN[k]+" vaqti"),bo:LC.t(EL.name+" · "+fT(mm)),f:fT(mm-o)});
     }
   }
   return out.sort((a,b)=>a.t<b.t?-1:1);
@@ -7802,6 +7805,49 @@ function blOffer(){
   }catch(e){}
 }
 setTimeout(blOffer,3500);
+/* Lotin / Кирилл */
+const LC=(()=>{
+ const CY={a:"а",b:"б",c:"ц",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",y:"й",z:"з"};
+ const APO="‘’ʻʼ'`ʹ′",LET=/[A-Za-zЀ-ӿҒғҚқҲҳЎў]/,LAT=/[A-Za-z]/;
+ const KEEP=/(https?:\/\/\S+|[\w.+-]+@[\w.-]+|\b[\w-]+\.(?:uz|com|org|net|html|json|png|apk)\b|@\w+|\b(?:GPS|SMS|PDF|APK|QR|URL|ID|AM|PM|OK|Wi-Fi|PWA)\b)/;
+ const conv=s=>{let out="";const n=s.length;
+  for(let i=0;i<n;i++){const ch=s[i],lo=ch.toLowerCase();
+   if(!LAT.test(ch)){
+    if(APO.includes(ch)&&i>0&&LAT.test(s[i-1])&&i+1<n&&LAT.test(s[i+1]))out+="ъ";else out+=ch;continue}
+   const nx=i+1<n?s[i+1]:"",nl=nx.toLowerCase(),up=ch!==lo,nup=nx&&nx!==nl&&LAT.test(nx);
+   const st=i===0||!(LET.test(s[i-1])||APO.includes(s[i-1]));
+   let r,len=1;
+   if(nx&&APO.includes(nx)&&(lo==="o"||lo==="g")){r=lo==="o"?"ў":"ғ";len=2}
+   else if(lo==="s"&&nl==="h"){r="ш";len=2}
+   else if(lo==="c"&&nl==="h"){r="ч";len=2}
+   else if(lo==="y"&&(nl==="o"||nl==="u"||nl==="a")&&!(nl==="o"&&i+2<n&&APO.includes(s[i+2]))){r={o:"ё",u:"ю",a:"я"}[nl];len=2}
+   else if(lo==="y"&&nl==="e"){r=st?"е":"йе";len=2}
+   else if(lo==="e")r=st?"э":"е";
+   else r=CY[lo];
+   if(up){r=(len===2&&nup)?r.toUpperCase():r[0].toUpperCase()+r.slice(1)}
+   out+=r;i+=len-1}
+  return out};
+ const t0=s=>{if(!/[A-Za-z]/.test(s))return s;return s.split(KEEP).map((p,i)=>i%2?p:conv(p)).join("")};
+ const on0=()=>{try{return localStorage.getItem("scr")==="c"}catch(e){return false}};
+ const L={on:on0(),conv:t0,t:s=>L.on?t0(String(s)):s};
+ const AT=["placeholder","title","aria-label","alt"],tracked=new Set(),atr=new Set();
+ const skip=n=>{for(let e=n.parentElement;e;e=e.parentElement){const g=e.tagName;if(g==="SCRIPT"||g==="STYLE"||g==="TEXTAREA"||g==="CODE"||g==="NOSCRIPT"||g==="TITLE"&&false)return true;if(e.id==="adm"||e.id==="lg"||e.id==="scr"||e.hasAttribute("data-nolc"))return true}return false};
+ const doText=n=>{const v=n.nodeValue;if(n._lc&&v===n._lc.c)return;if(!/[A-Za-z]/.test(v)||skip(n))return;const c=t0(v);if(c!==v){n._lc={o:v,c};n.nodeValue=c;tracked.add(n)}};
+ const doEl=e=>{if(e.nodeType!==1||e.id==="adm"||e.id==="lg"||e.id==="scr")return;for(const a of AT){const v=e.getAttribute&&e.getAttribute(a);if(!v||!/[A-Za-z]/.test(v))continue;const k="_lc_"+a;if(e[k]&&e[k].c===v)continue;if(skip(e.firstChild||e)&&e.closest&&e.closest("#adm,#lg,#scr,[data-nolc]"))continue;const c=t0(v);if(c!==v){e[k]={o:v,c};e.setAttribute(a,c);atr.add(e)}}};
+ const walk=root=>{if(root.nodeType===3){doText(root);return}if(root.nodeType!==1)return;doEl(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT|NodeFilter.SHOW_ELEMENT);let n;while(n=w.nextNode()){if(n.nodeType===3)doText(n);else doEl(n)}};
+ let mo=null;
+ const obs=()=>{if(mo)return;mo=new MutationObserver(ms=>{mo.disconnect();try{for(const m of ms){if(m.type==="childList")m.addedNodes.forEach(walk);else if(m.type==="characterData")doText(m.target);else if(m.type==="attributes")doEl(m.target)}for(const n of tracked)if(!n.isConnected)tracked.delete(n)}finally{mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT})}});mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:AT})};
+ const revert=()=>{if(mo){mo.disconnect();mo=null}
+  for(const n of tracked){if(n._lc&&n.nodeValue===n._lc.c)n.nodeValue=n._lc.o;n._lc=null}tracked.clear();
+  for(const e of atr){for(const a of AT){const k="_lc_"+a;if(e[k]){if(e.getAttribute(a)===e[k].c)e.setAttribute(a,e[k].o);e[k]=null}}}atr.clear()};
+ const dt=()=>{const t=document.title;if(L.on){if(!L._dt)L._dt=t;document.title=t0(L._dt)}else if(L._dt){document.title=L._dt;L._dt=null}};
+ L.apply=()=>{document.documentElement.lang=L.on?"uz-Cyrl":"uz";const b=$("scr");if(b)b.querySelectorAll("button").forEach(x=>{const a=(x.dataset.s==="c")===L.on;x.classList.toggle("on",a);x.setAttribute("aria-pressed",a?"true":"false")});
+  if(L.on){walk(document.body);obs()}else revert();dt()};
+ L.set=c=>{L.on=c;try{localStorage.setItem("scr",c?"c":"l")}catch(e){}L.apply();try{localStorage.removeItem("plkey");planSync()}catch(e){}};
+ return L})();
+{const b=$("scr");if(b)b.onclick=e=>{const x=e.target.closest("[data-s]");if(!x)return;const c=x.dataset.s==="c";if(c!==LC.on)LC.set(c)}}
+LC.apply();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 showT();setTimeout(()=>{try{draw()}catch(e){}},0);sync();bellInit();setTimeout(()=>{try{tqLoad().catch(()=>{})}catch(e){}},300);
 /* ===== Duo va zikrlar: foydalanuvchi qismi ===== */
@@ -8517,7 +8563,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.72";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="6.73";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
