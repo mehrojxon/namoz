@@ -7521,7 +7521,7 @@ $("bell").onclick=async()=>{
 };
 
 /* Namoz eslatmasi: aniq vaqt (ilovadagi vaqt + Menyudagi tuzatishlar) */
-const BLO=[[0,"Vaqt kirganda"],[5,"5 daqiqa oldin"],[10,"10 daqiqa oldin"],[15,"15 daqiqa oldin"],[30,"30 daqiqa oldin"]];
+const BLO=[[0,"Belgilangan vaqtda"],[5,"5 daqiqa oldin"],[10,"10 daqiqa oldin"],[15,"15 daqiqa oldin"],[30,"30 daqiqa oldin"]];
 function blOff(){const v=+localStorage.getItem("bloff");return BLO.some(x=>x[0]===v)?v:0}
 function blSub(){if(localStorage.getItem("plok")!=="1")return"";const l=BLO.find(x=>x[0]===blOff())[1];return" · "+l.charAt(0).toLowerCase()+l.slice(1)}
 const BLN={bomdod:"Bomdod",peshin:"Peshin",asr:"Asr",shom:"Shom",xufton:"Xufton"};
@@ -7535,7 +7535,7 @@ function planBuild(){
       const q=String(T[k]||"").split(":"),h=+q[0],m=+q[1];if(q.length<2||isNaN(h)||isNaN(m))continue;
       const mm=h*60+m+(+UA[k]||0),ms=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),0,mm-300-o);
       if(ms<now-120000)continue;
-      out.push({t:new Date(ms).toISOString(),ti:o?BLN[k]+" vaqtiga "+o+" daqiqa qoldi":BLN[k]+" vaqti kirdi",bo:EL.name+" · "+fT(mm),f:fT(mm-o)});
+      out.push({t:new Date(ms).toISOString(),ti:o?BLN[k]+" vaqtiga "+o+" daqiqa qoldi":BLN[k]+" vaqti",bo:EL.name+" · "+fT(mm),f:fT(mm-o)});
     }
   }
   return out.sort((a,b)=>a.t<b.t?-1:1);
@@ -7561,7 +7561,7 @@ async function planSync(force){
 function blRender(){
   const on=$("bell").dataset.on==="1",perm="Notification" in window?Notification.permission:"denied",denied=perm==="denied"&&!on;
   const nx=on&&localStorage.getItem("plok")==="1"?planBuild()[0]:null;
-  $("blp").innerHTML=denied?"Telefon sozlamalarida Jannat sari uchun bildirishnomaga ruxsat berilmagan. Ruxsat bergach, shu yerdan yoqing.":on?(nx?"Keyingi eslatma: <b>"+nx.ti.split(" vaqt")[0]+" · "+nx.f+"</b>":"Eslatma yoqilgan."):"Namoz vaqti kirganda telefoningizga xabar keladi. Vaqtlar ilovadagi bilan bir xil bo‘ladi, Menyudagi daqiqa tuzatishlaringiz ham hisobga olinadi.";
+  $("blp").innerHTML=denied?"Telefon sozlamalarida Jannat sari uchun bildirishnomaga ruxsat berilmagan. Ruxsat bergach, shu yerdan yoqing.":on?(nx?"Keyingi eslatma: <b>"+nx.ti.split(" vaqt")[0]+" · "+nx.f+"</b>":"Eslatma yoqilgan."):"Namoz vaqtida telefoningizga xabar keladi. Vaqtlar ilovadagi bilan bir xil bo‘ladi, Menyudagi daqiqa tuzatishlaringiz ham hisobga olinadi.";
   const pl=on&&localStorage.getItem("plok")==="1";
   $("bll").style.display=pl?"":"none";
   $("bll").innerHTML=pl?BLO.map(([v,n])=>`<button type="button" class="blr${v===blOff()?" on":""}" data-o="${v}" aria-pressed="${v===blOff()}"><span>${n}</span><span class="blc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></button>`).join(""):"";
