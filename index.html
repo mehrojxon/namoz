@@ -2988,7 +2988,84 @@ body[data-scr="tn"] #stt{color:#231a12;font:500 27px/1.15 var(--fd);letter-spaci
 .vh-art .asback{display:none}
 .vh-art .asrt p{font:400 17px/1.8 var(--fd)}
 
+
+/* Rang palitrasi */
+#pls h2{margin:0 0 12px}
+#pls .pll{display:flex;flex-direction:column;gap:10px}
+#pls .plr{display:flex;align-items:center;gap:14px;width:100%;margin:0;padding:10px 14px 10px 10px;border-radius:18px;border:1.5px solid var(--line);background:rgba(127,160,150,.06);color:var(--ink);text-align:left;font:inherit}
+#pls .plr.on{border-color:var(--gold);background:rgba(224,178,79,.1)}
+#pls .plv{flex:none;position:relative;width:54px;height:68px;border-radius:12px;overflow:hidden;border:1px solid rgba(255,255,255,.14)}
+#pls .plv i{position:absolute;display:block;border-radius:5px}
+#pls .plt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#pls .plt b{font:600 19px var(--fd);color:var(--ink)}
+#pls .plt small{font-size:13px;line-height:1.35;color:var(--mut)}
+#pls .plc{flex:none;display:none;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--gold)}
+#pls .plr.on .plc{display:grid}
+#pls .plc svg{width:14px;height:14px;fill:none;stroke:#1a1405;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#pls #plx{display:block;width:100%;margin:14px 0 0}
+html[data-pal=marvarid] .gzr{filter:grayscale(.85) brightness(1.1)}
 </style>
+<script id="palx">
+(function(){
+var Q={
+ lojuvard:{th:.628,sk:1.2,lk:1,lo:0,gh:.115,gs:.85,gl:1.04},
+ arguvon:{bl:1,th:.875,sk:.82,lk:1,lo:0,gh:.12,gs:.9,gl:1.02},
+ firuza:{th:.545,sk:1.18,lk:1.07,lo:0,gh:.12,gs:1,gl:1},
+ yoqut:{bl:1,th:.975,sk:.82,lk:.98,lo:0,gh:.115,gs:1,gl:1},
+ marvarid:{bl:1,th:.585,sk:.16,lk:1.04,lo:0,gh:.11,gs:.22,gl:1.06},
+ anbar:{bl:1,th:.105,sk:.62,lk:1,lo:0,dk:.22,gh:.105,gs:.95,gl:1}
+};
+function r2h(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,h=0,s=0,d=mx-mn;
+ if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);if(mx===r)h=(g-b)/d+(g<b?6:0);else if(mx===g)h=(b-r)/d+2;else h=(r-g)/d+4;h/=6}
+ return[h,l,s]}
+function h2r(h,l,s){var q=l<.5?l*(1+s):l+s-l*s,p=2*l-q;
+ function f(t){t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p}
+ return s?[Math.round(f(h+1/3)*255),Math.round(f(h)*255),Math.round(f(h-1/3)*255)]:[Math.round(l*255),Math.round(l*255),Math.round(l*255)]}
+function cl(x){return x<0?0:x>1?1:x}
+function cv(r,g,b,P){var a=r2h(r,g,b),h=a[0],l=a[1],s=a[2];
+ if(s>.12&&h>=.36&&h<=.56){h=(P.th+(h-.47)*.45)%1;s=cl(s*P.sk*(P.dk&&l<.25?P.dk:1));l=cl(l*P.lk+P.lo)}
+ else if(s>.28&&h>=.07&&h<=.17){h=P.gh+(h-.12)*.5;s=cl(s*P.gs);l=cl(l*P.gl)}
+ else return null;
+ return h2r(h,l,s)}
+function hx(n){return(n<16?"0":"")+n.toString(16)}
+function fx(t,P){
+ t=t.replace(/(?<!url\()(#|%23)([0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3})(?![0-9a-zA-Z])/g,function(m,a,c){
+  var al="";if(c.length===3)c=c[0]+c[0]+c[1]+c[1]+c[2]+c[2];else if(c.length===8){al=c.slice(6);c=c.slice(0,6)}
+  var o=cv(parseInt(c.slice(0,2),16),parseInt(c.slice(2,4),16),parseInt(c.slice(4,6),16),P);
+  return o?a+hx(o[0])+hx(o[1])+hx(o[2])+al:m});
+ t=t.replace(/(rgba?\(\s*)(\d+)(\s*,\s*)(\d+)(\s*,\s*)(\d+)(\s*,\s*([\d.]+))?/g,function(m,a,r,s1,g,s2,b,rest,al){
+  r=+r;g=+g;b=+b;
+  if(P.bl&&al!==undefined&&+al<=.4){var z=r2h(r,g,b);if(z[0]>=.57&&z[0]<=.67&&z[2]>.4){var w=h2r(P.th,z[1],cl(z[2]*P.sk));return a+w[0]+s1+w[1]+s2+w[2]+rest}}
+  var o=cv(r,g,b,P);return o?a+o[0]+s1+o[1]+s2+o[2]+(rest||""):m});
+ if(P.bl){var z=r2h(0x6d,0x9b,0xea),w=h2r(P.th,z[1],cl(z[2]*P.sk));t=t.split("%236d9bea").join("%23"+hx(w[0])+hx(w[1])+hx(w[2]))}
+ return t}
+function svgb(t,P){return t.replace(/data:image\/svg\+xml;base64,([A-Za-z0-9+\/=]+)/g,function(m,b){
+ try{var s=decodeURIComponent(escape(atob(b)));return"data:image/svg+xml;base64,"+btoa(unescape(encodeURIComponent(fx(s,P))))}catch(e){return m}})}
+function tx(css,P){return css.replace(/\{([^{}]*)\}/g,function(m,b){return"{"+fx(svgb(b,P),P)+"}"})}
+var st=null,sz=0,ls=document.getElementsByTagName("style");
+for(var i=0;i<ls.length;i++)if(ls[i].textContent.length>sz){sz=ls[i].textContent.length;st=ls[i]}
+var ORIG=st.textContent,tm=document.querySelector('meta[name="theme-color"]'),TM0=tm&&tm.content,cur="zumrad";
+var MQ=/(\.mhd\{--i-mosq:url\()(data:image\/webp;base64,[A-Za-z0-9+\/=]+)(\))/.exec(ORIG),MQD=MQ&&MQ[2],MQC={},MQT=0;
+function mosq(k,P,css){
+ if(!MQD||!P)return;if(MQC[k]){st.textContent=css.split(MQD).join(MQC[k]);return}
+ var im=new Image();im.onload=function(){try{
+  var c=document.createElement("canvas");c.width=im.naturalWidth;c.height=im.naturalHeight;var x=c.getContext("2d");x.drawImage(im,0,0);
+  var d=x.getImageData(0,0,c.width,c.height),a=d.data;
+  for(var i=0;i<a.length;i+=4){if(!a[i+3])continue;var o=cv(a[i],a[i+1],a[i+2],P);if(o){a[i]=o[0];a[i+1]=o[1];a[i+2]=o[2]}}
+  x.putImageData(d,0,0);var u=c.toDataURL("image/webp",.92);if(u.indexOf("image/webp")<0)u=c.toDataURL("image/png");
+  MQC[k]=u;if(X.cur===k)st.textContent=css.split(MQD).join(u)}catch(e){}};
+ im.src=MQD}
+var X={Q:Q,cur:"zumrad",ok:function(k){return k==="zumrad"||!!Q[k]},
+ tint:function(c,k){var P=Q[k];return P?fx(c,P):c},
+ fx:function(s){var P=Q[X.cur];return P?fx(s,P):s},
+ set:function(k,nosave){if(!X.ok(k))k="zumrad";X.cur=k;var P=Q[k];
+  var css=P?tx(ORIG,P):ORIG;st.textContent=css;document.documentElement.setAttribute("data-pal",k);mosq(k,P,css);if(tm&&TM0)tm.content=P?fx(TM0,P):TM0;
+  if(!nosave){try{localStorage.setItem("pal",k)}catch(e){}}}};
+window.PALX=X;
+var k0="zumrad";try{k0=localStorage.getItem("pal")||"zumrad"}catch(e){}
+if(k0!=="zumrad"&&X.ok(k0))X.set(k0,true);
+})();
+</script>
 </head>
 <body data-scr="t0">
 <div id="prt"></div>
@@ -3137,6 +3214,7 @@ body[data-scr="tn"] #stt{color:#231a12;font:500 27px/1.15 var(--fd);letter-spaci
   <div class="sec-l">Sozlamalar</div><div class="mg">
     <button class="mr" id="mua"><span class="qi c2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="mt"><b>Vaqtlarni sozlash</b><span id="muas">Tuzatish kiritilmagan</span></span><span class="mch">›</span></button>
     <button class="mr" id="mlm"><span class="qi c4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="6" height="7" rx="1.5"/></svg></span><span class="mt"><b>Ilovani moslash</b><span id="mlms">Bosh ekran tartibi va ko‘rinishi</span></span><span class="mch">›</span></button>
+    <button class="mr" id="mpal"><span class="qi c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.200 0 2-.8 2-1.800 0-.5-.2-.9-.5-1.300-.3-.4-.5-.8-.5-1.300 0-1 .8-1.800 1.800-1.800H17a4 4 0 0 0 4-4C21 6.600 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7.500" r="1"/><circle cx="14.500" cy="7.500" r="1"/></svg></span><span class="mt"><b>Rang palitrasi</b><span id="mpals">Zumrad</span></span><span class="mch">›</span></button>
     <button class="mr" id="mreg"><span class="qi c1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span class="mt"><b>Mintaqa</b><span id="mrs">Avtomatik</span></span><span class="mch">›</span></button>
   </div>
   <div class="sec-l">Dastur</div><div class="mg">
@@ -3230,6 +3308,11 @@ body[data-scr="tn"] #stt{color:#231a12;font:500 27px/1.15 var(--fd);letter-spaci
   <div id="lolist"></div>
   <button id="lorst" type="button" class="uarb">Asl holatiga qaytarish</button>
   <button id="lmx" type="button">Tayyor</button>
+</div></div>
+<div class="sheet" id="pls"><div class="box rgb" role="dialog" aria-label="Rang palitrasi">
+  <h2>Rang palitrasi</h2>
+  <div class="pll" id="pll"></div>
+  <button id="plx" type="button">Tayyor</button>
 </div></div>
 <div class="sheet" id="uas"><div class="box rgb">
   <h2>Vaqtlarni sozlash</h2>
@@ -3533,7 +3616,7 @@ SK.hero={
   let cur=({0:0,1:1,2:1,3:2,4:3,5:4})[c.k],gold=cur;
   if(c.k===0&&nm>=hm(TM("bomdod"))){gold=5;cur=-1}
   const nz=j=>{let x=(j+1)%6;if(N[x][0]==="quyosh")x=(x+1)%6;return x},n1=nz(c.k),n2=nz(n1);
-  let seg="";for(let i=0;i<5;i++){const a0=-90+i*72+5,a1=-90+(i+1)*72-5,d=i<gold,cu=i===cur;seg+=`<path d="${hxArc(79,79,70,a0,a1)}" stroke="${d?"#e0b24f":cu?"#fff0bd":"#25423f"}" stroke-width="${cu?10:8}" stroke-linecap="round" fill="none"/>`}
+  let seg="";for(let i=0;i<5;i++){const a0=-90+i*72+5,a1=-90+(i+1)*72-5,d=i<gold,cu=i===cur;seg+=`<path d="${hxArc(79,79,70,a0,a1)}" stroke="${d?PALX.fx("#e0b24f"):cu?"#fff0bd":PALX.fx("#25423f")}" stroke-width="${cu?10:8}" stroke-linecap="round" fill="none"/>`}
   const cn=id==="quyosh"?"Quyosh":h.nm.replace(" vaqti tugaydi","");
   return`<div class="hxr" role="button" tabindex="0" aria-label="Namoz vaqtlarini ochish"><div class="hxg"><svg viewBox="0 0 158 158" aria-hidden="true">${seg}</svg><div class="hxm"><b>${cn}</b><span>${h.tm}</span></div></div><div class="hx2"><small>${h.until}</small><div class="hxb">${h.cd}</div><div class="hxw"><span>Keyingi</span><b>${N[n1][1]} ${TM(N[n1][0])}</b></div><div class="hxw"><span>Undan keyin</span><b>${N[n2][1]} ${TM(N[n2][0])}</b></div></div></div>`},
  yozuv:c=>{if(!c||c.k==null||!c.cds)return"";const h=hxT(c);
@@ -3595,7 +3678,7 @@ SK.ndh={
   const btn=c.cur>=0?`<button type="button" class="nkg rdy" data-ndh="${c.cur}" aria-label="${NDN[NDK[c.cur]]} namozini o‘qildi deb belgilash">${ck}</button>`
    :all?`<button type="button" class="nkg ok" data-ndh="open" aria-label="Namoz daftarini ochish">${ck}</button>`
    :`<button type="button" class="nkg wt" data-ndh="${c.nx>=0?c.nx:"open"}" aria-label="${k?NDN[k]+" vaqti hali kirmagan":"Namoz daftarini ochish"}">${lk}</button>`;
-  return`<div class="nkp"><div class="nrg" data-ndh="hdr" role="button" tabindex="0" aria-label="Namoz daftarini ochish"><svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><circle cx="23" cy="23" r="18" stroke="#27484a" stroke-width="3.4"/><circle cx="23" cy="23" r="18" stroke="#e0b24f" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}"/></svg><b>${c.n}<br>/5</b></div><div class="nkt" data-ndh="hdr"><small>${lbl}</small>${k&&!all?`<b>${NDN[k]} <em>${TM(k)}</em></b>`:`<b>${all?"Barakalla":"—"}</b>`}<div class="nkd">${bars}</div></div>${btn}</div>${skFoot(c)}`}
+  return`<div class="nkp"><div class="nrg" data-ndh="hdr" role="button" tabindex="0" aria-label="Namoz daftarini ochish"><svg viewBox="0 0 46 46" fill="none" aria-hidden="true"><circle cx="23" cy="23" r="18" stroke="${PALX.fx("#27484a")}" stroke-width="3.4"/><circle cx="23" cy="23" r="18" stroke="#e0b24f" stroke-width="3.4" stroke-linecap="round" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off}"/></svg><b>${c.n}<br>/5</b></div><div class="nkt" data-ndh="hdr"><small>${lbl}</small>${k&&!all?`<b>${NDN[k]} <em>${TM(k)}</em></b>`:`<b>${all?"Barakalla":"—"}</b>`}<div class="nkd">${bars}</div></div>${btn}</div>${skFoot(c)}`}
 };
 LO_DEMO.ndh={t:"11000",due:[true,true,true,false,false],cur:2,nx:3,hint:"",qz:""};
 /* bo‘limlar */
@@ -4349,7 +4432,7 @@ function zskUp(anim){
 $("zsb").onclick=()=>{$("ztap").click()};
 function zqLvl(){try{return window.BOG?BOG.getQ():(+localStorage.getItem("bogq")||1)}catch(e){return 1}}
 function zqRender(){const q=zqLvl();$("zq").innerHTML=`<b>Bog‘ sifati</b><span>Telefon sekin ishlasa, «Past»ni tanlang. Ko‘rinish biroz soddalashadi, lekin tezroq ishlaydi. Tog‘ tafsiloti keyingi ochilishda yangilanadi.</span><div>${["Yuqori","O‘rta","Past"].map((n,i)=>`<button type="button" data-q="${i}" class="${i===q?"on":""}">${n}</button>`).join("")}</div>`}
-function zvRender(){zqRender();$("zvl").innerHTML=ZVL.map(x=>`<button type="button" data-v="${x[0]}" class="${x[0]===ZV?"on":""}"><i style="background:${x[3]}"></i><div><b>${x[1]}</b><span>${x[2]}</span></div></button>`).join("")}
+function zvRender(){zqRender();$("zvl").innerHTML=ZVL.map(x=>`<button type="button" data-v="${x[0]}" class="${x[0]===ZV?"on":""}"><i style="background:${PALX.fx(x[3])}"></i><div><b>${x[1]}</b><span>${x[2]}</span></div></button>`).join("")}
 $("zvb").onclick=()=>{zvRender();$("zvs").classList.add("on")};
 $("zvs").onclick=e=>{if(e.target===$("zvs")){$("zvs").classList.remove("on");return}const qb=e.target.closest("[data-q]");if(qb){const l=+qb.dataset.q;if(window.BOG)BOG.setQ(l);else try{localStorage.setItem("bogq",String(l))}catch(x){}zqRender();return}const b=e.target.closest("[data-v]");if(!b)return;ZV=b.dataset.v;try{localStorage.setItem("zv",ZV)}catch(x){}$("zvs").classList.remove("on");zskUp(true)};
 if(window.ResizeObserver)new ResizeObserver(zskFit).observe(zskE);
@@ -6755,10 +6838,26 @@ $("mshare").onclick=async()=>{const d={title:"Jannat sari",text:"Namoz vaqtlari,
 try{if(localStorage.getItem("qoff3")==="2")qMenuOff(true)}catch(e){}
 setTimeout(async()=>{try{qMenuOff(await qHave())}catch(e){}},1200);
 $("mqoff").onclick=async()=>{if(await qHave()){toast("Qur’on telefonda saqlangan");return}qDownAll()};
-$("mupd").onclick=async()=>{toast("Yangilanmoqda…");try{const k=await caches.keys();await Promise.all(k.map(async x=>{
+$("mupd").onclick=async()=>{toast("Yangilanmoqda…");
+  /* Yangi nusxa har safar manbadan olinadi (kesh o‘rtasidagi eski nusxaga tushib qolmaslik uchun) va saqlanadi */
+  let fresh=null;try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(r.ok){const x=await r.text();if(/^const\s+APPV\s*=\s*"/m.test(x))fresh=x}}catch(e){}
+  try{const k=await caches.keys();await Promise.all(k.map(async x=>{
   if(x===QACACHE)return;
   if(x===QCACHE){const c=await caches.open(x);const ks=await c.keys();await Promise.all(ks.filter(r=>!/qp-\d+\.bin|qp-idx\.json|quran-(meta|text|audio)\.json|UthmanicHafs/.test(r.url)).map(r=>c.delete(r)));return}
-  return caches.delete(x)}))}catch(e){}setTimeout(()=>location.reload(),500)};
+  return caches.delete(x)}))}catch(e){}
+  try{if(fresh){const c=await caches.open(QCACHE),b=location.origin+location.pathname.replace(/[^\/]*$/,""),mk=()=>new Response(fresh,{headers:{"Content-Type":"text/html; charset=utf-8"}});await c.put(b+"index.html",mk());await c.put(b,mk())}}catch(e){}
+  setTimeout(()=>location.reload(),500)};
+/* Rang palitrasi */
+const PLN=[["zumrad","Zumrad","Yashil va oltin"],["lojuvard","Lojuvard","Chuqur ko‘k va oltin"],["arguvon","Arg‘uvon","To‘q binafsha va oltin"],["firuza","Firuza","Moviy-yashil va oltin"],["yoqut","Yoqut","To‘q bordo va oltin"],["marvarid","Marvarid","Grafit-kulrang va kumush"],["anbar","Anbar","Qora-qo‘ng‘ir va iliq oltin"]];
+function plSub(){const e=$("mpals"),p=PLN.find(x=>x[0]===PALX.cur);if(e&&p)e.textContent=p[1]}
+function plRender(){
+  $("pll").innerHTML=PLN.map(([k,n,d])=>{const f=c=>PALX.tint(c,k);
+    return`<button type="button" class="plr${k===PALX.cur?" on":""}" data-p="${k}" aria-pressed="${k===PALX.cur}"><span class="plv" style="background:linear-gradient(165deg,${f("#0f4a43")},${f("#04201c")})"><i style="left:8px;top:9px;width:22px;height:5px;background:${f("#e0b24f")}"></i><i style="left:8px;right:8px;top:21px;bottom:9px;background:${f("#1d5a52")};border:1px solid ${f("#3a8f84")}"></i></span><span class="plt"><b>${n}</b><small>${d}</small></span><span class="plc" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg></span></button>`}).join("")}
+$("pll").onclick=e=>{const b=e.target.closest("[data-p]");if(!b||b.dataset.p===PALX.cur)return;PALX.set(b.dataset.p);plRender();plSub();try{draw()}catch(x){}};
+$("mpal").onclick=()=>{plRender();$("pls").classList.add("on");$("pls").querySelector(".box").scrollTop=0};
+$("plx").onclick=()=>$("pls").classList.remove("on");
+$("pls").addEventListener("click",e=>{if(e.target===$("pls"))$("pls").classList.remove("on")});
+plSub();
 /* Admin (sarlavhani 5 marta bosing) */
 let ses=get("ses",null);
 const say=t=>{$("amsg").textContent=t;$("msg2").textContent=t;if(t)setTimeout(()=>{if($("amsg").textContent===t)$("amsg").textContent=""},3500)};
@@ -8117,10 +8216,10 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.69";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="6.70";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
-    const m=(await r.text()).match(/const APPV="([^"]+)"/);
+    const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
     if(m&&m[1]!==APPV){$("upd").classList.add("on");$("updv").textContent="Yangi versiya "+m[1]+" tayyor"}}catch(e){}
 }
 $("updb").onclick=()=>$("mupd").click();

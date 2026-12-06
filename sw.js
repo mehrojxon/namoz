@@ -31,7 +31,7 @@ self.addEventListener("fetch", e => {
   }
 
   e.respondWith(caches.match(k).then(hit => {
-    const net = fetch(e.request.url, { cache: "no-store" }).then(r => { if (r.ok) { const cl = r.clone(); caches.open(C).then(c => c.put(k, cl)); } return r; });
+    const net = fetch(e.request.url + (e.request.url.indexOf("?") < 0 ? "?r=" : "&r=") + Date.now(), { cache: "no-store" }).then(r => { if (r.ok) { const cl = r.clone(); caches.open(C).then(c => c.put(k, cl)); } return r; });
     if (hit) { e.waitUntil(net.catch(() => {})); return hit; }
     return net.catch(() => caches.match("index.html").then(x => x || Response.error()));
   }));
