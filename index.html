@@ -3215,6 +3215,7 @@ html[data-pal=marvarid] .gzr{filter:grayscale(.85) brightness(1.1)}
 #wxs .blr.on .blc{display:grid}
 #wxs .blc svg{width:13px;height:13px;fill:none;stroke:#1a1405;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
 #wxs .uarb{margin:8px auto 0}
+#bks h2{margin:0 0 10px}#bks .blp{margin:0 0 14px;text-align:center;color:var(--mut);font-size:15px;line-height:1.45}#bks #bkx{display:block;width:100%;margin:12px 0 0}
 #sozs .box{max-height:90dvh}#sozs h2{margin:0 0 6px}#sozs .mg{margin-bottom:10px}#sozs #sozx{display:block;margin:12px auto 0}#wxs .blr small{display:block;margin-top:2px;font-size:12.5px;color:var(--mut)}#wxs .blr span:first-child{display:flex;flex-direction:column}
 </style>
 <script id="palx">
@@ -3500,6 +3501,11 @@ if(k0!=="zumrad"&&X.ok(k0))X.set(k0,true);
 </main>
 <nav id="nv" aria-label="Asosiy menyu"><button data-t="t0" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11.2L12 4l8.5 7.2"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5.5h4V20"/></svg><span>Asosiy</span></button><button data-t="t1"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Vaqtlar</span></button><button data-t="t6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg><span>Menyu</span></button></nav>
 <div id="qdm"><div class="qdc"><b id="qdt"></b><p id="qdb"></p><div id="qdp"><i></i></div><div class="qdbt"><button id="qdn" type="button"></button><button id="qdo" type="button"></button></div></div></div>
+<div class="sheet" id="bks"><div class="box rgb" role="dialog" aria-label="Xush kelibsiz">
+  <h2>Xush kelibsiz</h2>
+  <p class="blp" id="bkp"></p>
+  <button id="bkx" type="button">Davom etish</button>
+</div></div>
 <div class="sheet" id="sozs"><div class="box rgb" role="dialog" aria-label="Sozlamalar">
   <h2>Sozlamalar</h2>
   <div class="sec-l" style="margin-top:4px">Ilova</div><div class="mg">
@@ -4088,6 +4094,7 @@ async function hikmatSync(){
 }
 function reg(){
   if(window._r)return;window._r=1;
+  try{if(localStorage.getItem("ownerdev")==="1"||localStorage.getItem("ses"))return}catch(e){}
   let id=localStorage.getItem("did");
   if(!id){id=crypto.randomUUID();localStorage.setItem("did",id)}
   fetch(SB+"/rest/v1/rpc/register_device",{method:"POST",headers:H(),body:JSON.stringify({d:id})}).catch(()=>{});
@@ -7695,7 +7702,7 @@ if(ses)setTimeout(()=>{tok()},3000);
 $("kir").onclick=async()=>{
   say("");
   try{const r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:H(),body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})});
-    const j=await r.json();if(!j.access_token)throw 0;setS(j);try{localStorage.setItem("aem",$("em").value.trim());navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("pw").value="";AS=null;showAdm()}
+    const j=await r.json();if(!j.access_token)throw 0;setS(j);try{localStorage.setItem("ownerdev","1")}catch(e){}try{localStorage.setItem("aem",$("em").value.trim());navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("pw").value="";AS=null;showAdm()}
   catch(e){say("Pochta yoki parol noto‘g‘ri")}
 };
 $("abody").addEventListener("click",e=>{
@@ -8593,7 +8600,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.74";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="6.75";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
@@ -9884,7 +9891,7 @@ const SC={off:0,spring:1,summer:2,autumn:3,winter:4,rain:5,snow:6,wind:7};
 const URL_W='https://api.open-meteo.com/v1/forecast',CK='app_weather_cache_v2',SK='app_weather_effects_v1',LK='app_saved_region_coords';
 const TTL=3600000,clamp=(n,a,b)=>Math.max(a,Math.min(b,n)),rand=(a,b)=>a+Math.random()*(b-a);
 let mode='auto',level='full',running=false,raf=0,lastT=0,T=0,scene='winter',weather=null,lastFetch=0,override={temp:null};
-let forced=false,host,L=[],W=1,H=1,sprites=[],reduced=false,homeActive=true,battery=null,mo=null,ro=null,mq=null;
+let scrollDirty=false,forced=false,host,L=[],W=1,H=1,sprites=[],reduced=false,homeActive=true,battery=null,mo=null,ro=null,mq=null;
 let springVar=0,br=new Float32Array(28),sceneT0=0,rects=new Float32Array(48),radU=.026,nrect=0,rectT=-9,spd=1,gust=0,gustT=0,slow=0,acc=0,frames=0,avgDt=0,quality=1,lastDraw=0,degraded=false;
 
 const VS_F='attribute vec2 aP;void main(){gl_Position=vec4(aP,0.,1.);}';
@@ -10093,7 +10100,7 @@ vec4 snowcap2(vec2 uv,vec4 r,float seed){
  float x0=r.x+.012,x1=r.x+r.z-.012;
  if(uv.x<x0-.01||uv.x>x1+.01||uv.y<r.y-.06||uv.y>r.y+.03)return vec4(0.);
  float tp=smoothstep(x0,x0+.07,uv.x)*smoothstep(x1,x1-.07,uv.x);
- float h=tp*(.007+.011*vn(vec2(uv.x*16.+seed,seed))+.004*vn(vec2(uv.x*55.+seed,seed+2.)));
+ float h=.7*tp*(.007+.011*vn(vec2(uv.x*16.+seed,seed))+.004*vn(vec2(uv.x*55.+seed,seed+2.)));
  float d=tp*(.005+.012*vn(vec2(uv.x*26.+seed,seed+9.)));
  float top=r.y-h,bot=r.y+d;
  float al=smoothstep(top-.0025,top+.0015,uv.y)*(1.-smoothstep(bot-.0025,bot+.001,uv.y));
@@ -10382,7 +10389,7 @@ void main(){
  bool bk=uPass<.5;vec3 c=vec3(0.);float a=0.;float scW=uScene;float sc=uScene>6.5?uSeas+1.:uScene;float lean=uLean+uGust*.1;float q=uQ;
  float cold=uCold,hot=uHot;gD=.7;if(abs(sc-6.)<.5||abs(sc-4.)<.5)gD=mix(.5,.9,uInt);
  if(abs(sc-4.)<.5)cold=max(cold,.78);if(abs(sc-6.)<.5)cold=max(cold,.55);if(abs(sc-2.)<.5)hot=max(hot,.85);
- if(bk){ if(cold>.01)over(c,a,vec3(.36,.56,.84),.085*cold); if(hot>.01)over(c,a,vec3(1.,.72,.3),.04*hot);}
+ if(bk){ if(cold>.01)over(c,a,vec3(.36,.56,.84),.03*cold); if(hot>.01)over(c,a,vec3(1.,.72,.3),.04*hot);}
  if(abs(sc-1.)<.5){
   float V=uVar;
   if(V<.5){vec2 sunp=vec2(asp*.9,-.08);float bm=beamAt(uv,sunp,t);float sh=canopy(uv,t,6.,3.,.55,.35);
@@ -10467,7 +10474,7 @@ void main(){
   float day=smoothstep(4.5,7.,uHr)*(1.-smoothstep(17.,20.,uHr));float dl=mix(.7,1.,day);
   float dr=clamp(lean*3.,-1.,1.);float I=.35+.3*uInt;
   if(bk){
-   vec3 top=mix(vec3(.03,.07,.13),vec3(.46,.58,.7),day);vec3 bot=mix(vec3(.08,.15,.23),vec3(.78,.85,.91),day);
+   vec3 top=mix(vec3(.03,.07,.13),vec3(.17,.27,.38),day);vec3 bot=mix(vec3(.08,.15,.23),vec3(.4,.52,.63),day);
    over(c,a,mix(top,bot,smoothstep(0.,1.,uv.y)),.98);
    float fg=fbm(vec2(uv.x*1.5-t*.015*uDir,uv.y*2.4)+fbm(uv*2.+t*.01)*.7);
    over(c,a,mix(vec3(.2,.3,.42),vec3(.92,.96,1.),day),smoothstep(.35,.8,fg)*(.2+.12*uInt));
@@ -10516,8 +10523,8 @@ void main(){
    float fw=clamp((6.-uTmp)/16.,0.,1.3)*smoothstep(0.,4.,uAge);
    if(bk){
     vec3 top=mix(vec3(.04,.07,.14),vec3(.16,.26,.4),day);vec3 bot=mix(vec3(.1,.15,.24),vec3(.55,.68,.8),day);
-    over(c,a,mix(top,bot,smoothstep(0.,1.,uv.y)),.5);
-    over(c,a,mix(vec3(.7,.8,1.),vec3(.95,.92,.88),day),exp(-ds*1.7)*.3*dl);
+    over(c,a,mix(top,bot,smoothstep(0.,1.,uv.y)),.2);
+    over(c,a,mix(vec3(.7,.8,1.),vec3(.95,.92,.88),day),exp(-ds*1.7)*.12*dl);
     over(c,a,vec3(.02,.04,.08),smoothstep(.5,1.3,length((uv-vec2(asp*.5,.5))*vec2(1.,1.12)))*.28);
    } else {
     for(int i=0;i<12;i++){if(float(i)>=uNR)break;vec4 r=uR[i];
@@ -10757,7 +10764,7 @@ const MAXS=48,STR=13;
 let frostImg=null,frostCb=[];function frostLoad(cb){if(frostImg&&frostImg.complete&&frostImg.naturalWidth){cb(frostImg);return;}frostCb.push(cb);if(!frostImg){frostImg=new Image();frostImg.onload=()=>{frostCb.splice(0).forEach(f=>f(frostImg));};frostImg.src=window.__FROST_SRC||'frost.png';}}
 class Layer{
  constructor(cls,z,pass){this.pass=pass;this.c=document.createElement('canvas');this.c.className=cls;this.c.setAttribute('aria-hidden','true');
-  Object.assign(this.c.style,{position:'absolute',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:String(z)});
+  Object.assign(this.c.style,{position:'fixed',inset:'0',width:'100%',height:'100%',pointerEvents:'none',zIndex:String(z)});
   this.ok=this.init();}
  init(){const gl=this.gl=this.c.getContext('webgl',{alpha:true,premultipliedAlpha:true,antialias:false,depth:false,stencil:false,powerPreference:'low-power'});
   if(!gl)return false;this.pf=prog(gl,VS_F,FS_F);this.ps=prog(gl,VS_S,FS_S);if(!this.pf||!this.ps)return false;
@@ -10817,8 +10824,8 @@ const ccols=new Float32Array(36);
 function cardCol(e){if(e.__wxc&&jellyOn)return e.__wxc;if(jellyOn)return[.04,.19,.17];const cs=getComputedStyle(e);let m=(cs.backgroundColor||'').match(/[\d.]+/g),rgb=null,al=1;if(m&&m.length>=3){rgb=[+m[0],+m[1],+m[2]];al=m.length>3?+m[3]:1;}
  if(!rgb||al<.5){const all=[...(cs.backgroundImage||'').matchAll(/#([0-9a-f]{6})\b|rgba?\(([^)]+)\)/gi)];const l=all.length?all[all.length-1]:null;if(l){if(l[1]){const h=l[1];rgb=[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)];al=1;}else{const q=l[2].split(',').map(Number);rgb=q.slice(0,3);al=q.length>3?q[3]:1;}}}
  if(!rgb||al<.05){rgb=[11,52,48];al=1;}const bg=[5,26,24],f=al>=1?1:Math.max(al,.6);return e.__wxc=rgb.map((v,i)=>(v*f+bg[i]*(1-f))/255);}
-function readRects(){nrect=0;if(!host)return;const hr=host.getBoundingClientRect();const els=[...host.querySelectorAll('[data-weather-surface],.cd,.qa,.hero2')];let rsum=0,rn=0;
- for(const e of els){if(nrect>=12)break;const r=e.getBoundingClientRect();if(r.width<60||r.height<24)continue;if(r.top<hr.top+8||r.top>hr.bottom-30)continue;
+function readRects(){nrect=0;if(!host)return;const hr={left:0,top:0,bottom:H,height:H};const els=host.querySelectorAll('[data-weather-surface],.cd,.qa,.hero2,.ntb');let rsum=0,rn=0;
+ for(const e of els){if(nrect>=12)break;const r=e.getBoundingClientRect();if(r.width<60||r.height<24)continue;if(r.bottom<4||r.top>H-4)continue;
   rects[nrect*4]=(r.left-hr.left)/hr.height;rects[nrect*4+1]=(r.top-hr.top)/hr.height;rects[nrect*4+2]=r.width/hr.height;rects[nrect*4+3]=r.height/hr.height;{const br=parseFloat(getComputedStyle(e).borderTopLeftRadius);if(br>0){rsum+=br/hr.height;rn++;}}const cc=cardCol(e);ccols[nrect*3]=cc[0];ccols[nrect*3+1]=cc[1];ccols[nrect*3+2]=cc[2];nrect++;}
  if(rn)radU=Math.max(.012,Math.min(.06,rsum/rn));}
 function windVals(){let lean=.06,dir=1,sp=.25;if(weather){const ms=weather.wind/3.6;sp=clamp(ms/12,0,1);const a=weather.direction*Math.PI/180;const east=-Math.sin(a);dir=east>=0?1:-1;lean=dir*sp*.35*Math.abs(Math.sin(a)*.6+.4);}
@@ -10893,10 +10900,10 @@ function stepSprites(dt){const wv=windVals();const g=gust;const rs=scene==='wind
   flowAround(s,dt);
   if(s.y>H+40||(rs&&((wv.dir>0&&s.x>W+40)||(wv.dir<0&&s.x<-40)))||s.x>W+80||s.x<-80){spawn(s,false);}}
  }
-function setup(){host=document.querySelector('[data-weather-home],#home-screen,.home-screen');if(!host)return false;if(getComputedStyle(host).position==='static')host.style.position='relative';host.style.isolation='isolate';
- L.forEach(l=>l.destroy());L=[];const b=new Layer('weather-layer-back',-1,0),f=new Layer('weather-layer-front',30,1);
- if(!b.ok||!f.ok){b.destroy();f.destroy();return false;}L=[b,f];host.prepend(b.c);host.append(f.c);return true;}
-function resize(){if(!host)return;const r=host.getBoundingClientRect();W=Math.max(1,r.width);H=Math.max(1,r.height);const dpr=Math.min(window.devicePixelRatio||1,2);
+function setup(){host=document.querySelector('[data-weather-home],#home-screen,.home-screen');if(!host)return false;
+ L.forEach(l=>l.destroy());L=[];const b=new Layer('weather-layer-back',-1,0),f=new Layer('weather-layer-front',4,1);
+ if(!b.ok||!f.ok){b.destroy();f.destroy();return false;}L=[b,f];document.body.appendChild(b.c);document.body.appendChild(f.c);return true;}
+function resize(){if(!host)return;W=Math.max(1,document.documentElement.clientWidth||window.innerWidth);H=Math.max(1,window.innerHeight);const dpr=Math.min(window.devicePixelRatio||1,2);
  const sp=['spring','summer','autumn','wind'].includes(scene);const s=(scene==='spring'||scene==='summer'||scene==='autumn'||scene==='wind')?Math.min(dpr,1)*(effLevel()==='light'?.55:.8):Math.min(dpr,sp?1.5:1)*(effLevel()==='light'?.7:(sp?.95:.72));L.forEach(l=>l.size(W,H,s));buildSprites();}
 function isHome(){const a=document.querySelector('[data-screen].is-active,[data-screen][aria-hidden="false"]');if(a)return a.dataset.screen==='home';return !!host&&!host.hidden&&getComputedStyle(host).display!=='none';}
 function visibility(){homeActive=isHome();const show=running&&homeActive&&effLevel()!=='off'&&scene!=='off';L.forEach(l=>l.c.style.visibility=show?'visible':'hidden');show?resume():pause();}
@@ -10904,7 +10911,7 @@ function tick(t){raf=requestAnimationFrame(tick);if(!running||!homeActive||effLe
  if(!lastT)lastT=t;const raw=(t-lastT)/1000;if(t-lastDraw<1000/30-2)return;lastDraw=t;const dt=clamp(raw,0,.05)*spd*autoSpeed();lastT=t;T+=dt;
  gustT-=dt;if(gustT<=0){gust=rand(.1,1);gustT=rand(4,9);}gust=Math.max(0,gust-dt*.08);
  const tv=tempVals(),wv=windVals();if(scene==='spring'&&springVar===3)computeBranch();stepSprites(dt);if(scene==='autumn'&&springVar===0){let k=0;for(const s of sprites){if(k>=7)break;if(s.au&&s.fr){br[4*k]=s.x/H;br[4*k+1]=s.y/H;br[4*k+2]=s.size/H;br[4*k+3]=s.rot;k++;}}for(;k<7;k++){br[4*k]=-9;br[4*k+1]=-9;br[4*k+2]=0;br[4*k+3]=0;}}
- if(T-rectT>.4){readRects();syncJelly();rectT=T;}
+ if(T-rectT>.4||scrollDirty){readRects();scrollDirty=false;if(T-rectT>.4){syncJelly();rectT=T;}}
  const nw=new Date();const st={tmp:(weather&&weather.temp!=null)?weather.temp:15,hr:(weather&&weather.hour!=null)?weather.hour:nw.getHours()+nw.getMinutes()/60,vr:springVar,br,age:T-sceneT0,seas:Math.max(0,seasIdx()),nr:nrect,rad:radU,rects,cc:ccols,T,scene:SC[scene]||0,lean:wv.lean,gust:(scene==='wind'||wv.sp>.5)?gust:0,int:intensity(),cold:tv.cold,hot:tv.hot,q:effLevel()==='light'?.5:1,dir:wv.dir};
  const t0=performance.now();L.forEach(l=>l.draw(st));
  frames++;avgDt+=raw;if(frames>=90){const a=avgDt/frames;acc=a;frames=0;avgDt=0;if(a>1/9&&level==='full'&&!degraded&&T>8){slow++;if(slow>=5){degraded=true;buildSprites();resize();}}else slow=0;}}
@@ -10917,7 +10924,7 @@ async function start(){if(running)return;running=true;try{const sv=localStorage.
  mq=window.matchMedia?.('(prefers-reduced-motion: reduce)');reduced=!!mq?.matches;mq?.addEventListener?.('change',e=>{reduced=e.matches;update();});
  if(navigator.getBattery){try{battery=await navigator.getBattery();battery.addEventListener('levelchange',update);battery.addEventListener('chargingchange',update);}catch(_){}}
  if(!setup()){running=false;return;}resize();
- if('ResizeObserver'in window){ro=new ResizeObserver(()=>resize());ro.observe(host);}else window.addEventListener('resize',resize);
+ if('ResizeObserver'in window){ro=new ResizeObserver(()=>resize());ro.observe(host);}window.addEventListener('resize',resize);window.addEventListener('scroll',()=>{scrollDirty=true},{passive:true,capture:true});
  document.addEventListener('visibilitychange',visibility);window.addEventListener('storage',e=>{if(e.key===SK){try{const sv=localStorage.getItem(SK);level=LEVELS.includes(sv)?sv:'full';forced=sv==='full';}catch(_){}update();}if(e.key===LK)refresh(true);});
  mo=new MutationObserver(visibility);mo.observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden','aria-hidden']});
  await refresh();update();}
@@ -10970,6 +10977,26 @@ $("mwx").onclick=()=>{render();$("wxs").classList.add("on")};
 $("wxx").onclick=()=>$("wxs").classList.remove("on");
 $("wxs").addEventListener("click",e=>{if(e.target===$("wxs"))$("wxs").classList.remove("on")});
 $("wxl").onclick=e=>{const b=e.target.closest("[data-w]");if(!b)return;try{window.Weather&&window.Weather.setLevel(b.dataset.w)}catch(err){}if(!window.Weather){try{b.dataset.w==="auto"?localStorage.removeItem(SK):localStorage.setItem(SK,b.dataset.w)}catch(err){}}render()};
+
+/* Qaytganda salom: uzoq yo'qlikdan keyin bir marta */
+(function(){
+  const LO="lastopen",DAY=864e5;
+  let prev=null;try{prev=+localStorage.getItem(LO)||null}catch(e){}
+  const stamp=()=>{try{localStorage.setItem(LO,String(Date.now()))}catch(e){}};
+  if(!prev){stamp();return}
+  const gap=Date.now()-prev;
+  setTimeout(()=>{stamp();},2500);
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")stamp()});
+  if(gap<3*DAY)return;
+  const days=Math.floor(gap/DAY);
+  setTimeout(()=>{try{
+    if(localStorage.getItem("rgset")!=="1"||document.querySelector(".sheet.on"))return;
+    $("bkp").textContent=T("Oxirgi marta "+days+" kun oldin kirgan edingiz. Namoz vaqtlari va bugungi namozlaringiz shu yerda.");
+    $("bks").classList.add("on");
+  }catch(e){}},4200);
+  $("bkx").onclick=()=>$("bks").classList.remove("on");
+  $("bks").addEventListener("click",e=>{if(e.target===$("bks"))$("bks").classList.remove("on")});
+})();
 render();
 wxCoords();
 function boot(){try{if(window.Weather){window.__wxOn=1;window.Weather.start()}}catch(e){}}
