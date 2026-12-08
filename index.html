@@ -3279,6 +3279,17 @@ var k0="zumrad";try{k0=localStorage.getItem("pal")||"zumrad"}catch(e){}
 if(k0!=="zumrad"&&X.ok(k0))X.set(k0,true);
 })();
 </script>
+<style id="cyfix">
+.mhd{flex-wrap:wrap;row-gap:8px}
+.mhd>div{flex:1 1 110px;min-width:0}
+.mhd .mpl{flex:none;margin-left:auto}
+html[lang="uz-Cyrl"] .mhd>div{flex-basis:calc(100% - 80px)}
+html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
+#mscrw{flex-wrap:wrap;row-gap:8px}
+#mscrw .mt{flex:1 1 100px;min-width:0}
+@media(max-width:380px){#list li{gap:10px;padding:14px 14px 14px 14px}#list li b{width:62px;font-size:22px}#list li.mark{padding:11px 14px}#list li.mark b{width:62px;font-size:22px}#list li.mark svg{width:20px;height:20px}#list li svg{width:20px;height:20px}#list li .chip{font-size:10.5px;padding:3px 7px}}
+@media(max-width:330px){#list li svg{display:none}}
+</style>
 </head>
 <body data-scr="t0">
 <div id="prt"></div>
@@ -7832,7 +7843,7 @@ setTimeout(blOffer,3500);
 const LC=(()=>{
  const CY={a:"а",b:"б",c:"ц",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",y:"й",z:"з"};
  const APO="‘’ʻʼ'`ʹ′",LET=/[A-Za-zЀ-ӿҒғҚқҲҳЎў]/,LAT=/[A-Za-z]/;
- const KEEP=/(https?:\/\/\S+|[\w.+-]+@[\w.-]+|\b[\w-]+\.(?:uz|com|org|net|html|json|png|apk)\b|@\w+|\b(?:GPS|SMS|PDF|APK|QR|URL|ID|AM|PM|OK|Wi-Fi|PWA)\b|\b(?=[IVX]\b|[IVX]{2,}\b)X{0,3}(?:IX|IV|V?I{0,3})\b)/;
+ const KEEP=/(https?:\/\/\S+|[\w.+-]+@[\w.-]+|\b[\w-]+\.(?:uz|com|org|net|html|json|png|apk)\b|@\w+|\b(?:GPS|SMS|PDF|APK|QR|URL|ID|AM|PM|OK|Wi-Fi|PWA|KFGQPC|QUL)\b|\b(?=[IVX]\b|[IVX]{2,}\b)X{0,3}(?:IX|IV|V?I{0,3})\b)/;
  const EXC={iyun:"июн",iyul:"июл",yanvar:"январ",sentabr:"сентябр",oktabr:"октябр",noyabr:"ноябр",dekabr:"декабр",shvetsariya:"швейцария"};
  const cap=(w,r)=>w===w.toUpperCase()&&w.length>1?r.toUpperCase():w[0]!==w[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r;
  const conv0=s=>{let out="";const n=s.length;
@@ -8592,7 +8603,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.77";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="6.78";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
