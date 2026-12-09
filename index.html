@@ -8616,7 +8616,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.80";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="6.82";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
@@ -10591,9 +10591,9 @@ void main(){
    float fl=.9+.1*sin(t*2.7)*sin(t*1.3+1.);
    over(c,a,vec3(1.,.62,.22),exp(-length((uv-vec2(asp*.97,.1))*vec2(1.,1.15))*3.2)*.34*fl*mix(1.,.45,day));
    vec3 rc=mix(vec3(.6,.75,.88),vec3(.92,.97,1.),day);
-   over(c,a,rc,rstreak(uv,t,24.,3.,.55+.4*I,slant,.5,.95)*.11);
-   over(c,a,rc,rstreak(uv,t,50.,11.,.4+.5*I,slant,.95,.6)*.2);
-   over(c,a,rc,rstreak(uv+vec2(.011,0.),t,50.,12.,.3+.4*I,slant,.95,.6)*.1);
+   over(c,a,rc,rstreak(uv,t,24.,3.,(.55+.4*I)*.6,slant,.5,.95)*.11);
+   over(c,a,rc,rstreak(uv,t,50.,11.,(.4+.5*I)*.6,slant,.95,.6)*.2);
+   over(c,a,rc,rstreak(uv+vec2(.011,0.),t,50.,12.,(.3+.4*I)*.6,slant,.95,.6)*.1);
    // puddle
    float pz=smoothstep(.84,.9,uv.y);
    over(c,a,vec3(.01,.04,.06),pz*.55);
@@ -10607,8 +10607,8 @@ void main(){
    for(int i=0;i<16;i++){if(float(i)>=uNR)break;gRC=uRC[i];gK=clamp(min(uR[i].z,uR[i].w)/.17,.42,1.);vec4 r=uR[i];
     ins=max(ins,1.-smoothstep(-.004,.004,sdRB(uv,r,uRad)));}
    vec3 rc=mix(vec3(.8,.9,.98),vec3(1.),day);
-   over(c,a,rc,rstreak(uv,t,32.,21.,.15+.3*I,slant,1.7,.85)*.4*dl*(1.-ins*.9));
-   over(c,a,rc,rstreak(uv+vec2(.006,0.),t,16.,23.,.07+.16*I,slant,2.1,1.)*.22*dl*(1.-ins*.9));
+   over(c,a,rc,rstreak(uv,t,32.,21.,(.15+.3*I)*.6,slant,1.7,.85)*.4*dl*(1.-ins*.9));
+   over(c,a,rc,rstreak(uv+vec2(.006,0.),t,16.,23.,(.07+.16*I)*.6,slant,2.1,1.)*.22*dl*(1.-ins*.9));
    for(int i=0;i<16;i++){if(float(i)>=uNR)break;gRC=uRC[i];gK=clamp(min(uR[i].z,uR[i].w)/.17,.42,1.);vec4 r=uR[i];
     float dd=sdRB(uv,r,uRad);
     if(dd>.012)continue;
@@ -10859,7 +10859,7 @@ function ltRim(g,w,h,r,warm){ // yoz: yorug‘lik taralishi (yuqori-chap chet)
  g.save();ltRR(g,0,0,w,h,r);g.lineWidth=1.4;const gr=g.createLinearGradient(0,0,w*.6,h*.5);gr.addColorStop(0,'rgba(255,236,170,.6)');gr.addColorStop(1,'rgba(255,236,170,0)');g.strokeStyle=gr;g.stroke();g.restore();}
 /* Qirov kuchi (0..1): haqiqiy harorat (sovuq bo'lsa kuchli) va kun vaqti (tunda kuchliroq, kunduzi yengil) */
 function ltWin(){let c=0;try{c=tempVals().cold;}catch(_){}const d=new Date(),h=(weather&&weather.hour!=null)?weather.hour:d.getHours()+d.getMinutes()/60;
- const nt=(h<6||h>=18)?1:(h<8||h>=16.5)?.6:.35;return Math.round(clamp((.12+.88*c)*(.55+.45*nt),.08,1)*4)/4;}
+ const nt=(h<6||h>=18)?1:(h<8||h>=16.5)?.6:.35;return Math.round(clamp((.12+.88*c)*(.55+.45*nt)*1.2,.1,1)*8)/8;}
 const ltCardC=new Map();
 function ltCard(o,sceneK,lv,ds,cold,mz){mz=mz||[];
  const w=o.w,h=o.h,r=o.c.map(v=>Math.max(14,v*H));const key=sceneK+'|'+lv+'|'+Math.round(w)+'x'+Math.round(h)+'|'+r.map(Math.round)+'|'+Math.round(o.x)+','+Math.round(o.y)+'|'+ds+'|'+ltWin()+'|'+mz.map(m=>Math.round(m.x)+','+Math.round(m.y)).join(';');
@@ -10869,7 +10869,7 @@ function ltCard(o,sceneK,lv,ds,cold,mz){mz=mz||[];
  try{
   if(sceneK==='winter'){ltFrost(g,w,h,r,rng,ltWin());if(mz.length)ltMelt(g,w,h,r,rng,mz);}
   else if(sceneK==='snow'){ltFrost(g,w,h,r,rng,Math.max(.5,ltWin()));ltCap(g,w,h,r,rng,.7+.1*lv);if(mz.length)ltMelt(g,w,h,r,rng,mz);}
-  else if(sceneK==='rain'){ltDrops(g,w,h,r,rng,.55+lv*.3);}
+  else if(sceneK==='rain'){ltDrops(g,w,h,r,rng,(.55+lv*.3)*.7);}
   else if(sceneK==='spring'){if(o.h>110&&o.w>200&&lv<2)ltVine(g,w,h,r,rng);}
   else if(sceneK==='summer'){ltRim(g,w,h,r,1);}
  }catch(e){console.error('LT',e&&e.message);}
@@ -10919,7 +10919,7 @@ class LiteFx{ // ekranga mahkam, har kadr yangilanadigan zarralar
  size(w,h){const dpr=window.devicePixelRatio||1;this.fs=Math.min(dpr,1.25);const pw=Math.round(w*this.fs),ph=Math.round(h*this.fs);if(this.c.width!==pw||this.c.height!==ph){this.c.width=pw;this.c.height=ph;}this.key='';}
  destroy(){this.c.remove();}
  build(sk,I,sp){const p=[];const R=rand;
-  if(sk==='rain'){const n=Math.round(26+125*I);for(let i=0;i<n;i++){const z=Math.random();const cls=z<.4?0:z<.78?1:2;p.push({cl:cls,x:R(-60,W+60),y:R(-H,H),l:[R(10,18),R(18,30),R(30,50)][cls],v:[R(520,700),R(800,1000),R(1100,1450)][cls]});}}
+  if(sk==='rain'){const n=Math.round(16+75*I);for(let i=0;i<n;i++){const z=Math.random();const cls=z<.4?0:z<.78?1:2;p.push({cl:cls,x:R(-60,W+60),y:R(-H,H),l:[R(10,18),R(18,30),R(30,50)][cls],v:[R(520,700),R(800,1000),R(1100,1450)][cls]});}}
   if(sk==='snow'){const n=Math.round(34+120*I);for(let i=0;i<n;i++){const z=Math.random();p.push({z,x:R(0,W),y:R(-H,H),r:1.1+z*3.1,v:15+z*46,ph:R(0,6.3),sw:R(6,18)});}}
   this.p=p;}
  draw(st){const g=this.g,fs=this.fs;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,this.c.width,this.c.height);if(st.scene<=0)return;
@@ -11018,7 +11018,7 @@ function chooseScene(){const rem=window.APP_CONFIG?.weather?.mode;const sel=MODE
 function tempVals(){let cold=0,hot=0;if(override.temp==='cold')cold=1;else if(override.temp==='hot')hot=1;else if(override.temp==='normal'){}
  else if(weather){cold=clamp((8-weather.temp)/14,0,1);hot=clamp((weather.temp-28)/10,0,2.2);}return{cold,hot};}
 function intensity(){return weather&&weather.intensity!=null?weather.intensity:.55;}
-function autoSpeed(){const I=intensity();if(scene==='rain')return .85+.45*I;if(scene==='snow'||scene==='winter')return .9+.3*I;if(scene==='wind')return .85+.5*windVals().sp;return 1;}
+function autoSpeed(){const I=intensity();if(scene==='rain')return .5+.2*I;if(scene==='snow'||scene==='winter')return .9+.3*I;if(scene==='wind')return .85+.5*windVals().sp;return 1;}
 const GREEN=[[.34,.56,.18],[.27,.47,.14],[.44,.64,.22],[.22,.42,.13]];
 function effS(){if(scene!=='wind')return scene;return['spring','summer','autumn','winter'][seasIdx()]||'spring';}
 function seasIdx(){if(scene==='spring')return 0;if(scene==='summer')return 1;if(scene==='autumn')return 2;if(scene==='winter'||scene==='snow')return 3;if(scene==='wind'){if(weather&&weather.season)return{spring:0,summer:1,autumn:2,winter:3}[weather.season];if(weather&&weather.temp<=1)return 3;return{spring:0,summer:1,autumn:2,winter:3}[dateSeason()];}return -1;}
