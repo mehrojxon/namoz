@@ -14,7 +14,7 @@ self.addEventListener("activate", e => e.waitUntil(
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   if (e.request.headers.has("range")) return;
-  if (/qp-(\d+\.bin|idx\.json)|quran-(meta|text|audio)\.json|UthmanicHafs/.test(e.request.url)) {
+  if (/qp-(\d+\.bin|idx\.json)|quran-(meta|text|audio)\.json|UthmanicHafs|ms-p\d+\.jpg/.test(e.request.url)) {
     e.respondWith(caches.match(e.request.url).then(r => r || fetch(e.request.url).then(n => { const k = n.clone(); if (n.ok) caches.open(C).then(c => c.put(e.request.url, k)); return n; }).catch(() => caches.match(e.request.url, { ignoreSearch: true }).then(x => x || Response.error()))));
     return;
   }
@@ -25,7 +25,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(e.request.url, { cache: "no-store" }).catch(() => caches.match(k).then(r => r || Response.error())));
     return;
   }
-  if (u.searchParams.has("v") && /\/(three\.min|bog|jannat)\.js$/.test(u.pathname)) { // versiyali 3D fayl: aynan shu versiya saqlangan bo'lsa darhol, bo'lmasa bir marta olib saqlanadi
+  if (u.searchParams.has("v") && /\/(three\.min|bog|jannat|ms)\.js$/.test(u.pathname)) { // versiyali 3D fayl: aynan shu versiya saqlangan bo'lsa darhol, bo'lmasa bir marta olib saqlanadi
     e.respondWith(caches.match(e.request.url).then(hit => hit || fetch(e.request.url).then(r => { if (r.ok) { const cl = r.clone(); caches.open(C).then(c => c.put(e.request.url, cl)); } return r; }).catch(() => caches.match(k).then(r => r || Response.error()))));
     return;
   }
