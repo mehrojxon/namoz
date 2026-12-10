@@ -25,7 +25,7 @@ self.addEventListener("fetch", e => {
     e.respondWith(fetch(e.request.url, { cache: "no-store" }).catch(() => caches.match(k).then(r => r || Response.error())));
     return;
   }
-  if (u.searchParams.has("v") && /\/(three\.min|bog|jannat|ms)\.js$/.test(u.pathname)) { // versiyali 3D fayl: aynan shu versiya saqlangan bo'lsa darhol, bo'lmasa bir marta olib saqlanadi
+  if (u.searchParams.has("v") && /\/(three\.min|bog|jannat|ms|kf)\.js$/.test(u.pathname)) { // versiyali 3D fayl: aynan shu versiya saqlangan bo'lsa darhol, bo'lmasa bir marta olib saqlanadi
     e.respondWith(caches.match(e.request.url).then(hit => hit || fetch(e.request.url).then(r => { if (r.ok) { const cl = r.clone(); caches.open(C).then(c => c.put(e.request.url, cl)); } return r; }).catch(() => caches.match(k).then(r => r || Response.error()))));
     return;
   }
