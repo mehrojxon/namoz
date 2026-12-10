@@ -77,24 +77,42 @@ function flat(p){
 }
 function halt(){clearInterval(tmr);tmr=0;try{au.pause()}catch(e){}S.play=0}
 function leave(){halt();S.sel=-1;S.seq=0;S.reps=0;S.done=0}
+const AB=new Map();
+function getA(a){
+  let e=AB.get(a);
+  if(e){AB.delete(a);AB.set(a,e);return e.p}
+  const p=fetch("ms-a"+pad(a)+".mp3?v="+APPV,{headers:{Range:"bytes=0-"}}).then(r=>{if(!r.ok)throw new Error("net");return r.blob()}).then(b=>{if(!b.size)throw new Error("empty");return URL.createObjectURL(new Blob([b],{type:"audio/mpeg"}))});
+  e={p};AB.set(a,e);
+  p.catch(()=>{if(AB.get(a)===e)AB.delete(a)});
+  while(AB.size>5){let d=0;for(const [k,v] of AB){if(k!==a&&k!==curA){AB.delete(k);v.p.then(u=>URL.revokeObjectURL(u),()=>{});d=1;break}}if(!d)break}
+  return p;
+}
+function warm(p){
+  const l=[...new Set(P[p].s.map(s=>s[0]))];
+  (async()=>{for(const a of l){if(S.p!==p||S.v!=="page")return;try{await getA(a)}catch(e){return}}})();
+}
+function playFail(i,p){if(run&&run.i===i&&run.p===p){curA=-1;S.play=0;mark();try{toast("Audio ochilmadi. Internetni tekshiring")}catch(e){}}}
 function playIdx(i,seq,keepReps){
   const L=flat(S.p),it=L[i];if(!it)return;
   clearInterval(tmr);tmr=0;
   if(!keepReps)S.reps=0;
   S.sel=i;S.seq=!!seq;S.play=1;S.done=0;run={i,p:S.p};
+  const pg=S.p;
   const go=()=>{
     if(!S.play||!run||run.i!==i||run.p!==S.p)return;
     try{au.currentTime=it.f/1000}catch(e){}
     au.playbackRate=S.rate;
     const pr=au.play();
-    if(pr&&pr.catch)pr.catch(()=>{S.play=0;mark();try{toast("Audio ochilmadi. Internetni tekshiring")}catch(e){}});
+    if(pr&&pr.catch)pr.catch(e=>{if(e&&e.name==="AbortError")return;playFail(i,pg)});
+    clearInterval(tmr);
     tmr=setInterval(()=>{if(au.currentTime*1000>=it.t-15||au.ended)fin()},25);
   };
   if(curA!==it.a){
-    curA=it.a;
-    au.src="ms-a"+pad(it.a)+".mp3?v="+APPV;
-    au.addEventListener("loadedmetadata",go,{once:true});
-    au.load();
+    try{au.pause()}catch(e){}
+    getA(it.a).then(u=>{
+      if(!S.play||!run||run.i!==i||run.p!==S.p)return;
+      if(curA!==it.a){curA=it.a;au.src=u;au.addEventListener("loadedmetadata",go,{once:true});au.load();warm(pg)}else go();
+    },()=>playFail(i,pg));
   }else go();
   mark();
 }
