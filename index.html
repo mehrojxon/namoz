@@ -3220,45 +3220,6 @@ html[data-pal=marvarid] .gzr{filter:grayscale(.85) brightness(1.1)}
 
 /* ===== Muallimi soniy ===== */
 #tm .ms-in{margin:2px 2px 14px;font-size:15px;line-height:1.55;color:var(--mut)}
-#tm .ms-l{display:grid;gap:8px}
-#tm .ms-r{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left;font:inherit}
-#tm .ms-r b{display:block;font-size:17px;font-weight:650;line-height:1.3}
-#tm .ms-r small{display:block;margin-top:3px;font-size:13.5px;color:var(--mut)}
-#tm .ms-r svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#tm .ms-hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 10px}
-#tm .ms-ht{text-align:center;min-width:0}
-#tm .ms-ht b{display:block;font-size:18px;font-weight:650;line-height:1.25}
-#tm .ms-ht small{display:block;font-size:13px;color:var(--mut);margin-top:1px}
-#tm .ms-nb{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ac)}
-#tm .ms-nb:disabled{opacity:.35}
-#tm .ms-nb svg,#tm .ms-pb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#tm .ms-pb svg{fill:currentColor;stroke:none}
-#tm .ms-im{overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff;touch-action:pan-x pan-y}
-#tm .ms-im img{display:block;width:100%;height:auto;max-width:none}
-#tm .ms-im.z img{width:210%}
-#tm .ms-im.t1{background:#efe3c2}
-#tm .ms-im.t1 img{mix-blend-mode:multiply}
-#tm .ms-im.t2{background:#0b1514;border-color:#264743}
-#tm .ms-im.t2 img{filter:invert(1) brightness(.92)}
-#tm .ms-th{display:flex;justify-content:center;gap:6px;margin:0 0 4px}
-#tm .ms-th button{min-height:36px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 13.5px/1 inherit;font-family:inherit}
-#tm .ms-th button.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
-#tm .ms-zh{margin:6px 0 12px;text-align:center;font-size:12.5px;color:var(--mut)}
-#tm .ms-tx{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-#tm .ms-tx p{margin:0 0 12px;font-size:16px;line-height:1.7}
-#tm .ms-tx p:last-child{margin:0}
-#tm .ms-cv{display:flex;align-items:center;justify-content:center;min-height:220px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
-#tm .ms-ct{font:600 30px var(--fd);color:var(--ink);text-align:center;padding:0 16px}
-#tm .ms-em{padding:28px 12px;text-align:center;color:var(--mut);border:1px dashed var(--line);border-radius:12px}
-#tm .ms-pl{position:sticky;bottom:calc(8px + env(safe-area-inset-bottom,0px));margin:12px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:0 6px 22px rgba(0,0,0,.18)}
-#tm .ms-ch{display:flex;gap:6px;overflow-x:auto;padding:0 0 8px;scrollbar-width:none}
-#tm .ms-ch::-webkit-scrollbar{display:none}
-#tm .ms-ch button{flex:none;min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px/1 inherit;font-family:inherit}
-#tm .ms-ch button.on{background:var(--ac);border-color:var(--ac);color:var(--bg)}
-#tm .ms-ct2{display:flex;align-items:center;gap:10px}
-#tm .ms-pb{flex:none;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:0;background:var(--ac);color:var(--bg)}
-#tm #msrg{flex:1;min-width:0;accent-color:var(--ac)}
-#tm .ms-tm{flex:none;font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums;min-width:74px;text-align:right}
 </style>
 <script id="palx">
 (function(){
@@ -8669,7 +8630,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.83";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="6.84";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
