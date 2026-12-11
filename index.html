@@ -4092,6 +4092,9 @@ function drawH(){
 }
 $("hkt").onclick=()=>{const m=$("hkm"),o=m.classList.toggle("clamp");$("hkt").textContent=o?"Davomini o‘qish":"Yig‘ish"};
 async function hikmatSync(){
+  try{const q=await fetch(SB+"/rest/v1/rpc/hikmat_bugun",{method:"POST",headers:H(),body:"{}",cache:"no-store"});
+    if(q.ok){const j=await q.json(),x=Array.isArray(j)?j[0]:j;
+      if(x&&typeof x==="object"){HK={matn:x.matn||"",manba:x.manba||""};localStorage.setItem("hikmat",JSON.stringify(HK));drawH();return}}}catch(e){}
   try{const r=await fetch(SB+"/rest/v1/hikmat?select=matn,manba&id=eq.1",{headers:H(),cache:"no-store"});
     if(!r.ok)return;const a=await r.json();
     if(a[0]){HK={matn:a[0].matn||"",manba:a[0].manba||""};localStorage.setItem("hikmat",JSON.stringify(HK));drawH()}}catch(e){}
@@ -7208,6 +7211,104 @@ async function hikmatSave(){
     }else say("Hikmat saqlandi ✓");
   }catch(e){say("Saqlanmadi. Qaytadan urinib ko‘ring")}
 }
+/* --- Kun hikmati ombori --- */
+let HKO={items:[],set:{},ok:false},HKF="",HKQ="";
+const hkToday=()=>new Date(Date.now()+5*36e5).toISOString().slice(0,10);
+function hkHtml(){return `<div id="hko"><div id="hkv1">
+<div class="ac"><div class="arw" style="margin-top:0"><div><b>Avtomatik hikmat</b><div class="ah" style="margin:2px 0 0">Har kuni ombordan bittasi chiqadi. Hamma foydalanuvchida bir xil, takrorlanmaydi.</div></div><button type="button" class="tg" id="hk_avto" data-h="avto" role="switch" aria-checked="false" aria-label="Avtomatik hikmat"></button></div>
+<div class="arw"><div><b>Har kuni ertalab bildirishnoma</b><div class="ah" style="margin:2px 0 0">Soat 07:00 da yuboriladi. Buning uchun hikmat_push_cron.sql Supabase’da bir marta ishga tushirilgan bo‘lishi kerak.</div></div><button type="button" class="tg" id="hk_push" data-h="push" role="switch" aria-checked="false" aria-label="Kunlik bildirishnoma"></button></div></div>
+<div class="ac"><div class="ag">Hozir foydalanuvchilarda</div><div class="ah" id="hk_now" style="margin:4px 0 0">Yuklanmoqda…</div></div>
+<button class="abt" type="button" data-h="new">${ADI.pl} Hikmat qo‘shish</button>
+<div class="ac"><select class="asel" id="hk_f"></select><input class="ain" id="hk_q" placeholder="Matn yoki manba bo‘yicha qidirish" style="margin-top:8px" autocomplete="off"></div>
+<div class="ac" id="hk_l"><div class="ah">Yuklanmoqda…</div></div>
+<div class="ac"><div class="ag">Qo‘lda yozilgan hikmat</div><div class="ah">Avtomatik o‘chiq bo‘lganda yoki ombor bo‘sh bo‘lsa shu ko‘rinadi.</div><textarea id="hkx_m" rows="5" placeholder="Hikmatli so‘z yoki hadis matni"></textarea><input id="hs" placeholder="Manba (masalan: Imom Buxoriy, Sahih)">
+<label class="zsw"><input type="checkbox" id="hkx_p"><span>Saqlagach hamma foydalanuvchiga bildirishnoma yuborish</span></label>
+<button class="abt" type="button" data-h="msave">Saqlash</button><button type="button" class="alink dng" id="hdel">Hikmatni o‘chirib qo‘yish</button></div>
+</div><div id="hkv2" style="display:none"></div></div>`}
+function hkInit(){
+  HKF="";HKQ="";$("abody").onclick=hkClick;$("abody").oninput=hkInput;
+  $("hkx_m").value=HK.matn;$("hs").value=HK.manba;hkLoad();
+}
+async function hkLoad(){
+  const t=await tok();if(!t){showAdm();return}
+  try{
+    const [a,b]=await Promise.all([fetch(SB+"/rest/v1/hikmat_ombor?select=*&order=tartib.asc,id.asc",{headers:H(t),cache:"no-store"}),fetch(SB+"/rest/v1/hikmat?select=avto,push_avto,bugun_id,bugun_sana&id=eq.1",{headers:H(t),cache:"no-store"})]);
+    if(!a.ok||!b.ok)throw 0;
+    HKO.items=await a.json();HKO.set=(await b.json())[0]||{};HKO.ok=true;
+  }catch(e){HKO.ok=false}
+  if(AS==="hikmat"&&$("hko"))hkDraw();
+}
+async function hkNow(){
+  const e=$("hk_now");if(!e)return;
+  try{const r=await fetch(SB+"/rest/v1/rpc/hikmat_bugun",{method:"POST",headers:H(),body:"{}",cache:"no-store"});if(!r.ok)throw 0;
+    const j=await r.json(),x=Array.isArray(j)?j[0]:j;
+    e.textContent=x&&x.matn?x.matn+(x.manba?" — "+x.manba:""):"Hozir hikmat ko‘rsatilmaydi.";
+  }catch(er){e.textContent=HK.matn?HK.matn+(HK.manba?" — "+HK.manba:""):"Hozir hikmat ko‘rsatilmaydi."}
+}
+function hkDraw(){
+  if(!$("hko"))return;
+  const set=HKO.set||{},tg=(id,on)=>{const b=$(id);b.classList.toggle("on",!!on);b.setAttribute("aria-checked",on?"true":"false")};
+  tg("hk_avto",set.avto);tg("hk_push",set.push_avto);
+  const it=HKO.items,n1=it.filter(x=>x.tur==="oyat").length,n2=it.length-n1;
+  const f=$("hk_f");f.innerHTML=`<option value="">Hammasi (${it.length})</option><option value="oyat">Oyatlar (${n1})</option><option value="qolda">Mening yozganlarim (${n2})</option>`;f.value=HKF;
+  hkRows();hkNow();
+}
+function hkRows(){
+  const box=$("hk_l");if(!box)return;
+  if(!HKO.ok){box.innerHTML='<div class="ah">Ombor ochilmadi. Supabase’da hikmat_ombor.sql ni bir marta ishga tushiring, so‘ng bu bo‘limni qayta oching.</div>';return}
+  let L=HKO.items.slice();if(HKF)L=L.filter(x=>x.tur===HKF);
+  const q=LQ(HKQ).trim().toLowerCase();if(q)L=L.filter(x=>[x.matn,x.manba].some(s=>s&&LQ(String(s)).toLowerCase().includes(q)));
+  const td=hkToday(),pin=HKO.set&&HKO.set.bugun_id,pd=HKO.set&&HKO.set.bugun_sana===td;
+  box.innerHTML=L.length?L.map(x=>{const tx=String(x.matn),sh=tx.length>90?tx.slice(0,88)+"…":tx;
+    const pn=pd&&pin===x.id;
+    return `<div class="air${x.faol?"":" off"}"><div class="aim"><b>${esc(sh)}</b><small>${esc(x.manba||"Manbasiz")} · ${x.tur==="oyat"?"Oyat":"Mening"}${pn?" · bugun":""}${x.faol?"":" · pauzada"}</small></div><div class="aia">${atg("htog",x.id,x.faol)}<span class="sp" style="flex:1"></span>${aib("hpin","pn",x.id,"",!x.faol,"Bugun shu chiqsin")}${aib("hed","ed",x.id,"",0,"Tahrirlash")}${aib("hdl","tr",x.id,"dn",0,"O‘chirish")}</div></div>`}).join(""):'<div class="ah">Hech narsa topilmadi.</div>';
+}
+function hkInput(e){
+  if(e.target.id==="hk_q"){HKQ=e.target.value;hkRows()}
+}
+function hkEdit(id){
+  const d=id?HKO.items.find(x=>x.id===id):{matn:"",manba:"",faol:true,tur:"qolda"};if(!d)return;
+  $("hkv1").style.display="none";const v=$("hkv2");v.style.display="";v.dataset.id=id||"";
+  v.innerHTML=`<button class="abk" type="button" data-h="back">${ADI.bk} Ro‘yxatga qaytish</button>
+  <div class="ac"><label class="afl" for="hke_m">Matn <em>(majburiy)</em></label><textarea class="ata" id="hke_m" rows="6" placeholder="Hikmatli so‘z, oyat yoki hadis matni">${esc(d.matn||"")}</textarea>
+  <label class="afl" for="hke_b">Manba <em>(ixtiyoriy)</em></label><input class="ain" id="hke_b" value="${esc(d.manba||"")}" placeholder="Masalan: Imom Buxoriy, Sahih">
+  <div class="arw"><b>Aylanishda qatnashsin</b><button type="button" class="tg${d.faol?" on":""}" id="hke_f" data-h="ef" role="switch" aria-checked="${d.faol?"true":"false"}" aria-label="Aylanishda qatnashsin"></button></div>
+  <div class="ah">O‘chirib qo‘ysangiz, hikmat omborda qoladi, lekin avtomatik chiqmaydi.</div></div>
+  <button class="abt" type="button" data-h="save">Saqlash</button>`;
+  $("abody").scrollTop=0;
+}
+async function hkClick(e){
+  if(e.target.id==="hdel"){hikmatDel();return}
+  const b=e.target.closest("[data-h],[data-a2]");if(!b||b.disabled)return;
+  const a=b.dataset.h||b.dataset.a2,id=+b.dataset.id||0;
+  try{
+    if(a==="back"){$("hkv2").style.display="none";$("hkv1").style.display="";return}
+    if(a==="new"){hkEdit(0);return}
+    if(a==="ef"){b.classList.toggle("on");b.setAttribute("aria-checked",b.classList.contains("on"));return}
+    if(a==="hed"){hkEdit(id);return}
+    if(a==="avto"||a==="push"){
+      const k=a==="avto"?"avto":"push_avto",n=!(HKO.set&&HKO.set[k]);
+      if(a==="avto"&&n&&!HKO.items.some(x=>x.faol)){asay("Avval ombor to‘lsin: kamida bitta faol hikmat kerak");return}
+      await sbw("PATCH","hikmat?id=eq.1",{[k]:n});HKO.set[k]=n;hkDraw();
+      asay(a==="avto"?(n?"Avtomatik hikmat yoqildi ✓":"Avtomatik hikmat o‘chirildi ✓"):(n?"Kunlik bildirishnoma yoqildi ✓":"Kunlik bildirishnoma o‘chirildi ✓"));return}
+    if(a==="htog"){const d=HKO.items.find(x=>x.id===id);if(!d)return;const n=!d.faol;await sbw("PATCH","hikmat_ombor?id=eq."+id,{faol:n});d.faol=n;hkRows();hkNow();asay(n?"Aylanishga qaytdi ✓":"Pauzaga qo‘yildi ✓");return}
+    if(a==="hpin"){await sbw("PATCH","hikmat?id=eq.1",{bugun_id:id,bugun_sana:hkToday()});HKO.set.bugun_id=id;HKO.set.bugun_sana=hkToday();hkRows();hkNow();asay(HKO.set.avto?"Bugun shu chiqadi ✓":"Bugunga belgilandi. Avtomatik yoqilganda ko‘rinadi ✓");return}
+    if(a==="hdl"){
+      const d=HKO.items.find(x=>x.id===id);if(!d)return;
+      if(!await aconfirm("Bu hikmat ombordan butunlay o‘chiriladi. Davom etasizmi?"))return;
+      await sbw("DELETE","hikmat_ombor?id=eq."+id);HKO.items=HKO.items.filter(x=>x.id!==id);hkDraw();asay("O‘chirildi ✓");return}
+    if(a==="save"){
+      const m=nap($("hke_m").value.trim()),sr=nap($("hke_b").value.trim()),on=$("hke_f").classList.contains("on"),id0=+$("hkv2").dataset.id||0;
+      if(!m){asay("Matnni yozing");return}
+      b.disabled=true;
+      try{
+        if(id0){const r=await sbw("PATCH","hikmat_ombor?id=eq."+id0,{matn:m,manba:sr||null,faol:on});const i=HKO.items.findIndex(x=>x.id===id0);if(i>=0&&r[0])HKO.items[i]=r[0]}
+        else{const r=await sbw("POST","hikmat_ombor",{matn:m,manba:sr||null,tur:"qolda",faol:on,tartib:Math.max(0,...HKO.items.map(x=>x.tartib||0))+1});if(r[0])HKO.items.push(r[0])}
+      }finally{b.disabled=false}
+      $("hkv2").style.display="none";$("hkv1").style.display="";hkDraw();asay("Saqlandi ✓");return}
+    if(a==="msave"){await hikmatSave();hkNow();return}
+  }catch(er){if(!er||er.message!=="auth")asay(/HTTP 404|HTTP 400/.test(String(er&&er.message))?"Supabase’da hikmat_ombor.sql ni ishga tushiring":"Saqlanmadi. Qaytadan urinib ko‘ring")}
+}
 function parseKanal(txt){
   const T=String(txt||"").toLowerCase().replace(/[\u200b\u00a0]/g," ");
   const P={bomdod:/(бомдод|бомдот|bomdod|bomdot|fajr)/,quyosh:/(қуёш|куёш|quyosh|kuyosh|восход)/,peshin:/(пешин|peshin|зухр|zuhr)/,asr:/(аср|asr)/,shom:/(шом|shom|магриб|maghrib)/,xufton:/(хуфтон|ҳуфтон|хуфтан|xufton|hufton|хофтон|иша|isha)/};
@@ -7428,12 +7529,7 @@ const ASEC={
  namoz:{t:"Namoz statistikasi",d:"Daftarda anonim qo‘shilganlarning haftalik natijasi",ns:1,
   html:()=>`<section class="adst"><div class="adrg"><div class="adrh"><b>Anonim namoz statistikasi</b></div><div class="ah" style="margin:6px 0 0">Faqat daftarda “Anonimlik”ni o‘zi yoqqan foydalanuvchilarning haftalik (juma — payshanba) umumiy sonlari. Ism, joylashuv va kunlik belgilar yuborilmaydi.</div></div><div id="nsb"><div class="adrg"><div class="adrn">Yuklanmoqda…</div></div></div></section>`,
   init:()=>nsInit(),save:()=>{}},
- hikmat:{t:"Kun hikmati",d:"Matnni yozish va xabar yuborish",
-  html:()=>`<div class="ac"><div class="ag">Matn</div><textarea id="hkx_m" rows="6" placeholder="Hikmatli so‘z yoki hadis matni"></textarea><input id="hs" placeholder="Manba (masalan: Imom Buxoriy, Sahih)"></div>
-   <div class="ac"><label class="zsw"><input type="checkbox" id="hkx_p"><span>Saqlagach hamma foydalanuvchiga bildirishnoma yuborish</span></label></div>
-   <div class="ac"><div class="ag">Hikmatni o‘chirish</div><div class="ah">Bosh sahifadagi “Kun hikmati” kartasi hamma foydalanuvchida yashiriladi. Keyin yangi matn yozib saqlasangiz, u yana ko‘rinadi.</div><button type="button" class="alink dng" id="hdel">Hikmatni o‘chirib qo‘yish</button></div>`,
-  init:()=>{$("hkx_m").value=HK.matn;$("hs").value=HK.manba},
-  save:hikmatSave}
+ hikmat:{t:"Kun hikmati",d:"Ombor, avtomatik chiqarish va qo‘lda yozish",ns:1,html:hkHtml,init:hkInit,save:()=>{}}
 };
 let AST=0,AE=null,AEUP=null,AS=null,AD={},AS_SV=null,LKS={},AV={},VS=null,VINIT=null;
 function aHome(){
@@ -8008,7 +8104,8 @@ const ADI={
  tr:'<svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg>',
  pl:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
  bk:'<svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>',
- rv:'<svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4"/></svg>'
+ rv:'<svg viewBox="0 0 24 24"><path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4"/></svg>',
+ pn:'<svg viewBox="0 0 24 24"><path d="M12 4l2.4 5 5.6.8-4 3.9.9 5.5L12 16.6 7.1 19.2 8 13.7 4 9.8 9.6 9z"/></svg>'
 };
 Object.assign(AI,{
  duo:'<path d="M3 12.5c0 4.2 3.6 7.5 9 7.5s9-3.3 9-7.5"/><path d="M3 12.5l4 .8M21 12.5l-4 .8"/><path d="M12 2.8l1.1 2.4 2.6.3-1.9 1.8.5 2.6L12 8.6 9.7 9.9l.5-2.6-1.9-1.8 2.6-.3z"/>',
@@ -8637,7 +8734,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.94";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="6.95";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
