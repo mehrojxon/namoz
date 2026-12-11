@@ -37,12 +37,21 @@ self.addEventListener("fetch", e => {
   }));
 });
 
+// Yangi o'zbek lotin alifbosi: O' G' Sh Ch -> Ö Ğ Ş Ç (matn o'zgarmaydi, faqat harflar). Rejim ilovadan keladi: n yangi, l eski, c kirill.
+const NEWL = /[ĞğŞşÇçÖö]/, CAPL = /[A-ZĞŞÇÖ]/;
+const toNew = s => String(s == null ? "" : s).replace(/([oOgG])[‘’ʻʼ'`ʹ′]/g, (m, x) => x === "o" ? "ö" : x === "O" ? "Ö" : x === "g" ? "ğ" : "Ğ").replace(/[sS][hH]/g, m => m[0] === "S" ? "Ş" : "ş").replace(/[cC][hH]/g, m => m[0] === "C" ? "Ç" : "ç");
+const toOld = s => { s = String(s == null ? "" : s); return !NEWL.test(s) ? s : s.replace(/Ğ/g, "G‘").replace(/ğ/g, "g‘").replace(/Ö/g, "O‘").replace(/ö/g, "o‘").replace(/[ŞşÇç]/g, (m, i, t) => { const b = (m === "Ş" || m === "ş") ? "sh" : "ch"; if (m === "ş" || m === "ç") return b; return (CAPL.test(t[i + 1] || "") || CAPL.test(t[i - 1] || "")) ? b.toUpperCase() : b[0].toUpperCase() + b[1]; }); };
 self.addEventListener("push", e => {
   let d = { title: "Jannat sari", body: "" };
   try { d = e.data.json(); } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title, {
-    body: d.body, icon: "icon.svg", badge: "icon.svg", tag: d.tag || "jannat", renotify: true
-  }));
+  e.waitUntil((async () => {
+    let m = "n";
+    try { const r = await (await caches.open("jannat-mode")).match("mode"); if (r) m = await r.text(); } catch (x) {}
+    const f = m === "l" ? toOld : m === "c" ? (t => t) : toNew;
+    return self.registration.showNotification(f(d.title || "Jannat sari"), {
+      body: f(d.body || ""), icon: "icon.svg", badge: "icon.svg", tag: d.tag || "jannat", renotify: true
+    });
+  })());
 });
 self.addEventListener("notificationclick", e => {
   e.notification.close();
