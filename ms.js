@@ -24,6 +24,15 @@ const ic={
 };
 const css=`
 #tm .ms-in{margin:2px 2px 14px;font-size:15px;line-height:1.55;color:var(--mut)}
+#tm .ms-of{margin:0 0 12px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+#tm .ms-of b{display:block;font-size:15px;color:var(--ink)}
+#tm .ms-of small{display:block;margin:4px 0 0;font-size:13px;line-height:1.5;color:var(--mut)}
+#tm .ms-ob{display:flex;gap:8px;margin:12px 0 0}
+#tm .ms-ob button{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px/1 inherit;font-family:inherit}
+#tm .ms-ob button.p{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+#tm .ms-op{height:4px;margin:12px 0 0;border-radius:2px;background:var(--line);overflow:hidden}
+#tm .ms-op i{display:block;height:100%;background:var(--ac)}
+#tm .ms-ok{margin:0 2px 12px;font-size:12.5px;color:var(--mut)}
 #tm .ms-l{display:grid;gap:8px}
 #tm .ms-r{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);text-align:left;font:inherit}
 #tm .ms-r b{display:block;font-size:17px;font-weight:650;line-height:1.3}
@@ -132,9 +141,61 @@ au.addEventListener("ended",()=>{if(S.play)fin()});
 const pgT=p=>p===1?"Muqova":p+"-sahifa";
 const pgS=p=>p>=2&&p<=4?"Muqaddima · "+(p-1)+"/3":(P[p].t||"Muallimi soniy");
 const bms=()=>lsg("msbm",[]).filter(n=>n>=1&&n<=LAST);
+/* Internetsiz ishlashi: rasmlar va audio foydalanuvchi roziligi bilan saqlanadi */
+const OFC="namoz-v1",OFN=129;
+let OF={st:"",n:0,msg:""};
+const ofList=()=>{const a=[];for(let i=1;i<=LAST;i++)a.push("ms-q"+pad(i)+".jpg");for(let i=0;i<80;i++)a.push("ms-a"+pad(i)+".mp3");return a};
+const ofKey=u=>new URL(u,location.href).origin+new URL(u,location.href).pathname;
+function ofHtml(){
+  if(OF.st==="ask"){
+    let hint="";try{const c=navigator.connection;if(c&&c.type==="cellular")hint=" Hozir mobil internetdasiz, Wi-Fi’da saqlash qulayroq.";else if(c&&c.saveData)hint=" Trafikni tejash yoqilgan.";}catch(e){}
+    return '<div class="ms-of"><b>Internetsiz ishlashi uchun saqlash</b><small>Rasmlar va audio, taxminan 40 MB.'+hint+'</small><div class="ms-ob"><button type="button" class="p" data-of="go">Saqlash</button><button type="button" data-of="later">Keyinroq</button></div></div>'}
+  if(OF.st==="run")return '<div class="ms-of"><b>Saqlanmoqda…</b><small>'+OF.n+' / '+OFN+'</small><div class="ms-op" aria-hidden="true"><i style="width:'+(OF.n/OFN*100).toFixed(1)+'%"></i></div></div>';
+  if(OF.st==="err")return '<div class="ms-of"><b>Saqlash to‘xtadi</b><small>'+OF.msg+'</small><div class="ms-ob"><button type="button" class="p" data-of="go">Davom ettirish</button></div></div>';
+  if(OF.st==="done")return '<div class="ms-ok">Internetsiz ishlaydi ✓</div>';
+  return ""}
+function ofDraw(){if(typeof CUR==="undefined"||CUR!=="tm"||S.v!=="hub")return;const e=$("msoff");if(e)e.innerHTML=ofHtml()}
+async function ofCheck(){
+  if(OF.st==="run")return;
+  if(!("caches" in window)){OF.st="";ofDraw();return}
+  try{
+    const c=await caches.open(OFC);let n=0;
+    for(const u of ofList()){if(await c.match(ofKey(u)))n++}
+    OF.n=n;
+    if(n>=OFN)OF.st="done";
+    else if(+lsg("msoffno",0)>Date.now())OF.st="";
+    else OF.st="ask";
+  }catch(e){OF.st=""}
+  ofDraw();
+}
+async function ofRun(){
+  if(OF.st==="run")return;
+  try{const e=navigator.storage&&navigator.storage.estimate&&await navigator.storage.estimate();if(e&&e.quota&&e.quota-e.usage<150*1048576){OF.st="err";OF.msg="Telefon xotirasi yetarli emas (kamida 150 MB bo‘sh joy kerak).";ofDraw();return}}catch(x){}
+  OF.st="run";OF.n=0;ofDraw();
+  try{
+    const c=await caches.open(OFC);
+    for(const u of ofList()){
+      const k=ofKey(u);
+      if(!(await c.match(k))){
+        const r=await fetch(u,{cache:"no-store"});
+        if(!r.ok||r.status!==200)throw new Error("net");
+        const ct=r.headers.get("content-type")||"";
+        if(!/image|audio|octet/i.test(ct))throw new Error("net");
+        const b=await r.blob();
+        if(!b.size)throw new Error("net");
+        try{await c.put(k,new Response(b,{headers:{"content-type":ct}}))}catch(x){throw new Error("mem")}
+      }
+      OF.n++;ofDraw();
+    }
+    OF.st="done";lss("msoffno",0);ofDraw();
+  }catch(e){
+    OF.st="err";OF.msg=e&&e.message==="mem"?"Telefon xotirasi yetmadi. Joy bo‘shatib, davom ettiring.":"Internet uzildi yoki fayl kelmadi. Ulanganda davom ettiring. Saqlanganlari qoladi.";
+    ofDraw();
+  }
+}
 function hub(){
   const last=+lsg("mslast",0),b=bms();
-  let h='<div class="ms-in">Arab alifbosi va Qur’on o‘qishning dastlabki saboqlari. Sahifadagi harf yoki so‘z ustiga bossangiz, o‘qib beradi. Kitob o‘ngdan chapga o‘qiladi.</div><div class="ms-l">';
+  let h='<div class="ms-in">Arab alifbosi va Qur’on o‘qishning dastlabki saboqlari. Sahifadagi harf yoki so‘z ustiga bossangiz, o‘qib beradi. Kitob o‘ngdan chapga o‘qiladi.</div><div id="msoff">'+ofHtml()+'</div><div class="ms-l">';
   if(last>=1&&last<=LAST)h+='<button type="button" class="ms-r" data-go="'+last+'"><span><b>O‘qishni davom ettirish</b><small>'+last+'-sahifadan</small></span>'+ic.r+'</button>';
   if(b.length){
     const op=S.open===-2;
@@ -211,6 +272,8 @@ document.addEventListener("click",e=>{
   if(typeof CUR==="undefined"||CUR!=="tm")return;
   const t=e.target;let b;
   if(S.v==="hub"){
+    b=t.closest("[data-of]");
+    if(b){if(b.dataset.of==="go")ofRun();else{lss("msoffno",Date.now()+7*864e5);OF.st="";ofDraw()}return}
     b=t.closest("[data-g]");
     if(b){const i=+b.dataset.g,g=G[i];if(i===-2||g[1].length){S.open=S.open===i?-1:i;draw()}else go(g[2],g[3],true);return}
     b=t.closest("[data-go]");
@@ -252,5 +315,5 @@ addEventListener("popstate",()=>{
   if(typeof CUR==="undefined"||CUR!=="tm")return;
   if(S.v==="page"&&!(history.state&&history.state.ms)){leave();S.v="hub";draw();scrollTo(0,0)}
 });
-window.MS={au:au,enter(){leave();S.v="hub";draw()},stop(){leave();if(S.v==="page")S.v="hub"},_turn:turn};
+window.MS={au:au,enter(){leave();S.v="hub";draw();ofCheck()},stop(){leave();if(S.v==="page")S.v="hub"},_turn:turn};
 })();

@@ -8,11 +8,17 @@ self.addEventListener("install", e => {
   self.skipWaiting();
 });
 self.addEventListener("activate", e => e.waitUntil(
-  caches.open(C).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /qm5-\d+\.bin|mushaf-\d+\.bin/.test(k.url)).map(k => c.delete(k)))))
+  caches.open(C).then(c => c.keys().then(ks => Promise.all(ks.filter(k => /qm5-\d+\.bin|mushaf-\d+\.bin|ms-[pq]\d+\.jpg\?/.test(k.url)).map(k => c.delete(k)))))
     .catch(() => {}).then(() => clients.claim())
 ));
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  const mu = new URL(e.request.url);
+  if (/\/ms-(a\d+\.mp3|[pq]\d+\.jpg)$/.test(mu.pathname)) { // Muallimi soniy rasm/audio: versiyadan qat'i nazar bir marta saqlanadi (Range so'rovga ham to'liq javob beriladi)
+    const mk = mu.origin + mu.pathname;
+    e.respondWith(caches.match(mk).then(r => r || fetch(e.request).then(n => { if (n.status === 200 && /image|audio|octet/i.test(n.headers.get("content-type") || "")) { const cl = n.clone(); caches.open(C).then(c => c.put(mk, cl)); } return n; })));
+    return;
+  }
   if (e.request.headers.has("range")) return;
   if (/qp-(\d+\.bin|idx\.json)|quran-(meta|text|audio)\.json|UthmanicHafs|ms-[pq]\d+\.jpg/.test(e.request.url)) {
     e.respondWith(caches.match(e.request.url).then(r => r || fetch(e.request.url).then(n => { const k = n.clone(); if (n.ok) caches.open(C).then(c => c.put(e.request.url, k)); return n; }).catch(() => caches.match(e.request.url, { ignoreSearch: true }).then(x => x || Response.error()))));
