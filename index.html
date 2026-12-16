@@ -4352,13 +4352,29 @@ $("ztap").onclick=()=>{
 };
 $("reset").onclick=()=>{BOGP=0;BOGH=0;const d=zd();d.n=0;d.r=0;d.t=0;vib(40);showT();toast("Nolga qaytarildi")};
 /* Muallimi soniy (ms.js faqat ochilganda yuklanadi) */
+let MSLD=0,MSTRY=0;
+function msFail(m){
+  const r=$("msr");
+  r.innerHTML='<div style="margin:2px 2px 12px;font-size:15px;line-height:1.55;color:var(--mut)">'+m+'</div><button type="button" id="msre" style="padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px system-ui">Qayta urinish</button>';
+  $("msre").onclick=msEnter;
+}
+function msGo(){try{MS.enter()}catch(x){msFail("Bo‘lim ochilmadi ("+String(x&&x.message||"xato").slice(0,60)+").")}}
 function msEnter(){
-  if(window.MS){MS.enter();return}
-  const r=$("msr");r.innerHTML='<div class="ms-in">Yuklanmoqda…</div>';
-  const e=document.createElement("script");e.src="ms.js?v="+APPV;
-  e.onload=()=>{if(CUR==="tm")MS.enter()};
-  e.onerror=()=>{r.innerHTML='<div class="ms-in">Yuklanmadi. Internetni tekshirib, qayta oching.</div>'};
-  document.head.appendChild(e);
+  if(window.MS){msGo();return}
+  $("msr").innerHTML='<div class="ms-in">Yuklanmoqda…</div>';
+  if(MSLD)return;
+  MSLD=1;let done=0,el=null;
+  const u="ms.js?v="+APPV+(MSTRY?"&r="+Date.now():"");MSTRY++;
+  const fin=m=>{
+    if(done)return;done=1;MSLD=0;clearTimeout(tm);
+    if(m){try{if(el&&el.parentNode)el.parentNode.removeChild(el)}catch(x){}try{caches.open("namoz-v1").then(c=>c.delete("ms.js?v="+APPV)).catch(()=>{})}catch(x){}if(CUR==="tm")msFail(m);return}
+    if(CUR==="tm")msGo();
+  };
+  const tm=setTimeout(()=>fin("Yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring."),15000);
+  el=document.createElement("script");el.src=u;
+  el.onload=()=>fin(window.MS?"":"Fayl to‘liq kelmadi. Qayta urinib ko‘ring.");
+  el.onerror=()=>fin("Yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.");
+  document.head.appendChild(el);
 }
 /* Zikr bog‘i: 360° maskan (jannat.js faqat ochilganda yuklanadi) */
 let JSEL=["g",0],JLD=0,JOPEN=0;
@@ -8749,7 +8765,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.96";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="6.97";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
