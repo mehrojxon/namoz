@@ -150,7 +150,7 @@ function ofHtml(){
   if(OF.st==="ask"){
     let hint="";try{const c=navigator.connection;if(c&&c.type==="cellular")hint=" Hozir mobil internetdasiz, Wi-Fi’da saqlash qulayroq.";else if(c&&c.saveData)hint=" Trafikni tejash yoqilgan.";}catch(e){}
     return '<div class="ms-of"><b>Internetsiz ishlashi uchun saqlash</b><small>Rasmlar va audio, taxminan 40 MB.'+hint+'</small><div class="ms-ob"><button type="button" class="p" data-of="go">Saqlash</button><button type="button" data-of="later">Keyinroq</button></div></div>'}
-  if(OF.st==="run")return '<div class="ms-of"><b>Saqlanmoqda…</b><small>'+OF.n+' / '+OFN+'</small><div class="ms-op" aria-hidden="true"><i style="width:'+(OF.n/OFN*100).toFixed(1)+'%"></i></div></div>';
+  if(OF.st==="run"){const pc=Math.min(99,Math.floor(OF.n/OFN*100));return '<div class="ms-of"><b>Saqlanmoqda… '+pc+'%</b><small>'+OF.n+' / '+OFN+' fayl. Ekran ochiq tursin, uzilsa davom ettirish mumkin.</small><div class="ms-op" aria-hidden="true"><i style="width:'+pc+'%"></i></div></div>'}
   if(OF.st==="err")return '<div class="ms-of"><b>Saqlash to‘xtadi</b><small>'+OF.msg+'</small><div class="ms-ob"><button type="button" class="p" data-of="go">Davom ettirish</button></div></div>';
   if(OF.st==="done")return '<div class="ms-ok">Internetsiz ishlaydi ✓</div>';
   return ""}
@@ -162,34 +162,52 @@ async function ofCheck(){
     const c=await caches.open(OFC);let n=0;
     for(const u of ofList()){if(await c.match(ofKey(u)))n++}
     OF.n=n;
-    if(n>=OFN)OF.st="done";
+    const sj=await c.match("ms.js",{ignoreSearch:true});
+    if(n>=OFN&&sj)OF.st="done";
     else if(+lsg("msoffno",0)>Date.now())OF.st="";
     else OF.st="ask";
   }catch(e){OF.st=""}
   ofDraw();
+}
+async function ofGet(c,u){
+  const k=ofKey(u);
+  if(await c.match(k))return 0;
+  let er=null;
+  for(let t=0;t<3;t++){
+    const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),60000);
+    try{
+      const r=await fetch(u,{cache:"no-store",signal:ac.signal});
+      if(!r.ok||r.status!==200)throw new Error("net");
+      const ct=r.headers.get("content-type")||"";
+      if(!/image|audio|octet/i.test(ct))throw new Error("net");
+      const b=await r.blob();
+      clearTimeout(tm);
+      if(!b.size)throw new Error("net");
+      try{await c.put(k,new Response(b,{headers:{"content-type":ct}}))}catch(x){throw new Error("mem")}
+      return 1;
+    }catch(e){clearTimeout(tm);er=e;if(e&&e.message==="mem")throw e;await new Promise(z=>setTimeout(z,1500))}
+  }
+  throw er||new Error("net");
 }
 async function ofRun(){
   if(OF.st==="run")return;
   try{const e=navigator.storage&&navigator.storage.estimate&&await navigator.storage.estimate();if(e&&e.quota&&e.quota-e.usage<150*1048576){OF.st="err";OF.msg="Telefon xotirasi yetarli emas (kamida 150 MB bo‘sh joy kerak).";ofDraw();return}}catch(x){}
   OF.st="run";OF.n=0;ofDraw();
   try{
-    const c=await caches.open(OFC);
-    for(const u of ofList()){
-      const k=ofKey(u);
-      if(!(await c.match(k))){
-        const r=await fetch(u,{cache:"no-store"});
-        if(!r.ok||r.status!==200)throw new Error("net");
-        const ct=r.headers.get("content-type")||"";
-        if(!/image|audio|octet/i.test(ct))throw new Error("net");
-        const b=await r.blob();
-        if(!b.size)throw new Error("net");
-        try{await c.put(k,new Response(b,{headers:{"content-type":ct}}))}catch(x){throw new Error("mem")}
+    const c=await caches.open(OFC),L=ofList();
+    try{const sr=await fetch("ms.js?v="+APPV);if(sr&&sr.ok){}}catch(x){}
+    let i=0,fail=null;
+    const wk=async()=>{
+      while(i<L.length&&!fail){
+        const u=L[i++];
+        try{await ofGet(c,u);OF.n++;ofDraw()}catch(e){fail=e;return}
       }
-      OF.n++;ofDraw();
-    }
-    OF.st="done";lss("msoffno",0);ofDraw();
+    };
+    await Promise.all([wk(),wk()]);
+    if(fail)throw fail;
+    OF.st="done";lss("msoffno",0);ofCheck();ofDraw();
   }catch(e){
-    OF.st="err";OF.msg=e&&e.message==="mem"?"Telefon xotirasi yetmadi. Joy bo‘shatib, davom ettiring.":"Internet uzildi yoki fayl kelmadi. Ulanganda davom ettiring. Saqlanganlari qoladi.";
+    OF.st="err";OF.msg=e&&e.message==="mem"?"Telefon xotirasi yetmadi. Joy bo‘shatib, davom ettiring.":"Internet uzildi yoki sekin. Ulanganda davom ettiring, saqlanganlari qoladi.";
     ofDraw();
   }
 }
