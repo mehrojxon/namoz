@@ -7863,7 +7863,7 @@ $("kir").onclick=async()=>{
   say("");
   try{const r=await fetch(SB+"/auth/v1/token?grant_type=password",{method:"POST",headers:H(),body:JSON.stringify({email:$("em").value.trim(),password:$("pw").value})});
     const j=await r.json();if(!j.access_token)throw 0;setS(j);try{localStorage.setItem("ownerdev","1")}catch(e){}try{localStorage.setItem("aem",$("em").value.trim());navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}$("pw").value="";AS=null;showAdm()}
-  catch(e){say("Pochta yoki parol noto‘g‘ri")}
+  catch(e){say(e instanceof TypeError?"Internet yo‘q. Ulanib, qayta urinib ko‘ring":"Pochta yoki parol noto‘g‘ri")}
 };
 $("abody").addEventListener("click",e=>{
   const qk=e.target.closest("[data-qk]");
@@ -8768,7 +8768,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.01";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.02";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
