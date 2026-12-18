@@ -3720,7 +3720,7 @@ async function sync(){
 /* ===== E'lonlar va Juma/Hayit (sozlamalar ichida saqlanadi) ===== */
 function eLs(k,v){try{if(v===undefined)return localStorage.getItem(k)||"";localStorage.setItem(k,v)}catch(e){return""}}
 function eToday(){return new Date().toLocaleDateString("sv")}
-function eVil(){try{return(EL&&EL.mode!=="b"&&RG[EL.id])?RG[EL.id][4]:""}catch(e){return""}}
+function eVil(){try{return(EL&&EL.mode!=="b"&&!EL.far&&RG[EL.id])?RG[EL.id][4]:""}catch(e){return""}}
 function eList(){const a=D&&D.vaqtlar&&D.vaqtlar.elon;return Array.isArray(a)?a.filter(e=>e&&typeof e==="object"&&e.id&&e.t&&e.m):[]}
 function verCmp(a,b){const x=String(a).split(".").map(Number),y=String(b).split(".").map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d<0?-1:1}return 0}
 function nzGet(){const n=D&&D.vaqtlar&&D.vaqtlar.nazorat;return n&&typeof n==="object"&&!Array.isArray(n)?n:{}}
@@ -4153,11 +4153,12 @@ const RG=Object.fromEntries(REG.map(r=>[r[0],r]));
 const VOF=Object.fromEntries(REG.map(r=>[r[0],r[4]])),VFIRST=Object.fromEntries(VIL.map(v=>[v[0],v[2][0][0]])),VC=Object.fromEntries(VIL.map(v=>[v[0],[v[2].reduce((a,r)=>a+r[2],0)/v[2].length,v[2].reduce((a,r)=>a+r[3],0)/v[2].length]]));
 const DEGR=Math.PI/180,gpsLoc=()=>{const q=get("qloc",null);return q&&q.gps?q:null};
 let MINT=get("mint",{m:"auto"});
-function sunEv(dt,lat,lon){
+const tzOff=d=>-d.getTimezoneOffset();
+function sunEv(dt,lat,lon,off){if(off===undefined)off=300;
   const n=Math.round((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())-Date.UTC(dt.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1);
   const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
   const de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
-  const f=lat*DEGR,noon=720-4*lon-eq+300;
+  const f=lat*DEGR,noon=720-4*lon-eq+off;
   const H=a=>{const c=(Math.sin(a*DEGR)-Math.sin(f)*Math.sin(de))/(Math.cos(f)*Math.cos(de));return Math.acos(Math.max(-1,Math.min(1,c)))/DEGR*4};
   const asrA=Math.atan(1/(2+Math.tan(Math.abs(f-de))))/DEGR;
   return{bomdod:noon-H(-15),quyosh:noon-H(-0.833),peshin:noon,asr:noon+H(asrA),shom:noon+H(-0.833),xufton:noon+H(-15)};
@@ -4167,7 +4168,7 @@ function nearestReg(lat,lon){let b=null,bd=1e9;for(const r of REG){const dy=(r[2
 function myLoc(){
   if(MINT.m!=="auto"&&RG[MINT.m]){const r=RG[MINT.m];return{lat:r[2],lon:r[3],id:r[0],name:r[1],mode:"m"}}
   const q=gpsLoc();
-  if(q){const n=nearestReg(q.lat,q.lon);return{lat:q.lat,lon:q.lon,id:n.r[0],name:n.d<=40?n.r[1]:n.r[1]+" yaqinida",mode:"g"}}
+  if(q){const n=nearestReg(q.lat,q.lon);if(n.d>150)return{lat:q.lat,lon:q.lon,id:n.r[0],name:"Joylashuvingiz",mode:"g",far:1};return{lat:q.lat,lon:q.lon,id:n.r[0],name:n.d<=40?n.r[1]:n.r[1]+" yaqinida",mode:"g"}}
   const b=baseReg();return{lat:b[2],lon:b[3],id:b[0],name:b[1],mode:"b"}
 }
 const dStr=d=>d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate());
@@ -4181,6 +4182,8 @@ function calcV(vl,loc,today,ov,v){
   return o;
 }
 function calcT(loc,when,ov){
+  /* O‘zbekistondan tashqarida (eng yaqin mintaqagacha 150 km dan uzoq): faqat quyosh geometriyasi va qurilmaning vaqt mintaqasi */
+  if(loc.far){const td=when||new Date(),A=sunEv(td,loc.lat,loc.lon,tzOff(new Date(td.getFullYear(),td.getMonth(),td.getDate(),12))),o={};for(const[k]of N)o[k]=fT(A[k]);return o}
   const v=D.vaqtlar||{},b=baseReg(),today=when||new Date();
   if(v.h){let bd=new Date(v.bazaSana||D.yangilangan||"");if(isNaN(bd)||Math.abs(today-bd)>400*864e5)bd=today;else bd=new Date(bd.getFullYear(),bd.getMonth(),bd.getDate());
     const A=sunEv(today,loc.lat,loc.lon),B=sunEv(bd,b[2],b[3]),o={},sc=["*","v:"+VOF[loc.id],loc.id],mm=s=>{const[h,m]=String(s||"00:00").split(":");return+h*60+ +m};
@@ -4203,7 +4206,7 @@ function refT(){EL=myLoc();try{wxCoords()}catch(e){}ET=calcT(EL);for(const[k]of 
 const TM=k=>ET[k]||(D.vaqtlar||{})[k]||"--:--";
 const PER=["Bomdod vaqti","Peshindan oldingi vaqt","Peshin vaqti","Asr vaqti","Shom vaqti","Xufton vaqti"];
 function repReg(){
-  try{if(!EL||EL.mode==="b")return;const k=EL.id;if(localStorage.getItem("rgrep")===k)return;
+  try{if(!EL||EL.mode==="b"||EL.far)return;const k=EL.id;if(localStorage.getItem("rgrep")===k)return;
     fetch(SB+"/rest/v1/rpc/set_region",{method:"POST",headers:H(),body:JSON.stringify({p_d:localStorage.getItem("did"),p_r:k})}).then(r=>{if(r.ok)localStorage.setItem("rgrep",k)}).catch(()=>{})}catch(e){}
 }
 function pushReg(){
@@ -4211,8 +4214,8 @@ function pushReg(){
     if(!("serviceWorker" in navigator))return;
     /* Server hozircha eski 61 ta mintaqani biladi: yangi tuman bo‘lsa, unga eng yaqin eskisi yuboriladi (eslatma vaqti deyarli bir xil) */
     const SRV=new Set(["qarshi", "shahrisabz", "kitob", "guzor", "koson", "muborak", "dehqonobod", "chiroqchi", "yakkabogh", "qamashi", "andijon", "asaka", "shahrixon", "xonobod", "buxoro", "kogon", "gijduvon", "vobkent", "olot", "fargona", "margilon", "qoqon", "quvasoy", "rishton", "jizzax", "zomin", "gallaorol", "dostlik", "urganch", "xiva", "xonqa", "shovot", "namangan", "chust", "pop", "uchqorgon", "chortoq", "kosonsoy", "navoiy", "zarafshon", "uchquduq", "xatirchi", "samarqand", "kattaqorgon", "urgut", "ishtixon", "jomboy", "guliston", "yangiyer", "shirin", "sirdaryo", "termiz", "denov", "sherobod", "boysun", "qumqorgon", "nurafshon", "angren", "olmaliq", "chirchiq", "bekobod", "yangiyol", "toshkent", "nukus", "xojayli", "qongirot", "moynoq", "beruniy", "tortkol"]);
-    let r=(EL&&EL.mode!=="b")?EL.id:"";
-    if(r&&!SRV.has(r)&&RG[r]){let bd=1e9,bi="";for(const k of SRV){const q=RG[k];if(!q)continue;const d=Math.hypot((q[2]-RG[r][2])*111.2,(q[3]-RG[r][3])*111.2*Math.cos(RG[r][2]*DEGR));if(d<bd){bd=d;bi=k}}r=bi}
+    let r=(EL&&EL.mode!=="b")?(EL.far?"-":EL.id):"";
+    if(r&&r!=="-"&&!SRV.has(r)&&RG[r]){let bd=1e9,bi="";for(const k of SRV){const q=RG[k];if(!q)continue;const d=Math.hypot((q[2]-RG[r][2])*111.2,(q[3]-RG[r][3])*111.2*Math.cos(RG[r][2]*DEGR));if(d<bd){bd=d;bi=k}}r=bi}
     if(localStorage.getItem("plok")==="1")r="-";
     navigator.serviceWorker.ready.then(reg=>reg.pushManager.getSubscription()).then(sb=>{
       if(!sb)return;const key=sb.endpoint.slice(-24)+"|"+r;
@@ -6430,7 +6433,7 @@ async function fbSend(){
   const tx=$("fbtx").value.trim();if(tx.length<5||FBS.busy)return;
   FBS.busy=true;fbCount();fbMsg("Yuborilmoqda…");
   try{
-    const g=(EL&&EL.mode!=="b"&&RG[EL.id])?RG[EL.id]:null;
+    const g=(EL&&EL.mode!=="b"&&!EL.far&&RG[EL.id])?RG[EL.id]:null;
     const r=await fbRpc("send_feedback",{p_d:fbDev(),p_tur:FBS.t,p_matn:tx,p_viloyat:g?g[4]:"",p_mintaqa:g?g[0]:"",p_versiya:APPV});
     const M={limit:"Bugun 3 ta fikr yubordingiz. Ertaga yana yozishingiz mumkin.",qisqa:"Fikr juda qisqa. Kamida 5 ta belgi yozing.",uzun:"Fikr juda uzun. 1000 belgidan oshmasin.",takror:"Bu fikr allaqachon yuborilgan.",xato:"Yuborilmadi. Ilovani yangilab, qayta urinib ko‘ring."};
     if(r==="ok"){fbLs("fbd",null);fbLs("fbsent","1");$("fbtx").value="";fbCount();fbMsg("Rahmat! Fikringiz yuborildi.","o");FBS.list=null;fbLoad();vib&&vib(12)}
@@ -7933,7 +7936,7 @@ const BLO=[[0,"Belgilangan vaqtda"],[5,"5 daqiqa oldin"],[10,"10 daqiqa oldin"],
 function blOff(){const v=+localStorage.getItem("bloff");return BLO.some(x=>x[0]===v)?v:0}
 function blSub(){if(localStorage.getItem("plok")!=="1")return"";const l=BLO.find(x=>x[0]===blOff())[1];return" · "+l.charAt(0).toLowerCase()+l.slice(1)}
 const BLN={bomdod:"Bomdod",peshin:"Peshin",asr:"Asr",shom:"Shom",xufton:"Xufton"};
-/* Kelgusi 10 kun uchun aniq vaqtlar (O‘zbekiston vaqti, UTC+5) */
+/* Kelgusi 10 kun uchun aniq vaqtlar (O‘zbekistonda UTC+5; chet elda qurilma vaqt mintaqasi) */
 function planBuild(){
   if(!EL)return[];
   const o=blOff(),out=[],now=Date.now(),t0=new Date();
@@ -7941,7 +7944,7 @@ function planBuild(){
     const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i,12),T=calcT(EL,d);
     for(const k in BLN){
       const q=String(T[k]||"").split(":"),h=+q[0],m=+q[1];if(q.length<2||isNaN(h)||isNaN(m))continue;
-      const mm=h*60+m+(+UA[k]||0),ms=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),0,mm-300-o);
+      const mm=h*60+m+(+UA[k]||0),ms=Date.UTC(d.getFullYear(),d.getMonth(),d.getDate(),0,mm-(EL.far?tzOff(d):300)-o);
       if(ms<now-120000)continue;
       out.push({t:new Date(ms).toISOString(),ti:LC.t(o?BLN[k]+" vaqtiga "+o+" daqiqa qoldi":BLN[k]+" vaqti"),bo:LC.t(EL.name+" · "+fT(mm)),f:fT(mm-o)});
     }
@@ -7955,7 +7958,7 @@ function blClear(ep){
 async function planSync(force){
   try{
     if(!("serviceWorker" in navigator&&"Notification" in window)||Notification.permission!=="granted"||!bellWant()||!EL)return;
-    const key=[EL.id,blOff(),JSON.stringify(UA),(D&&D.yangilangan)||"",dStr(new Date())].join("|");
+    const key=[EL.far?EL.lat.toFixed(1)+","+EL.lon.toFixed(1):EL.id,blOff(),JSON.stringify(UA),(D&&D.yangilangan)||"",dStr(new Date())].join("|");
     if(!force&&localStorage.getItem("plkey")===key)return;
     const reg=await navigator.serviceWorker.ready,sb=await reg.pushManager.getSubscription();if(!sb)return;
     const items=planBuild();if(!items.length)return;
@@ -7999,7 +8002,7 @@ setTimeout(blOffer,3500);
 const LC=(()=>{
  const CY={a:"а",b:"б",c:"ц",d:"д",e:"е",f:"ф",g:"г",h:"ҳ",i:"и",j:"ж",k:"к",l:"л",m:"м",n:"н",o:"о",p:"п",q:"қ",r:"р",s:"с",t:"т",u:"у",v:"в",w:"в",x:"х",y:"й",z:"з"};
  const APO="‘’ʻʼ'`ʹ′",LET=/[A-Za-zЀ-ӿҒғҚқҲҳЎў]/,LAT=/[A-Za-z]/;
- const KEEP=/(https?:\/\/\S+|[\w.+-]+@[\w.-]+|\b[\w-]+\.(?:uz|com|org|net|html|json|png|apk)\b|@\w+|\b(?:GPS|SMS|PDF|APK|QR|URL|ID|AM|PM|OK|Wi-Fi|PWA|KFGQPC|QUL)\b|\b(?=[IVX]\b|[IVX]{2,}\b)X{0,3}(?:IX|IV|V?I{0,3})\b)/;
+ const KEEP=/(https?:\/\/\S+|[\w.+-]+@[\w.-]+|\b[\w-]+\.(?:uz|com|org|net|html|json|png|apk)\b|@\w+|\b(?:GPS|SMS|PDF|APK|QR|URL|ID|AM|PM|OK|Wi-Fi|PWA|KFGQPC|QUL|Open-Meteo)\b|\b(?=[IVX]\b|[IVX]{2,}\b)X{0,3}(?:IX|IV|V?I{0,3})\b)/;
  const EXC={iyun:"июн",iyul:"июл",yanvar:"январ",sentabr:"сентябр",oktabr:"октябр",noyabr:"ноябр",dekabr:"декабр",shvetsariya:"швейцария"};
  const cap=(w,r)=>w===w.toUpperCase()&&w.length>1?r.toUpperCase():w[0]!==w[0].toLowerCase()?r[0].toUpperCase()+r.slice(1):r;
  const conv0=s=>{let out="";const n=s.length;
@@ -8765,7 +8768,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="6.99";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.00";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
@@ -11368,7 +11371,7 @@ function pref(){try{const v=localStorage.getItem(OPT);return["auto","full","ligh
 function render(){
   const p=pref();
   $("mwxs").textContent=T(WXN[p]);
-  $("wxp").textContent=T("Bosh ekran haqiqiy ob-havo va faslga qarab jonlanadi. Sozlamada o‘zingiz yoqmaguningizcha ishlamaydi. Telefon sekinlashsa, “O‘chiq”ni tanlang.");
+  $("wxp").textContent=T("Bosh ekran haqiqiy ob-havo va faslga qarab jonlanadi. Sozlamada o‘zingiz yoqmaguningizcha ishlamaydi. Yoqsangiz, joylashuvingizning taxminiy koordinatalari (taxminan 11 km aniqlikda) ob-havo xizmatiga (Open-Meteo) yuboriladi. Telefon sekinlashsa, “O‘chiq”ni tanlang.");
   $("wxl").innerHTML=WXO.map(([v,n,d])=>'<button type="button" class="blr'+(v===p?" on":"")+'" data-w="'+v+'" aria-pressed="'+(v===p)+'"><span>'+T(n)+'<small>'+T(d)+'</small></span><span class="blc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span></button>').join("");
 }
 $("msoz").onclick=()=>$("sozs").classList.add("on");

@@ -14,7 +14,7 @@ a{color:#5ad2c0}
 .c{background:#0b3a35;border:1px solid rgba(240,201,105,.35);border-radius:16px;padding:14px 16px;margin-top:10px}
 </style></head><body><main>
 <h1>Maxfiylik siyosati</h1>
-<div class="d">“Jannat sari” ilovasi · Oxirgi yangilanish: 5-noyabr, 2026</div>
+<div class="d">“Jannat sari” ilovasi · Oxirgi yangilanish: 18-dekabr, 2026</div>
 
 <p>“Jannat sari” — namoz vaqtlari, qibla, tasbeh, Qur’on, hijriy taqvim, duolar va zakot hisobi uchun shaxsiy ilova. Biz sizning ma’lumotingizni hurmat qilamiz va faqat ilova ishlashi uchun zarur narsani olamiz. Reklama yo‘q, ma’lumot sotilmaydi.</p>
 
@@ -22,11 +22,16 @@ a{color:#5ad2c0}
 <ul>
 <li><b>Tasodifiy qurilma belgisi.</b> Ilova ishga tushganda tasodifiy raqam yaratiladi. U ism, telefon raqami yoki shaxsingizga bog‘liq narsa emas. Faqat foydalanuvchilar sonini sanash uchun kerak.</li>
 <li><b>Mintaqa nomi.</b> Siz tanlagan shahar yoki viloyat nomi (masalan, “Qarshi”). Namoz vaqtlari va bildirishnomalar shu mintaqa uchun hisoblanadi.</li>
-<li><b>Bildirishnoma manzili.</b> Faqat siz bildirishnomani o‘zingiz yoqsangiz, brauzer bergan texnik manzil saqlanadi. O‘chirsangiz, o‘chib ketadi.</li>
+<li><b>Ilova versiyasi.</b> Ilova ishga tushganda qurilma belgisi bilan birga ilovaning versiya raqami yuboriladi (yangilanishni kuzatish uchun).</li>
+<li><b>Bildirishnoma manzili va eslatma jadvali.</b> Faqat siz bildirishnomani o‘zingiz yoqsangiz, brauzer bergan texnik manzil saqlanadi. Namoz vaqti eslatmasi aniq vaqtida kelishi uchun kelgusi bir necha kunning namoz vaqtlari jadvali (vaqt, eslatma matni va mintaqa nomi) shu manzil bilan birga serverda saqlanadi. Bildirishnomani o‘chirsangiz, ular o‘chib ketadi.</li>
+<li><b>Fikr va takliflar.</b> Menyudagi “Fikr bildirish” orqali yozgan matningiz, fikr turi, qurilma belgisi, mintaqangiz va ilova versiyasi serverda saqlanadi. Admin javobi ilovada sizga ko‘rinadi. Fikrda shaxsiy ma’lumot (telefon raqami, parol va shu kabi) yozmang.</li>
 </ul>
 
 <h2>Joylashuv</h2>
-<p>Joylashuv (GPS) faqat siz ruxsat bersangiz va qibla yoki mintaqani aniqlash uchun ishlatiladi. Aniq koordinatalaringiz telefoningizdan chiqmaydi. Serverga faqat mintaqa nomi yuboriladi.</p>
+<p>Joylashuv (GPS) faqat siz ruxsat bersangiz va qibla yoki mintaqani aniqlash uchun ishlatiladi. Aniq koordinatalaringiz telefoningizdan chiqmaydi. Serverimizga faqat mintaqa nomi yuboriladi; O‘zbekistondan tashqarida bo‘lsangiz, mintaqa ham yuborilmaydi.</p>
+
+<h2>Ob-havo effekti (ixtiyoriy)</h2>
+<p>Bosh ekrandagi ob-havo effekti sukut bo‘yicha <b>o‘chiq</b>. Faqat Menyu › Sozlamalardan o‘zingiz yoqsangiz, joylashuvingizning <b>taxminiy</b> koordinatalari (taxminan 11 km aniqlikka yaxlitlangan) joriy ob-havoni olish uchun ochiq ob-havo xizmati Open-Meteo (api.open-meteo.com) ga yuboriladi. Ism, qurilma belgisi yoki boshqa ma’lumot yuborilmaydi. Effektni o‘chirsangiz, so‘rov to‘xtaydi.</p>
 
 <h2>Namoz daftari va anonim statistika</h2>
 <p>Namoz daftaringiz, qazo hisobi va xatm rejangiz faqat telefoningizda saqlanadi. Daftarning “Anonimlik” bo‘limida “Hamroh bo‘laman” tugmasini <b>o‘zingiz bossangiz</b>, haftada bir marta quyidagilar yuboriladi: tasodifiy qurilma belgisi, hafta boshi sanasi va har bir namoz vaqti bo‘yicha belgilangan kunlar soni (masalan, Bomdod 5, Peshin 6). Ism, joylashuv, kunlik belgilar va qazo soni yuborilmaydi. Statistika faqat umumiy ko‘rsatkichlar ko‘rinishida ishlatiladi: ilovada hamrohlar soni, o‘rtacha natija va namozlar bo‘yicha o‘rtacha foiz ko‘rsatiladi. Bu raqamlar kamida 10 ta qurilmadan hisoblanadi va hech kimning shaxsiy natijasi ko‘rinmaydi. Keyin shu bo‘limdan “To‘xtatish”ni bossangiz, yangi ma’lumot yuborilmaydi. Allaqachon yuborilgan ma’lumotni o‘chirishni xohlasangiz, quyidagi manzilga yozing.</p>
@@ -35,9 +40,10 @@ a{color:#5ad2c0}
 
 <h2>Uchinchi tomonlar</h2>
 <ul>
-<li>Ma’lumotlar bazasi: Supabase (mintaqa nomi, qurilma belgisi, bildirishnoma manzili).</li>
+<li>Ma’lumotlar bazasi: Supabase (mintaqa nomi, qurilma belgisi, ilova versiyasi, bildirishnoma manzili va eslatma jadvali, yozgan fikrlaringiz).</li>
 <li>Sayt joylashuvi: GitHub Pages.</li>
-<li>Qur’on tilovati audiosi tashqi serverlardan oqim bilan yuklanadi. Siz tinglashni bosganingizda, ular odatdagidek qurilmangizning IP manzilini ko‘radi.</li>
+<li>Qur’on tilovati audiosi tashqi serverlardan (Tarteel va EveryAyah) oqim bilan yuklanadi. Siz tinglashni bosganingizda, ular odatdagidek qurilmangizning IP manzilini ko‘radi.</li>
+<li>Ob-havo effekti yoqilgan bo‘lsa: Open-Meteo (taxminiy koordinatalar, yuqoridagi bo‘limga qarang).</li>
 </ul>
 <p>Ma’lumotni reklama yoki boshqa maqsadlar uchun hech kimga sotmaymiz va bermaymiz.</p>
 
@@ -45,7 +51,7 @@ a{color:#5ad2c0}
 <p>Ilova hamma uchun mos va bolalardan alohida shaxsiy ma’lumot so‘ramaydi.</p>
 
 <h2>Ma’lumotni o‘chirish</h2>
-<p>Telefondagi ma’lumotni ilovani o‘chirib yoki brauzer ma’lumotini tozalab o‘chirishingiz mumkin. Serverdagi qurilma belgisi va mintaqangizni o‘chirishni xohlasangiz, quyidagi manzilga yozing. Kerakli ma’lumotlarni o‘chirib beramiz.</p>
+<p>Telefondagi ma’lumotni ilovani o‘chirib yoki brauzer ma’lumotini tozalab o‘chirishingiz mumkin. Serverdagi qurilma belgisi, mintaqa, bildirishnoma manzili va yozgan fikrlaringizni o‘chirishni xohlasangiz, quyidagi manzilga yozing. Kerakli ma’lumotlarni o‘chirib beramiz.</p>
 
 <h2>Aloqa</h2>
 <div class="c">Savol va so‘rovlar uchun: <a href="mailto:iskandarovmehrojxon1@gmail.com">iskandarovmehrojxon1@gmail.com</a><br>Muallif: Iskandarov Mehrojxon Akbar o‘g‘li</div>
