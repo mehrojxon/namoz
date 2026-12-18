@@ -55,7 +55,7 @@ self.addEventListener("push", e => {
     try { const r = await (await caches.open("jannat-mode")).match("mode"); if (r) m = await r.text(); } catch (x) {}
     const f = m === "l" ? toOld : m === "c" ? (t => t) : toNew;
     return self.registration.showNotification(f(d.title || "Jannat sari"), {
-      body: f(d.body || ""), icon: "icon.svg", badge: "icon.svg", tag: d.tag || "jannat", renotify: true
+      body: f(d.body || ""), icon: "icon-192.png", badge: "icon.svg", tag: d.tag || "jannat", renotify: true
     });
   })());
 });

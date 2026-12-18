@@ -6356,7 +6356,7 @@ try{ndSum()}catch(e){}
 setTimeout(()=>{try{ndSum();xtDraw()}catch(e){}},1500);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){try{ndSum();xtDraw()}catch(e){}}});
 /* Xabarlar (admin yuborgan ommaviy xabarlar arxivi) */
-const XB={list:null,chk:0};
+const XB={list:null,chk:0,err:0};
 function xbLs(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
 function xbMine(a){const mv=eVil();return(Array.isArray(a)?a:[]).filter(x=>!(x.v&&x.v.length)||(mv&&x.v.includes(mv)))}
 function xbBadge(n){const b=$("mxabn");if(!b)return;b.style.display=n?"":"none";b.textContent=n||""}
@@ -6364,16 +6364,16 @@ function xbUnread(){const seen=+xbLs("xbs"),L=XB.list||[];return L.filter(x=>x.i
 function xbDraw(){
   const box=$("xbl");if(!box)return;const L=XB.list;
   if(L===null){box.innerHTML='<div class="fbe">Yuklanmoqda…</div>';return}
-  if(!L.length){box.innerHTML='<div class="fbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>Hozircha xabar yo‘q. Ma’muriyat xabar yuborsa, shu yerda saqlanadi.</div>';return}
+  if(!L.length){box.innerHTML='<div class="fbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>'+(XB.err?"Xabarlarni yuklab bo‘lmadi. Internetga ulanib, qayta oching.":"Hozircha xabar yo‘q. Ma’muriyat xabar yuborsa, shu yerda saqlanadi.")+'</div>';return}
   const seen=XB.seen||0,M=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
   box.innerHTML=L.map(x=>{const d=new Date(x.t);return `<div class="xbi${x.id>seen?" nw":""}"><b>${esc(x.s||"Jannat sari")}</b><small>${d.getDate()}-${M[d.getMonth()]}, ${String(d.getHours()).padStart(2,"0")}:${String(d.getMinutes()).padStart(2,"0")}</small><p>${esc(x.m)}</p></div>`}).join("");
 }
 async function xbLoad(force){
   const t=Date.now();if(!force&&t-XB.chk<180000)return;XB.chk=t;
   try{const a=await fbRpc("xabarlar_royxat",{});if(!Array.isArray(a))throw 0;
-    xbLs("xbc",JSON.stringify(a));XB.list=xbMine(a);
+    xbLs("xbc",JSON.stringify(a));XB.err=0;XB.list=xbMine(a);
     if(xbLs("xbs")===null){const mx=a.reduce((m,x)=>Math.max(m,x.id),0);xbLs("xbs",String(mx))}
-  }catch(e){if(XB.list===null){try{XB.list=xbMine(JSON.parse(xbLs("xbc")||"[]"))}catch(x){XB.list=[]}}}
+  }catch(e){if(xbLs("xbc")===null)XB.err=1;if(XB.list===null){try{XB.list=xbMine(JSON.parse(xbLs("xbc")||"[]"))}catch(x){XB.list=[]}}}
   xbBadge(xbUnread());if($("xb").classList.contains("on"))xbDraw();
 }
 function xbOpen(){
@@ -8054,7 +8054,7 @@ LC.apply();
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js");
 showT();setTimeout(()=>{try{draw()}catch(e){}},0);sync();bellInit();setTimeout(()=>{try{tqLoad().catch(()=>{})}catch(e){}},300);
 /* ===== Duo va zikrlar: foydalanuvchi qismi ===== */
-let DU=get("duo",{g:[],t:[],d:[]}),DGS=0,DTS=0,DQ="",DOP={};
+let DU=get("duo",{g:[],t:[],d:[]}),DGS=0,DTS=0,DQ="",DOP={},DUF=2;
 const DIC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.500c0 4.200 3.600 7.500 9 7.500s9-3.300 9-7.500"/><path d="M3 12.500l4 .8M21 12.500l-4 .8"/><path d="M12 2.800l1.100 2.400 2.600.3-1.900 1.800.5 2.600L12 8.600 9.700 9.900l.5-2.600-1.900-1.800 2.600-.3z"/></svg>';
 const nap=t=>t==null?t:String(t).replace(/([oOgG])['`ʻʼ’´]/g,'$1‘').replace(/([A-Za-z])['`ʼ´]([A-Za-z])/g,'$1’$2');
 const dsort=(a,b)=>(a.tartib-b.tartib)||(a.id-b.id);
@@ -8062,11 +8062,11 @@ async function duoSync(){
   try{
     const q=n=>fetch(SB+"/rest/v1/"+n+"?select=*&order=tartib.asc,id.asc",{headers:H(),cache:"no-store"}).then(r=>{if(!r.ok)throw 0;return r.json()});
     const [g,t,d]=await Promise.all([q("duo_guruh"),q("duo_turkum"),q("duo")]);
-    const nw={g,t,d};if(JSON.stringify(nw)===JSON.stringify(DU))return true;
+    const nw={g,t,d},ch=DUF!==0;DUF=0;if(JSON.stringify(nw)===JSON.stringify(DU)){if(ch&&CUR==="td")duoDraw();return true}
     DU=nw;try{localStorage.setItem("duo",JSON.stringify(DU))}catch(e){}
     if(CUR==="td")duoDraw();
     return true;
-  }catch(e){return false}
+  }catch(e){const ch=DUF!==1;DUF=1;if(ch&&CUR==="td"&&!DU.d.length)duoDraw();return false}
 }
 function duoVis(){
   const tm=new Map(DU.t.map(t=>[t.id,t])),gm=new Map(DU.g.map(g=>[g.id,g]));
@@ -8104,7 +8104,7 @@ function duoDraw(){
   let L=all;
   if(q)L=all.filter(x=>[x.d.sarlavha,x.d.arab,x.d.oqilishi,x.d.manosi,x.t&&x.t.nom].some(s=>s&&String(s).toLowerCase().includes(q)));
   else{if(DGS)L=L.filter(x=>x.g&&x.g.id===DGS);if(DTS)L=L.filter(x=>x.t&&x.t.id===DTS)}
-  if(!L.length){$("dls").innerHTML=`<div class="demp">${all.length?"Hech narsa topilmadi.":"Hozircha duolar qo‘shilmagan. Yaqinda bu yerda duo va zikrlar paydo bo‘ladi."}</div>`;return}
+  if(!L.length){$("dls").innerHTML=`<div class="demp">${all.length?"Hech narsa topilmadi.":DUF===2?"Yuklanmoqda…":DUF===1?"Duolar yuklanmadi. Internetga ulanib, bo‘limni qayta oching.":"Hozircha duolar qo‘shilmagan. Yaqinda bu yerda duo va zikrlar paydo bo‘ladi."}</div>`;return}
   const auto=!!q&&L.length<=2;
   $("dls").innerHTML=L.map(x=>duoCard(x.d,x.t?x.t.nom:"",auto||DOP[x.d.id])).join("");
 }
@@ -8768,7 +8768,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.00";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.01";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
