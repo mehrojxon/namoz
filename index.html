@@ -7158,7 +7158,7 @@ $("mupd").onclick=async()=>{toast("Yangilanmoqda…");
   let fresh=null;try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(r.ok){const x=await r.text();if(/^const\s+APPV\s*=\s*"/m.test(x))fresh=x}}catch(e){}
   try{const k=await caches.keys();await Promise.all(k.map(async x=>{
   if(x===QACACHE)return;
-  if(x===QCACHE){const c=await caches.open(x);const ks=await c.keys();await Promise.all(ks.filter(r=>!/qp-\d+\.bin|qp-idx\.json|quran-(meta|text|audio)\.json|UthmanicHafs/.test(r.url)).map(r=>c.delete(r)));return}
+  if(x===QCACHE){const c=await caches.open(x);const ks=await c.keys();await Promise.all(ks.filter(r=>!/qp-\d+\.bin|qp-idx\.json|quran-(meta|text|audio)\.json|UthmanicHafs|\/ms-[qa]\d+\.(?:jpg|mp3)$|\/ms\.js(?:\?|$)/.test(r.url)).map(r=>c.delete(r)));return}
   return caches.delete(x)}))}catch(e){}
   try{if(fresh){const c=await caches.open(QCACHE),b=location.origin+location.pathname.replace(/[^\/]*$/,""),mk=()=>new Response(fresh,{headers:{"Content-Type":"text/html; charset=utf-8"}});await c.put(b+"index.html",mk());await c.put(b,mk())}}catch(e){}
   setTimeout(()=>location.reload(),500)};
@@ -8768,7 +8768,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.02";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.03";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);

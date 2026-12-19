@@ -192,6 +192,7 @@ async function ofGet(c,u){
 async function ofRun(){
   if(OF.st==="run")return;
   try{const e=navigator.storage&&navigator.storage.estimate&&await navigator.storage.estimate();if(e&&e.quota&&e.quota-e.usage<150*1048576){OF.st="err";OF.msg="Telefon xotirasi yetarli emas (kamida 150 MB bo‘sh joy kerak).";ofDraw();return}}catch(x){}
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(x){}
   OF.st="run";OF.n=0;ofDraw();
   try{
     const c=await caches.open(OFC),L=ofList();
