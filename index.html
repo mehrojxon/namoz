@@ -2816,8 +2816,8 @@ body[data-scr=t2][data-zk=sayqal] #stt{color:#d6e6dc}
 #zs.sm .zk-sayqal .zs-n{font-size:54px}
 #zs .sq-col{position:absolute;left:0;right:0;top:214px;bottom:0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 14%,#000 86%,transparent 100%)}
 #zs .sq-str{position:absolute;left:50%;margin-left:-3px;top:0;bottom:0;width:6px;background:linear-gradient(90deg,#0c0a08,#5a4a35 45%,#0c0a08)}
-#zs .sq-b{position:absolute;left:50%;top:0;width:0;height:0;transition:transform .36s cubic-bezier(.3,.7,.2,1),opacity .36s;will-change:transform}
-#zs .sq-b i{position:absolute;left:-56px;top:-56px;width:112px;height:112px;border-radius:50%;display:block;transform-origin:56px 56px;transition:transform .36s cubic-bezier(.3,.7,.2,1);background:radial-gradient(circle at 27% 21%,rgba(255,255,255,var(--sp,0)) 0,rgba(255,255,255,0) 5%),radial-gradient(circle at 30% 24%,rgba(255,246,226,var(--hl,.1)) 0,rgba(255,246,226,var(--hl2,.05)) var(--hs,12%),rgba(255,246,226,0) var(--hs2,31%)),radial-gradient(circle at 74% 82%,rgba(226,160,90,var(--rim,.1)) 0,rgba(226,160,90,0) 38%),radial-gradient(circle at 36% 30%,var(--c1,#5a534c) 0,var(--c2,#36312c) 52%,var(--c3,#1a1714) 100%);box-shadow:inset -10px -12px 22px rgba(0,0,0,.55),inset 3px 4px 9px rgba(255,226,180,.14),0 10px 20px rgba(0,0,0,.6)}
+#zs .sq-b{position:absolute;left:50%;top:-56px;margin-left:-56px;width:112px;height:112px;transition:transform .36s cubic-bezier(.3,.7,.2,1),opacity .36s;will-change:transform;backface-visibility:hidden}
+#zs .sq-b i{position:absolute;left:0;top:0;width:112px;height:112px;border-radius:50%;display:block;transform-origin:56px 56px;transition:transform .36s cubic-bezier(.3,.7,.2,1);background:radial-gradient(circle at 27% 21%,rgba(255,255,255,var(--sp,0)) 0,rgba(255,255,255,0) 5%),radial-gradient(circle at 30% 24%,rgba(255,246,226,var(--hl,.1)) 0,rgba(255,246,226,var(--hl2,.05)) var(--hs,12%),rgba(255,246,226,0) var(--hs2,31%)),radial-gradient(circle at 74% 82%,rgba(226,160,90,var(--rim,.1)) 0,rgba(226,160,90,0) 38%),radial-gradient(circle at 36% 30%,var(--c1,#5a534c) 0,var(--c2,#36312c) 52%,var(--c3,#1a1714) 100%);box-shadow:inset -10px -12px 22px rgba(0,0,0,.55),inset 3px 4px 9px rgba(255,226,180,.14),0 10px 20px rgba(0,0,0,.6)}
 #zs .sq-b b{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;display:block;background:repeating-linear-gradient(98deg,rgba(60,30,10,var(--gr,.05)) 0 1px,rgba(0,0,0,0) 1px 4.5px,rgba(255,230,190,var(--gr2,.03)) 4.5px 5.5px,rgba(0,0,0,0) 5.5px 11px);-webkit-mask-image:radial-gradient(circle,#000 55%,transparent 100%);mask-image:radial-gradient(circle,#000 55%,transparent 100%)}
 #zs .sq-b u{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:50%;display:block;text-decoration:none;background:radial-gradient(ellipse 22% 9% at 50% 2%,rgba(0,0,0,.8),rgba(0,0,0,0)),radial-gradient(ellipse 22% 9% at 50% 98%,rgba(0,0,0,.8),rgba(0,0,0,0))}
 #zs .sq-col.nt .sq-b,#zs .sq-col.nt .sq-b i{transition:none}
@@ -3314,7 +3314,7 @@ html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
 <div id="prt"></div>
 <div id="upd" role="status"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.2L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14.5 4.2L20 15"/></svg><span><b>Ilovaga yangilanish keldi</b><span id="updv">Yangi versiya tayyor</span></span><button id="updb" type="button">Yangilash</button><button id="updx" type="button" aria-label="Yopish">×</button></div>
 <main>
-<div class="top"><h1 id="ttl">Jannat sari</h1><div class="scr" id="scr0" role="group" aria-label="Yozuv"><button type="button" data-s="n" class="on" aria-pressed="true">Lotin</button><button type="button" data-s="l" aria-pressed="false" aria-label="Eski imlo">Eski</button><button type="button" data-s="c" aria-pressed="false">Кирилл</button></div><div class="acts"><button id="bell" class="ib" aria-label="Bildirishnoma" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button></div></div>
+<div class="top"><h1 id="ttl">Jannat sari</h1><div class="scr" id="scr0" role="group" aria-label="Yozuv"><button type="button" data-s="n" class="on" aria-pressed="true">O‘zb</button><button type="button" data-s="l" aria-pressed="false">Lotin</button><button type="button" data-s="c" aria-pressed="false">Кирилл</button></div><div class="acts"><button id="bell" class="ib" aria-label="Bildirishnoma" style="display:none"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></button></div></div>
 <div id="sbar"><button id="sback" aria-label="Orqaga"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span id="stt"></span></div>
 <section class="tab on" id="t0" data-weather-home>
   <div class="lrow"><span class="hr-loc"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><i class="rgn">Qashqadaryo viloyati</i><s class="dm"></s><i class="hln" aria-hidden="true"><b></b></i></span><span class="dch"><span id="hdate"></span><i class="hln" aria-hidden="true"><b></b></i></span></div>
@@ -3527,7 +3527,7 @@ html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
 <div class="sheet" id="sozs"><div class="box rgb" role="dialog" aria-label="Sozlamalar">
   <h2>Sozlamalar</h2>
   <div class="sec-l" style="margin-top:4px">Ilova</div><div class="mg">
-    <div class="mr" id="mscrw"><span class="qi c4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="mt"><b>Alifbo</b><span>Matn yozuvi</span></span><div class="scr" role="group" aria-label="Yozuv"><button type="button" data-s="n" class="on" aria-pressed="true">Lotin</button><button type="button" data-s="l" aria-pressed="false">Eski imlo</button><button type="button" data-s="c" aria-pressed="false">Кирилл</button></div></div>
+    <div class="mr" id="mscrw"><span class="qi c4"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span class="mt"><b>Alifbo</b><span>Matn yozuvi</span></span><div class="scr" role="group" aria-label="Yozuv"><button type="button" data-s="n" class="on" aria-pressed="true">O‘zb</button><button type="button" data-s="l" aria-pressed="false">Lotin</button><button type="button" data-s="c" aria-pressed="false">Кирилл</button></div></div>
     <button class="mr" id="mpal"><span class="qi c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.200 0 2-.8 2-1.800 0-.5-.2-.9-.5-1.300-.3-.4-.5-.8-.5-1.300 0-1 .8-1.800 1.800-1.800H17a4 4 0 0 0 4-4C21 6.600 17 3 12 3z"/><circle cx="7.500" cy="11" r="1"/><circle cx="10" cy="7.500" r="1"/><circle cx="14.500" cy="7.500" r="1"/></svg></span><span class="mt"><b>Rang palitrasi</b><span id="mpals">Zumrad</span></span><span class="mch">›</span></button>
     <button class="mr" id="mlm"><span class="qi c4"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="6" height="7" rx="1.5"/></svg></span><span class="mt"><b>Ilovani moslash</b><span id="mlms">Bosh ekran tartibi va ko‘rinishi</span></span><span class="mch">›</span></button>
     <button class="mr" id="mwx"><span class="qi c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4 4 0 0 1-.6-7.96A5.5 5.5 0 0 1 17 8.6 3.7 3.7 0 0 1 17.5 18z"/><path d="M9 21l1-2M13 21l1-2"/></svg></span><span class="mt"><b>Ob-havo effekti</b><span id="mwxs">O‘chiq</span></span><span class="mch">›</span></button>
@@ -3537,13 +3537,13 @@ html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
     <button class="mr" id="mua"><span class="qi c2"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="mt"><b>Vaqtlarni sozlash</b><span id="muas">Tuzatish kiritilmagan</span></span><span class="mch">›</span></button>
     <button class="mr" id="mbell" style="display:none"><span class="qi c3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><span class="mt"><b>Namoz eslatmasi</b><span id="mbs">O‘chiq · yoqish uchun bosing</span></span><span class="sw" id="msw" style="display:none"></span></button>
   </div>
-  <button id="sozx" type="button">Tayyor</button>
+  <button id="sozx" type="button">Yopish</button>
 </div></div>
 <div class="sheet" id="wxs"><div class="box rgb" role="dialog" aria-label="Ob-havo effekti">
   <h2>Ob-havo effekti</h2>
   <p class="blp" id="wxp"></p>
   <div class="bll" id="wxl"></div>
-  <button id="wxx" type="button">Tayyor</button>
+  <button id="wxx" type="button">Yopish</button>
 </div></div>
 <div class="sheet" id="tqm"><div class="box"><div class="gr"></div><div id="tqmb"></div></div></div>
 <div class="sheet" id="tqs"><div class="box tqrb"><div class="tqrh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg><span>Taqvim eslatmasi</span></div><div id="tqrl"></div><button id="tqro" type="button">Taqvimda ko‘rish</button><button id="tqrx" class="tqrg" type="button">Yopish</button></div></div>
@@ -3560,27 +3560,27 @@ html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
   <p class="mut">Bosh ekrandagi bo‘limlar joyini ▲▼ bilan almashtiring, ko‘z belgisi bilan yashiring va har biriga o‘zingizga yoqqan ko‘rinishni tanlang. O‘zgarish darhol kuchga kiradi va faqat shu telefonda saqlanadi. Faqat hozir amal qilayotgan bo‘limlar ko‘rsatiladi: Ramazon yoqilganda, Juma kuni yoki e’lon bor paytda ularning ko‘rinishlari ham shu yerda chiqadi. E’lonlar doim ko‘rinadi.</p>
   <div id="lolist"></div>
   <button id="lorst" type="button" class="uarb">Asl holatiga qaytarish</button>
-  <button id="lmx" type="button">Tayyor</button>
+  <button id="lmx" type="button">Yopish</button>
 </div></div>
 <div class="sheet" id="bls"><div class="box rgb" role="dialog" aria-label="Namoz eslatmasi">
   <h2>Namoz eslatmasi</h2>
   <p class="blp" id="blp"></p>
   <div class="bll" id="bll"></div>
   <button id="bly" type="button">Yoqish</button>
-  <button id="blx" type="button">Tayyor</button>
+  <button id="blx" type="button">Yopish</button>
   <button id="blo" type="button" class="uarb">O‘chirish</button>
 </div></div>
 <div class="sheet" id="pls"><div class="box rgb" role="dialog" aria-label="Rang palitrasi">
   <h2>Rang palitrasi</h2>
   <div class="pll" id="pll"></div>
-  <button id="plx" type="button">Tayyor</button>
+  <button id="plx" type="button">Yopish</button>
 </div></div>
 <div class="sheet" id="uas"><div class="box rgb">
   <h2>Vaqtlarni sozlash</h2>
   <p class="mut">Ilovadagi vaqt sizdagi masjid yoki mahalla jadvalidan farq qilsa, har bir namozga daqiqa qo‘shing yoki ayiring. O‘zgarish faqat shu telefonda amal qiladi.</p>
   <div id="ual"></div>
   <button id="uar" type="button" class="uarb">Tuzatishlarni tozalash</button>
-  <button id="uax" type="button">Tayyor</button>
+  <button id="uax" type="button">Yopish</button>
 </div></div>
 <div class="sheet" id="wl"><div class="box wlb">
   <div class="wlh">
@@ -4725,7 +4725,7 @@ function zskUp(anim){
   const A=zsAr(k),lng=!!k.lg||A.length>26;{const bz=zsE.querySelector(".zk-bog");if(bz)bz.classList.toggle("lng",lng)}
   if(zsE.dataset.a!==A){zsE.dataset.a=A;T(".tx .zs-ar",`<span>${A}</span>`,1);T(".kd",A,1);T(".kb",A,1);zsFK=""}
   T(".zs-ma",k.ma);T(".zs-tr",k.tr);T(".zs-n",String(n));
-  T(".zs-sub",(inf?"Cheksiz":m+" dan")+" · "+(inf?d.r+" aylana":(d.r+1)+"-aylana"));
+  T(".zs-sub",inf?"Cheksiz":m+" dan · "+(d.r+1)+"-aylana");
   T(".zs-t","Zikr "+(Z.sel+1)+" / "+ZK.length);
   if(ZV==="bog"){const pc=Math.round(bogFrac()*100);T(".zs-st",pc>=100?"Bog‘ to‘liq yashnadi":pc<6?"Quruq yer":pc<22?"Suv tushmoqda":pc<42?"Ko‘lmak to‘lmoqda":pc<62?"Yoriqlarga suv kirdi":pc<82?"Daraxtlar o‘smoqda":"Bog‘ yashnamoqda");if(window.BOG&&BOG.mounted){BOG.setText(lng?"":A);BOG.set(bogFrac());const nn=zd().n;if(anim===undefined&&nn>BOGN)BOG.pulse();BOGN=nn}}
   const fk=ZV+"|"+Z.sel;if(anim!==undefined||fk!==zsFit){zsFit=fk;zskFit()}
@@ -8768,7 +8768,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.03";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.05";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
