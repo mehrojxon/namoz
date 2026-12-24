@@ -1782,6 +1782,107 @@ nav{box-shadow:0 14px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)}
 #xt .xtbt button,#qz .xtbt button{flex:1;margin:0;padding:13px 8px;border-radius:14px;border:0;background:linear-gradient(180deg,#2a9a8e,#0e6b63);color:#fff;font:700 15px system-ui}
 #xt .xtbt button.sec,#nd .xtbt button.sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
 #xt .xtbt button.sec,#qz .xtbt button.sec{background:transparent;border:1px solid var(--line);color:var(--ink)}
+/* Birgalikda xatm (xatm.js) */
+#xt{--kok:#43c08a;--kbad:#e5675a;--ksoft:rgba(76,181,169,.12)}
+#xt .box{max-height:92dvh;overflow-y:auto;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#xt .fbtt h2{font-family:var(--fd)}
+#xt .khb{display:block;width:100%;margin:0;padding:15px 10px;border:0;border-radius:14px;background:linear-gradient(180deg,#2a9a8e,#0e6b63);color:#fff;font:700 16px system-ui;text-align:center;box-shadow:0 6px 14px -8px rgba(14,107,99,.8)}
+#xt .khb.s{background:transparent;border:1px solid var(--line);color:var(--ink);box-shadow:none}
+#xt .khb:disabled{opacity:.38;box-shadow:none}
+#xt .khb+.khb{margin-top:10px}
+#xt .khc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin:0 0 12px}
+#xt .khc.flush{padding:2px 14px}
+#xt .khl{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px}
+#xt .khn0{margin:12px 2px;color:var(--mut);font-size:14px;line-height:1.5;text-align:center}
+#xt .kf{margin:0 0 14px}
+#xt .kf label{display:block;font-size:13px;font-weight:600;margin:0 2px 6px;color:var(--ink)}
+#xt .kf input{width:100%;margin:0;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;outline:0}
+#xt .kf input:focus{border-color:var(--ac)}
+#xt .kn{font-size:12.5px;color:var(--mut);margin:6px 2px 0;min-height:0}
+#xt .kn:empty{display:none}
+#xt .kn.ok{color:var(--kok)}#xt .kn.bad{color:var(--kbad)}
+#xt .kpin{display:flex;gap:10px}
+#xt .kpin input{flex:1;min-width:0;width:auto;height:50px;padding:0;margin:0;text-align:center;font-size:22px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:0}
+#xt .kpin input:focus{border-color:var(--ac)}
+#xt .khin{line-height:1.5}#xt .khin b{display:block;font-size:17px}#xt .khin span{color:var(--mut);font-size:13.5px}
+#xt .khx{display:block;width:100%;text-align:left;margin:0 0 10px;padding:13px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#xt .khx .r{display:flex;align-items:center;gap:8px}#xt .khx b{font:600 16px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#xt .khx small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+#xt .kbar{height:6px;border-radius:3px;background:rgba(127,160,150,.2);overflow:hidden;margin:10px 0 6px}
+#xt .kbar i{display:block;height:100%;background:linear-gradient(90deg,#d9a93f,#f0c969);border-radius:3px}
+#xt .ktag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 9px;background:rgba(224,178,79,.16);color:var(--gold);border:1px solid rgba(224,178,79,.4);line-height:1.35}
+#xt .ktag.me{background:var(--ksoft);color:var(--ac);border-color:rgba(76,181,169,.35)}
+#xt .kcode{display:flex;align-items:center;gap:10px}
+#xt .kcode b{flex:1;min-width:0;font:700 19px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.07em;word-break:break-all}
+#xt .kmini{margin:0;flex:none;border:1px solid var(--line);background:transparent;border-radius:10px;padding:8px 12px;font:600 13.5px system-ui;color:var(--ink)}
+#xt .kpl{list-style:none;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none}
+#xt .kpl li{display:flex;align-items:center;gap:12px;padding:12px 0;margin:0;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;box-shadow:none}
+#xt .kpl li:last-child{border-bottom:0}
+#xt .kpl li.tap{cursor:pointer}
+#xt .kav{position:relative;flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:700;color:var(--ac);background:var(--ksoft);border:1px solid rgba(76,181,169,.3);font-size:15px}
+#xt .kav.ok{background:rgba(67,192,138,.15);border-color:rgba(67,192,138,.5);color:var(--kok)}
+#xt .kav i{position:absolute;right:-3px;bottom:-3px;width:16px;height:16px;border-radius:50%;background:var(--kok);display:grid;place-items:center}
+#xt .kav i svg{width:10px;height:10px;stroke:#fff;stroke-width:3.2}
+#xt .kpl .nm{flex:1;min-width:0}
+#xt .kpl li{font-size:15px;justify-content:flex-start}
+#xt .kpl .nm b{display:flex;align-items:center;gap:7px;font:600 16px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:normal;flex-wrap:wrap}
+#xt .kpl .nm small{display:block;color:var(--mut);font-size:13px;line-height:1.35;margin-top:1px}
+#xt .kpl .rt{flex:none;text-align:right;font-size:14.5px;font-weight:700;color:var(--gold);white-space:nowrap}
+#xt .kpl .chev{flex:none;color:var(--mut);font-size:20px;line-height:1}
+#xt .khero{position:relative;display:flex;align-items:center;gap:16px;padding:16px;border-radius:20px;margin:0 0 12px;color:#e9f4f1;border:1px solid rgba(240,201,105,.28);background:linear-gradient(155deg,#0f6b62,#094540);overflow:hidden}
+#xt .khero:before{content:"";position:absolute;inset:0;opacity:.09;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'><path d='M22 3l4 8.5 9.3-1.3-1.3 9.3L43 22l-8.5 4 1.3 9.3-9.3-1.3L22 41l-4-8.5-9.3 1.3 1.3-9.3L1 22l8.5-4-1.3-9.3 9.3 1.3z' fill='none' stroke='%23f0c969' stroke-width='1'/></svg>");background-size:44px}
+#xt .khero>*{position:relative}
+#xt .khero h2{margin:0;font:600 20px/1.2 var(--fd);color:#fff;text-align:left}
+#xt .khero p{margin:4px 0 0;font-size:13.5px;color:#b9d6cf}
+#xt .kring{flex:none;width:92px;height:92px;position:relative}
+#xt .kring svg{width:92px;height:92px;transform:rotate(-90deg)}
+#xt .kring circle{fill:none;stroke-width:8}
+#xt .kring .bg{stroke:rgba(255,255,255,.14)}#xt .kring .fg{stroke:#f0c969;stroke-linecap:round}
+#xt .kring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.1}
+#xt .kring b{font-size:21px;color:#fff}#xt .kring small{font-size:11.5px;color:#b9d6cf}
+#xt .ksh{text-align:center;padding:18px 14px}
+#xt .ksh .a{font:600 34px/1.1 var(--fd)}
+#xt .ksh .b{margin:6px 0 16px;color:var(--mut);font-size:14.5px;line-height:1.45}
+#xt .ksh .ok{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--kok);font-weight:700;font-size:16px;padding:14px 0}
+#xt .ksh .ok svg{width:22px;height:22px;stroke:var(--kok);stroke-width:2.6}
+#xt .kund{display:block;margin:2px auto 0;border:0;background:transparent;color:var(--mut);font-size:13.5px;text-decoration:underline;padding:6px}
+#xt .kseg{display:flex;background:var(--ksoft);border-radius:13px;padding:3px;margin:0 0 12px}
+#xt .kseg button{flex:1;margin:0;border:0;background:transparent;border-radius:10px;padding:10px 6px;font:600 15px system-ui;color:var(--mut)}
+#xt .kseg button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+#xt .kcalc{margin:0 0 12px;border-radius:16px;border:1px solid rgba(76,181,169,.3);background:var(--ksoft);padding:4px 14px}
+#xt .kcalc .l{display:flex;align-items:baseline;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
+#xt .kcalc .l span{flex:1}#xt .kcalc .l b{font-size:16px}
+#xt .kcalc .l.t{border-bottom:0}#xt .kcalc .l.t b{color:var(--kok)}
+#xt .krem{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);margin:0 0 12px;box-shadow:0 6px 14px -10px rgba(0,0,0,.7)}
+#xt .krem .t{flex:1;min-width:0}#xt .krem b{font-size:17px}
+#xt .krem small{display:block;color:var(--mut);font-size:13px}
+#xt .krem .q{flex:none;text-align:right;font-size:13px;color:var(--mut)}
+#xt .krem .q b{display:block;font-size:20px;color:var(--gold)}
+#xt .krem.zero .q b{color:var(--kok)}
+#xt .kst{display:flex;align-items:center;gap:4px;flex:none}
+#xt .kst button{margin:0;width:38px;height:38px;padding:0;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:22px;line-height:1;display:grid;place-items:center}
+#xt .kst button:disabled{opacity:.3}
+#xt .kst output{min-width:48px;text-align:center;font-weight:700;font-size:16px}
+#xt .kfin{text-align:center;padding:8px 0 4px}
+#xt .kfin svg{width:78px;height:78px;stroke:var(--gold);stroke-width:1.5}
+#xt .kfin h2{font:600 27px var(--fd);margin:10px 0 2px;color:var(--ink);text-align:center}
+#xt .kfin p{margin:0;color:var(--mut)}
+.khd{position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}
+.khdb{width:100%;max-width:460px;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px calc(18px + env(safe-area-inset-bottom,0px));max-height:90dvh;overflow-y:auto;color:var(--ink);text-align:left}
+.khdb h3{margin:0 0 6px;font:600 19px var(--fd);color:var(--ink)}
+.khdb p{margin:0 0 10px;color:var(--mut);font-size:13.5px}
+.khdb .ka{display:block;width:100%;margin:0;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;background:transparent;color:var(--ink);padding:14px 4px;font-size:15.5px}
+.khdb .ka.red{color:#e5675a}
+.khdb .kdb{display:flex;gap:10px;margin-top:12px}
+.khdb .kdb .khb{flex:1;margin:0}
+.khdb .khb{display:block;padding:14px 10px;border:0;border-radius:14px;background:linear-gradient(180deg,#2a9a8e,#0e6b63);color:#fff;font:700 15.5px system-ui;text-align:center;margin:0}
+.khdb .khb.s{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.khdb .khb:disabled{opacity:.38}
+.khdb .kf input{width:100%;margin:0;padding:13px 14px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;outline:0}
+.khdb .kpin{display:flex;gap:10px;margin:6px 0}
+.khdb .kpin input{flex:1;min-width:0;width:auto;height:50px;padding:0;margin:0;text-align:center;font-size:22px;border-radius:13px;border:1px solid var(--line);background:var(--bg);color:var(--ink);outline:0}
+.khdb .ker{color:#e5675a;font-size:13.5px;min-height:18px;margin:4px 2px 0}
+
 #nd .ndt{width:100%;border-collapse:separate;border-spacing:0 5px;table-layout:fixed}
 #qz .ndt{width:100%;border-collapse:separate;border-spacing:0 5px;table-layout:fixed}
 #nd .ndt th{font-size:11.5px;font-weight:600;color:var(--mut);padding:0 0 2px;text-align:center}
@@ -1824,7 +1925,7 @@ nav{box-shadow:0 14px 28px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.1)}
 #qz .ndm.e{color:#e5675a}#qz .ndm.o{color:#2fb58a}
 #nd #ndbody{max-height:none;overflow:visible}
 #qz #ndbody{max-height:70vh;overflow:auto}
-#xt #xtbody{max-height:70vh;overflow:auto}
+#xt #xtbody{max-height:none;overflow:visible}
 #ucf .ucb{display:flex;gap:10px}#ucf .ucb button{flex:1;margin:0;padding:13px 8px;border-radius:14px;border:0;background:linear-gradient(180deg,#2a9a8e,#0e6b63);color:#fff;font:700 15px system-ui}#ucf .ucb #ucfn{background:transparent;border:1px solid var(--line);color:var(--ink)}
 #xtc{margin:12px 0 4px}
 #xtc .xtk{padding:14px 16px;border-radius:20px;border:1px solid var(--b3d);background:var(--g3d);box-shadow:var(--s3d);border-left:3px solid #e0b24f}
@@ -3616,9 +3717,9 @@ html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
   <button id="qamx" type="button">Yopish</button>
 </div></div>
 <div class="sheet" id="ucf" style="z-index:60"><div class="box" role="alertdialog" aria-label="Tasdiqlash"><b id="ucft" style="display:block;font:600 21px var(--fd);margin-bottom:8px">Tasdiqlang</b><p id="ucfm" style="margin:0 0 14px;font-size:15px;line-height:1.5"></p><div class="ucb"><button type="button" id="ucfn">Bekor qilish</button><button type="button" id="ucfy">Davom etish</button></div></div></div>
-<div class="sheet" id="xt"><div class="box fbx" role="dialog" aria-label="Xatm rejasi">
+<div class="sheet" id="xt"><div class="box fbx" role="dialog" aria-label="Birgalikda xatm">
   <i class="fbgr" aria-hidden="true"></i>
-  <div class="fbt"><span class="fbic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.4 5 8 4.5 4.5 4.5V18c3.5 0 5.9.5 7.5 2 1.6-1.5 4-2 7.5-2V4.5c-3.5 0-5.9.5-7.5 2z"/><path d="M12 6.5V20"/></svg></span><div class="fbtt"><h2>Xatm rejasi</h2><small>Qur’onni belgilangan muddatda xatm qilish</small></div><button type="button" id="xtcl" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="fbt"><span class="fbic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.5C10.4 5 8 4.5 4.5 4.5V18c3.5 0 5.9.5 7.5 2 1.6-1.5 4-2 7.5-2V4.5c-3.5 0-5.9.5-7.5 2z"/><path d="M12 6.5V20"/></svg></span><div class="fbtt"><h2 id="xtti">Birgalikda xatm</h2><small id="xtsb">Qur’onni do‘stlar bilan bo‘lib o‘qing</small></div><button type="button" id="xtcl" aria-label="Yopish"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="xtbody"></div>
 </div></div>
 <div class="sheet" id="im"><div class="box fbx" role="dialog" aria-label="Rasm qilib ulashish">
@@ -3731,7 +3832,7 @@ const NZM={
  faroiz:["Faroiz hisoblagich","Bosh sahifadagi “Faroiz” yashiriladi, bo‘limga kirib bo‘lmaydi.",".qa[data-go=tf]"],
  zakot:["Zakot hisoblagich","Bosh sahifadagi “Zakot” yashiriladi, bo‘limga kirib bo‘lmaydi.",".qa[data-go=t5]"],
  daftar:["Namoz daftari","Bosh sahifadagi “Bugungi namozlar” kartasi yashiriladi, daftar ochilmaydi.","#ndh"],
- xatm:["Qur’on xatm rejasi","Qur’on sahifasidagi xatm tugmasi yashiriladi, reja oynasi ochilmaydi.","#xtc"],
+ xatm:["Birgalikda xatm","Qur’on sahifasidagi «Birgalikda xatm» tugmasi yashiriladi, bo‘lim ochilmaydi.","#xtc"],
  qazo:["Qazo namozlar","Bosh sahifadagi qazo tugmasi yashiriladi va qazo oynasi ochilmaydi.","#ndh .ndhw.q"],
  nstat:["Anonim namoz statistikasi","Daftardagi “Anonimlik” taklifi yashiriladi va yangi ma’lumot yuborilmaydi.","#nd .ndsw,#ndh .ndhw.a"],
  rasm:["Rasm qilib ulashish","Oyat, duo va kun hikmatidagi “Rasm” tugmalari yashiriladi, rasm oynasi ochilmaydi.","#qim,#hkim,[data-di]"]
@@ -5785,100 +5886,38 @@ const FBT=[["taklif","Taklif"],["xato","Xato"],["savol","Savol"],["rahmat","Tash
 const FBS={t:"taklif",tab:"w",list:null,busy:false,chk:0};
 const fbDev=()=>{let id=localStorage.getItem("did");if(!id){id=crypto.randomUUID();localStorage.setItem("did",id)}return id};
 const fbLs=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k)||"";if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return""}};
-/* ===== Xatm rejasi va Namoz daftari (faqat shu telefonda) ===== */
+/* ===== Birgalikda xatm va Namoz daftari ===== */
 function uConfirm(msg,ok){return new Promise(res=>{$("ucfm").textContent=msg;$("ucfy").textContent=ok||"Davom etish";$("ucf").classList.add("on");
   const d=v=>{$("ucf").classList.remove("on");$("ucfy").onclick=$("ucfn").onclick=null;res(v)};$("ucfy").onclick=()=>d(true);$("ucfn").onclick=()=>d(false)})}
 $("ucfn").onclick=$("ucfy").onclick=()=>$("ucf").classList.remove("on");
-let XT_DWELL=8000,xtTm=0;const XT_TOTAL=604;
 const dDiff=(a,b)=>Math.round((Date.UTC(+b.slice(0,4),+b.slice(5,7)-1,+b.slice(8,10))-Date.UTC(+a.slice(0,4),+a.slice(5,7)-1,+a.slice(8,10)))/864e5);
-const xtOk=o=>!!o&&typeof o==="object"&&/^\d{4}-\d\d-\d\d$/.test(o.s||"")&&Number.isInteger(o.n)&&o.n>=7&&o.n<=730&&typeof o.r==="string"&&o.r.length===XT_TOTAL&&/^[01]+$/.test(o.r);
-function xtGet(){try{const o=JSON.parse(xbLs("xtm")||"null");if(xtOk(o)){if(!o.t||typeof o.t!=="object")o.t={};return o}}catch(e){}return null}
-function xtSave(o){xbLs("xtm",JSON.stringify(o))}
-function xtCalc(o,today){
-  const read=(o.r.match(/1/g)||[]).length,left=XT_TOTAL-read,el=Math.max(0,dDiff(o.s,today)),over=el>=o.n,dl=Math.max(1,o.n-el),tr=(o.t&&o.t[today])||0;
-  return{read,left,el,over,dl,tr,target:left+tr>0?Math.ceil((left+tr)/dl):0,done:left===0,pct:Math.round(read/XT_TOTAL*100)};
-}
-function xtNext(o){const i=o.r.indexOf("0");return i<0?1:i+1}
-function xtMark(p){
-  const o=xtGet();if(!o||p<1||p>XT_TOTAL||o.r[p-1]==="1")return;
-  const td=eToday(),b=xtCalc(o,td);
-  o.r=o.r.slice(0,p-1)+"1"+o.r.slice(p);o.t[td]=(o.t[td]||0)+1;
-  const ks=Object.keys(o.t).sort();while(ks.length>400)delete o.t[ks.shift()];
-  const a=xtCalc(o,td);if(a.done&&!o.c)o.c=td;
-  xtSave(o);
-  if(a.done)toast("Xatm yakunlandi. Alloh qabul qilsin");
-  else if(!b.over&&b.tr<b.target&&a.tr>=a.target)toast("Bugungi maqsad bajarildi ✓");
-  try{xtDraw()}catch(e){}
-}
-function xtView(p){
-  clearTimeout(xtTm);if(!xtGet()||!$("qpg").classList.contains("on"))return;
-  xtTm=setTimeout(()=>{if(!document.hidden&&$("qpg").classList.contains("on")&&QP===p)xtMark(p)},XT_DWELL);
-}
-function xtLine(o){
-  const c=xtCalc(o,eToday());
-  if(c.done)return"Xatm yakunlandi";
-  if(c.over)return"Muddat tugadi · "+c.left+" bet qoldi";
-  return"Bugun "+c.tr+"/"+c.target+" bet · "+c.dl+" kun qoldi";
-}
+/* Birgalikda xatm: kod xatm.js da (faqat ochilganda yuklanadi) */
+let KHLD=0,KHTRY=0;
 function xtDraw(){
-  const box=$("xtc");const o=xtGet();
-  if(!box)return;
-  if(!o){box.innerHTML='<button type="button" class="xtk" data-xt="open"><b>Xatm rejasi</b><small>Reja tuzish</small></button>';return}
-  const c=xtCalc(o,eToday());
-  box.innerHTML=`<div class="xtk" data-xt="open" role="button" tabindex="0"><b>Xatm · ${c.pct}%</b><small>${c.done?"Yakunlandi":c.over?c.left+" bet qoldi":"Bugun "+c.tr+"/"+c.target+" bet"}</small><div class="xtb"><i style="width:${c.pct}%"></i></div></div>`;
+  const box=$("xtc");if(!box)return;
+  box.innerHTML='<button type="button" class="xtk" data-xt="open"><b>Birgalikda xatm</b><small>Do‘stlar bilan bo‘lib o‘qing</small></button>';
 }
-let XTN=30;
-function xtSheet(){
-  const o=xtGet(),b=$("xtbody");
-  const chips=n=>`<div class="xtch">${[30,60,90].map(d=>`<button type="button" data-xtd="${d}" class="${n===d?"on":""}">${d} kun</button>`).join("")}<button type="button" data-xtd="0" class="${[30,60,90].includes(n)?"":"on"}">Boshqa</button></div>
-   <div id="xtcu" style="display:${[30,60,90].includes(n)?"none":"block"}"><input type="number" id="xtn" min="7" max="730" inputmode="numeric" value="${[30,60,90].includes(n)?"":n}" placeholder="Kun"> <small style="color:var(--mut)">7 dan 730 gacha</small></div>
-   <div class="xtsum" id="xtp"></div>`;
-  if(!o){
-    b.innerHTML=`<div class="xtl">Necha kunda xatm qilmoqchisiz?</div>${chips(XTN)}
-     <div class="xtn">Bet o‘qilgan deb hisoblanishi uchun u ekranda kamida 8 soniya turishi kerak. Tinglash ham hisobga olinadi. Reja va belgilar faqat shu telefonda saqlanadi.</div>
-     <div class="xtbt"><button type="button" data-xtd2="start">Rejani boshlash</button></div>`;
-  }else{
-    const c=xtCalc(o,eToday());
-    b.innerHTML=`<div class="xtsum"><b>${c.read}</b> bet o‘qilgan · <b>${c.left}</b> bet qoldi (${c.pct}%)<br>${c.done?"Xatm yakunlandi. Alloh qabul qilsin.":(c.over?"Belgilangan muddat tugadi. Xohlasangiz, muddatni uzaytiring.":"Bugungi maqsad: <b>"+c.target+"</b> bet · "+c.tr+" bet o‘qildi<br>Qolgan "+c.dl+" kunda kuniga taxminan <b>"+Math.ceil(c.left/c.dl)+"</b> bet")}</div>
-     ${c.done?"":'<div class="xtbt"><button type="button" data-xtd2="go">Davom etish</button></div>'}
-     ${c.done?"":`<div class="xtl">Muddatni o‘zgartirish (${o.n} kun)</div>${chips(o.n)}<div class="xtn">Reja boshlangan sana: ${o.s}. Kuniga bet soni qolgan betlar va qolgan kunlarga qarab o‘zi qayta hisoblanadi.</div>
-     <div class="xtbt"><button type="button" class="sec" data-xtd2="reset">Yangi reja</button><button type="button" data-xtd2="save">Muddatni saqlash</button></div>`}
-     ${c.done?'<div class="xtbt"><button type="button" data-xtd2="reset">Yangi xatm boshlash</button></div>':""}`;
-    XTN=o.n;
-  }
-  xtPrev();
+function xtView(){}
+function xtClose(){if(window.KH&&$("xt").classList.contains("on"))KH.back();else $("xt").classList.remove("on")}
+function xtOpen(){
+  if(nzBlock("xatm"))return;
+  if(window.KH){KH.open();return}
+  if(KHLD)return;KHLD=1;toast("Yuklanmoqda…");
+  let done=0,el=null;
+  const fin=m=>{
+    if(done)return;done=1;KHLD=0;clearTimeout(tm);
+    if(m){try{if(el&&el.parentNode)el.parentNode.removeChild(el)}catch(x){}try{caches.open("namoz-v1").then(c=>c.delete("xatm.js?v="+APPV)).catch(()=>{})}catch(x){}toast(m);return}
+    KH.open();
+  };
+  const tm=setTimeout(()=>fin("Yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring."),15000);
+  el=document.createElement("script");el.src="xatm.js?v="+APPV+(KHTRY?"&r="+Date.now():"");KHTRY++;
+  el.onload=()=>fin(window.KH?"":"Fayl to‘liq kelmadi. Qayta urinib ko‘ring.");
+  el.onerror=()=>fin("Yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.");
+  document.head.appendChild(el);
 }
-function xtPrev(){
-  const p=$("xtp");if(!p)return;const n=XTN;
-  if(!(n>=7&&n<=730)){p.textContent="Kunlar sonini 7 dan 730 gacha kiriting";return}
-  const o=xtGet(),left=o?XT_TOTAL-(o.r.split("1").length-1):XT_TOTAL;
-  const dl=o?Math.max(1,n-Math.max(0,dDiff(o.s,eToday()))):n;
-  p.innerHTML="Kuniga taxminan <b>"+Math.ceil(left/dl)+"</b> bet (≈ "+(Math.ceil(left/dl)/20).toFixed(1).replace(".",",")+" juz)";
-}
-function xtOpen(){if(nzBlock("xatm"))return;$("xt").classList.add("on");XTN=xtGet()?xtGet().n:30;xtSheet()}
-function xtClose(){$("xt").classList.remove("on")}
-$("xt").onclick=async e=>{
-  if(e.target===$("xt")){xtClose();return}
-  const d=e.target.closest("[data-xtd]");
-  if(d){const v=+d.dataset.xtd;if(v)XTN=v;else XTN=XTN>=7&&![30,60,90].includes(XTN)?XTN:45;
-    const cu=$("xtcu");[...document.querySelectorAll("#xt [data-xtd]")].forEach(x=>x.classList.toggle("on",v?+x.dataset.xtd===v:x.dataset.xtd==="0"));
-    cu.style.display=v?"none":"block";if(!v)$("xtn").value=XTN;xtPrev();return}
-  const a=e.target.closest("[data-xtd2]");if(!a)return;
-  const k=a.dataset.xtd2,o=xtGet();
-  if(k==="go"){if(o){xtClose();qGo(xtNext(o),0,0,false)}return}
-  if(k==="start"){if(!(XTN>=7&&XTN<=730)){toast("Kunlar sonini 7 dan 730 gacha kiriting");return}
-    xtSave({s:eToday(),n:XTN,r:"0".repeat(XT_TOTAL),t:{}});xtDraw();xtSheet();toast("Reja boshlandi");return}
-  if(k==="save"&&o){if(!(XTN>=7&&XTN<=730)){toast("Kunlar sonini 7 dan 730 gacha kiriting");return}
-    o.n=XTN;xtSave(o);xtDraw();xtSheet();toast("Muddat saqlandi");return}
-  if(k==="reset"){if(!await uConfirm(o&&!xtCalc(o,eToday()).done?"Hozirgi reja va uning belgilari o‘chiriladi. Yangi reja tuzilsinmi?":"Yangi xatm rejasi tuzilsinmi?","Davom etish"))return;
-    xbLs("xtm",null);XTN=30;xtDraw();xtSheet()}
-};
-$("xt").oninput=e=>{if(e.target.id==="xtn"){XTN=+e.target.value||0;xtPrev()}};
-$("xtcl").onclick=xtClose;
 document.addEventListener("click",e=>{
-  const t=e.target.closest&&e.target.closest("#xtc [data-xt]");if(!t)return;
-  if(t.dataset.xt==="go"){e.stopPropagation();const o=xtGet();if(o)qGo(xtNext(o),0,0,false);return}
-  xtOpen();
+  const t=e.target.closest&&e.target.closest("#xtc [data-xt]");
+  if(!t)return;xtOpen();
 });
 
 /* Namoz daftari */
@@ -8768,7 +8807,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.05";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.06";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
