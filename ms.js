@@ -55,6 +55,7 @@ const css=`
 #tm .ms-im{overflow:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line);border-radius:12px;background:#fff}
 #tm .ms-pg{position:relative;width:100%;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent}
 #tm .ms-im.z .ms-pg{width:210%}
+#tm .ms-pg[data-er]:after{content:"Sahifa yuklanmadi. Internetni tekshirib, boshqa sahifaga o‘tib qaytib keling";position:absolute;left:0;right:0;top:40%;padding:0 22px;text-align:center;color:#555;font:600 14px/1.5 system-ui,sans-serif}
 #tm .ms-pg img{position:absolute;left:0;top:0;width:100%;display:block;user-select:none;-webkit-user-drag:none}
 #tm .ms-bx{position:absolute;border-radius:6px;pointer-events:none;transition:background .1s}
 #tm .ms-bx.on{background:rgba(224,168,40,.38);box-shadow:0 0 0 2px rgba(224,168,40,.9)}
@@ -236,7 +237,7 @@ function page(){
   const nx=p<LAST?p+1:0,pv=p>1?p-1:0;
   const hd='<div class="ms-hd"><button type="button" class="ms-nb" data-d="1" aria-label="Keyingi sahifa"'+(nx?"":" disabled")+'>'+ic.l+'<span>'+(nx||"")+'</span></button><div class="ms-ht"><b>'+pgT(p)+'</b><small>'+pgS(p)+'</small></div><button type="button" class="ms-nb" data-d="-1" aria-label="Oldingi sahifa"'+(pv?"":" disabled")+'><span>'+(pv||"")+'</span>'+ic.r+'</button></div>'+
     '<div class="ms-pr" aria-hidden="true"><i style="width:'+(p/LAST*100).toFixed(1)+'%"></i></div><div class="ms-sw">'+p+' / '+LAST+' · chapdan o‘ngga suring →</div>';
-  const b='<div class="ms-im t'+S.th+(S.z?" z":"")+'" id="msim"><div class="ms-pg" id="mspg" style="aspect-ratio:'+BW+'/'+C+'"><img src="ms-q'+pad(p)+'.jpg?v='+APPV+'" alt="'+pgT(p)+'" decoding="async" style="height:'+(BH/C*100).toFixed(3)+'%">'+
+  const b='<div class="ms-im t'+S.th+(S.z?" z":"")+'" id="msim"><div class="ms-pg" id="mspg" style="height:0;padding-top:'+(C/BW*100).toFixed(4)+'%"><img src="ms-q'+pad(p)+'.jpg?v='+APPV+'" alt="'+pgT(p)+'" decoding="async" onerror="this.parentNode.setAttribute(\'data-er\',\'1\')" style="height:'+(BH/C*100).toFixed(3)+'%">'+
     L.map((x,i)=>x.w>0?'<i class="ms-bx" data-i="'+i+'" style="left:'+(x.x/BW*100).toFixed(2)+'%;top:'+(x.y/C*100).toFixed(2)+'%;width:'+(x.w/BW*100).toFixed(2)+'%;height:'+(x.h/C*100).toFixed(2)+'%"></i>':"").join("")+
     '</div></div><div class="ms-zh">'+(hasBx?"Harf yoki so‘z ustiga bosing — o‘qib beradi":"Audio uchun ▶ tugmasini bosing")+'</div><div class="ms-th" role="tablist" aria-label="Sahifa rangi">'+TH.map((n,i)=>'<button type="button" role="tab" data-th="'+i+'" class="'+(i===S.th?"on":"")+'" aria-selected="'+(i===S.th)+'">'+n+'</button>').join("")+'<button type="button" data-zm="1" class="'+(S.z?"on":"")+'">Katta</button><button type="button" data-bm="1" class="'+(isb?"on":"")+'" aria-pressed="'+isb+'">'+ic.bm+'Xatcho‘p</button></div>';
   const pl='<div class="ms-pl" id="mspl"><button type="button" class="ms-cb'+(S.rc!==1?" on":"")+'" id="msrp" aria-label="Takrorlash">'+ic.rp+'<span id="msrpt">'+(S.rc===0?"∞":S.rc+"×")+'</span></button><button type="button" class="ms-cb" id="msprv" aria-label="Oldingisi">'+ic.pv+'</button><button type="button" class="ms-pb" id="mspb" aria-label="Ijro">'+ic.pl+'</button><button type="button" class="ms-cb" id="msnxt" aria-label="Keyingisi">'+ic.nx+'</button><button type="button" class="ms-cb" id="msrt" aria-label="Tezlik">'+S.rate+'×</button></div>';

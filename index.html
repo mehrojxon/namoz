@@ -119,7 +119,7 @@ li.past .chip{color:var(--mut)}
 #zma{color:rgba(255,255,255,.72);font-size:13px;margin-top:4px}
 #zc.fi{animation:fi .35s ease}
 #zdw{display:flex;flex-direction:column;align-items:center;margin:16px 0 8px}
-#ztap{position:relative;width:min(310px,82vw);aspect-ratio:1;border:0;padding:0;border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--ink);background:radial-gradient(circle at 50% 38%,var(--card),var(--bg));box-shadow:0 12px 30px rgba(8,47,44,.16),inset 0 0 0 1px var(--line)}
+#ztap{position:relative;width:min(310px,82vw);height:min(310px,82vw);aspect-ratio:1;border:0;padding:0;border-radius:50%;-webkit-tap-highlight-color:transparent;touch-action:manipulation;color:var(--ink);background:radial-gradient(circle at 50% 38%,var(--card),var(--bg));box-shadow:0 12px 30px rgba(8,47,44,.16),inset 0 0 0 1px var(--line)}
 #ztap svg{width:100%;height:100%;display:block}
 #ztap .b0{fill:var(--line)}
 #ztap .b1{fill:url(#zbg)}
@@ -2732,7 +2732,14 @@ body.scrd #scr0{display:none}
 #zvr{padding-bottom:10px}
 #zsb,#zc,#zdw{touch-action:pan-y}
 #zvb{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:9px 13px;font-size:14px;font-weight:600;white-space:nowrap}
-#zvb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+#zvb svg,#zpk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
+#zvr{gap:8px}
+#zpk{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:9px 13px;font-size:14px;font-weight:600;white-space:nowrap}
+#zpkt{position:fixed;inset:0;z-index:2147483000;background:#000;color:#3b3b3b;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,sans-serif}
+#zpkt[hidden]{display:none}
+#zpkn{font-size:min(34vw,150px);font-weight:700;line-height:1;font-variant-numeric:tabular-nums}
+#zpkh{margin-top:26px;font-size:13px;line-height:1.7;text-align:center;color:#2c2c2c;padding:0 24px}
+#zpkt.ex #zpkn{color:#6b5a2a}
 #zbk{display:none}
 #t2.zsm.on{min-height:var(--zh,560px);grid-template-rows:auto auto minmax(300px,1fr) auto auto;row-gap:8px}
 #t2.zsm #zc,#t2.zsm #zdw{display:none}
@@ -2746,7 +2753,7 @@ body.scrd #scr0{display:none}
 #t2.zsm #zpg,#t2.zsm #zvr{padding-bottom:2px}
 #t2.zsm>#zjami{display:none}
 #t2.zsm #zbk{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
-#t2.zsm #zp button,#t2.zsm #zvb{background:var(--zb);border:1px solid var(--zl);color:var(--zf);box-shadow:none;text-shadow:none}
+#t2.zsm #zp button,#t2.zsm #zvb,#t2.zsm #zpk{background:var(--zb);border:1px solid var(--zl);color:var(--zf);box-shadow:none;text-shadow:none}
 #t2.zsm #zp button.on{background:var(--za);border-color:var(--za);color:var(--zaf)}
 #t2.zsm #zseg{background:var(--zb);border:1px solid var(--zl);box-shadow:none;padding:3px;gap:3px}
 #t2.zsm #zseg button{color:var(--zf);padding:10px 4px;background:none;box-shadow:none;border:0}
@@ -3464,11 +3471,12 @@ html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
   <p class="mut" id="yang"></p>
 </section>
 <section class="tab" id="t2">
-  <div id="zvr"><button id="zvb" type="button" aria-haspopup="dialog" aria-label="Tasbeh ko‘rinishini tanlash"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span>Ko‘rinish</span></button></div>
+  <div id="zvr"><button id="zvb" type="button" aria-haspopup="dialog" aria-label="Tasbeh ko‘rinishini tanlash"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span>Ko‘rinish</span></button><button id="zpk" type="button" aria-label="Cho‘ntak rejimi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v9a7 7 0 0 1-14 0z"/><path d="M9 9h6"/></svg><span>Cho‘ntak</span></button></div>
   <div id="zpg"><button id="zpv" type="button" aria-label="Oldingi zikr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><span id="zpn" aria-live="polite"></span><button id="znx" type="button" aria-label="Keyingi zikr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
   <div id="zp"></div>
   <div id="zsk" hidden><button id="zsb" type="button" aria-label="Sanash uchun bosing"><div id="zs"></div></button></div>
   <div id="zbk" aria-hidden="true"></div>
+  <div id="zpkt" hidden role="dialog" aria-label="Cho‘ntak rejimi"><div id="zpkn">0</div><div id="zpkh">Ekranning istalgan joyini bosing<br>Chiqish: ekranni 2 soniya bosib turing</div></div>
   <div id="zc"><div id="zar"></div><div id="ztr"></div><div id="zma"></div></div>
   <div id="zdw">
    <button id="ztap" aria-label="Sanash uchun bosing"><svg viewBox="0 0 300 300"><defs><radialGradient id="zbg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#e0b24f"/><stop offset="1" stop-color="#a87a1f"/></radialGradient></defs><circle class="ri" cx="150" cy="150" r="132"/><circle class="ri" cx="150" cy="150" r="104"/><g id="zbd"></g></svg>
@@ -4448,12 +4456,50 @@ function showT(anim){
 }
 $("zp").onclick=e=>{const b=e.target.closest("[data-i]");if(!b)return;Z.sel=+b.dataset.i;showT(true)};
 $("zseg").onclick=e=>{const t=e.target.closest("[data-v]");if(!t)return;Z.max=+t.dataset.v;BOGP=0;BOGH=0;zd().n=0;showT()};
-$("ztap").onclick=()=>{
+function zTapDo(){
   if(ZV==="klassik"){const b=$("ztap");b.classList.remove("pulse");void b.offsetWidth;b.classList.add("pulse")}
   const d=zd();d.n++;d.t++;Z.grand++;jwTick(Z.sel);try{localStorage.setItem("zlast",String(Date.now()))}catch(e){}
   if(d.n>=zmax()){d.n=0;d.r++;vib(200)}else vib(d.n%100===0?120:12);
   showT();
-};
+}
+/* Har bir barmoq alohida sanaladi (pointerup): ikki qo‘l va tez bosishda ham sanoq tushmaydi; surish (scroll) sanalmaydi. Klaviatura/dasturiy click (detail=0) ham ishlaydi. */
+let ZPD=0;const ZPM={};
+function zPtrDn(e){if(e.pointerType==="mouse"&&e.button!==0)return;ZPM[e.pointerId]=[e.clientX,e.clientY]}
+function zPtrUp(e){const s=ZPM[e.pointerId];delete ZPM[e.pointerId];if(!s)return;if(Math.abs(e.clientX-s[0])>14||Math.abs(e.clientY-s[1])>14)return;ZPD=Date.now();zTapDo()}
+function zPtrCx(e){delete ZPM[e.pointerId]}
+function zPtrBind(el){el.addEventListener("pointerdown",zPtrDn);el.addEventListener("pointerup",zPtrUp);el.addEventListener("pointercancel",zPtrCx);el.addEventListener("click",e=>{if(e.detail>0&&Date.now()-ZPD<900)return;zTapDo()})}
+zPtrBind($("ztap"));
+
+/* Cho‘ntak rejimi: qora ekran, istalgan joy bosilsa sanaydi; tasodifiy uzoq bosish/ishqalanish sanalmaydi; chiqish: 2 soniya bosib turish yoki Orqaga 2 marta */
+const ZP={on:0,pt:{},lp:0,wl:null,bk:0};
+function zpkNum(){const d=zd(),m=zmax();$("zpkn").textContent=String(d.n)}
+async function zpkWake(){try{if(navigator.wakeLock&&ZP.on&&!document.hidden){ZP.wl=await navigator.wakeLock.request("screen");ZP.wl.addEventListener("release",()=>{ZP.wl=null})}}catch(e){}}
+function zpkOpen(){
+  if(ZP.on)return;ZP.on=1;ZP.pt={};const o=$("zpkt");o.hidden=false;o.classList.remove("ex");o.classList.add("on");zpkNum();zpkWake();vib(30);
+}
+function zpkClose(){
+  if(!ZP.on)return;ZP.on=0;clearTimeout(ZP.lp);ZP.pt={};const o=$("zpkt");o.hidden=true;o.classList.remove("on");
+  try{if(ZP.wl)ZP.wl.release()}catch(e){}ZP.wl=null;vib([40,60,40]);showT()
+}
+$("zpk").onclick=zpkOpen;
+(function(){
+  const o=$("zpkt");
+  o.addEventListener("pointerdown",e=>{
+    if(!ZP.on)return;e.preventDefault();ZP.pt[e.pointerId]={x:e.clientX,y:e.clientY,t:Date.now()};
+    clearTimeout(ZP.lp);
+    if(Object.keys(ZP.pt).length===1){o.classList.add("ex");ZP.lp=setTimeout(()=>{if(Object.keys(ZP.pt).length===1)zpkClose()},2000)}else o.classList.remove("ex")
+  });
+  const end=(e,ok)=>{
+    const p=ZP.pt[e.pointerId];delete ZP.pt[e.pointerId];
+    if(!Object.keys(ZP.pt).length){clearTimeout(ZP.lp);o.classList.remove("ex")}
+    if(!ok||!p||!ZP.on)return;
+    if(Date.now()-p.t>450||Math.abs(e.clientX-p.x)>40||Math.abs(e.clientY-p.y)>40)return;
+    zTapDo();zpkNum()
+  };
+  o.addEventListener("pointerup",e=>end(e,true));o.addEventListener("pointercancel",e=>end(e,false));
+  o.addEventListener("contextmenu",e=>e.preventDefault());
+  document.addEventListener("visibilitychange",()=>{if(ZP.on&&!document.hidden)zpkWake()});
+})();
 $("reset").onclick=()=>{BOGP=0;BOGH=0;const d=zd();d.n=0;d.r=0;d.t=0;vib(40);showT();toast("Nolga qaytarildi")};
 /* Muallimi soniy (ms.js faqat ochilganda yuklanadi) */
 let MSLD=0,MSTRY=0;
@@ -4835,7 +4881,7 @@ function zskUp(anim){
   if(ZV==="sayqal")sqUp();
   if(anim===undefined&&zsE.animate)zsE.querySelectorAll(".zs-n").forEach(e=>e.animate([{transform:"scale(.94)"},{transform:"scale(1.04)",offset:.6},{transform:"scale(1)"}],{duration:200}))
 }
-$("zsb").onclick=()=>{$("ztap").click()};
+zPtrBind($("zsb"));
 function zqLvl(){try{return window.BOG?BOG.getQ():(+localStorage.getItem("bogq")||1)}catch(e){return 1}}
 function zqRender(){const q=zqLvl();$("zq").innerHTML=`<b>Bog‘ sifati</b><span>Telefon sekin ishlasa, «Past»ni tanlang. Ko‘rinish biroz soddalashadi, lekin tezroq ishlaydi. Tog‘ tafsiloti keyingi ochilishda yangilanadi.</span><div>${["Yuqori","O‘rta","Past"].map((n,i)=>`<button type="button" data-q="${i}" class="${i===q?"on":""}">${n}</button>`).join("")}</div>`}
 function zvRender(){zqRender();$("zvl").innerHTML=ZVL.map(x=>`<button type="button" data-v="${x[0]}" class="${x[0]===ZV?"on":""}"><i style="background:${PALX.fx(x[3])}"></i><div><b>${x[1]}</b><span>${x[2]}</span></div></button>`).join("")}
@@ -5104,8 +5150,8 @@ function pkShow(){
   if(h.y<1300||h.y>1600)n.textContent="Bu oraliqda hisob taxminiy bo‘lishi mumkin (±1 kun).";
 }
 /* v6.15: telefonning “orqaga” tugmasi: avval ochiq oynani yopadi */
-const BKI=["jw","qrs","qtk","ucf","qdm","im","tqs","qam","uas","lms","rgs","xt","nd","qz","xb","fb","ab","tqm","adm"];
-const BKC={jw:()=>jwClose(),qrs:()=>$("qrx").click(),qtk:()=>qtkClose(),nd:()=>ndClose(),qz:()=>qzClose(),xt:()=>xtClose(),xb:()=>xbClose(),fb:()=>fbClose(),im:()=>$("imcl").click(),ab:()=>$("cl").click(),tqm:()=>$("tqm").classList.remove("on"),tqs:()=>$("tqrx").click(),uas:()=>$("uax").click(),lms:()=>$("lmx").click(),rgs:()=>rgClose(),qam:()=>$("qamx").click(),ucf:()=>$("ucfn").click(),
+const BKI=["zpkt","jw","qrs","qtk","ucf","qdm","im","tqs","qam","uas","lms","rgs","xt","nd","qz","xb","fb","ab","tqm","adm"];
+const BKC={zpkt:()=>{const t=Date.now();if(t-ZP.bk<1800){ZP.bk=0;zpkClose()}else{ZP.bk=t;toast("Chiqish uchun Orqaga tugmasini yana bosing")}},jw:()=>jwClose(),qrs:()=>$("qrx").click(),qtk:()=>qtkClose(),nd:()=>ndClose(),qz:()=>qzClose(),xt:()=>xtClose(),xb:()=>xbClose(),fb:()=>fbClose(),im:()=>$("imcl").click(),ab:()=>$("cl").click(),tqm:()=>$("tqm").classList.remove("on"),tqs:()=>$("tqrx").click(),uas:()=>$("uax").click(),lms:()=>$("lmx").click(),rgs:()=>rgClose(),qam:()=>$("qamx").click(),ucf:()=>$("ucfn").click(),
   qdm:()=>{const n=$("qdn");if(n&&n.style.display!=="none")n.click()},
   adm:()=>{if($("abox").classList.contains("full")&&AS&&$("aback").style.visibility==="visible")$("aback").click();else $("adm").classList.remove("on")}};
 let BKH=null;
@@ -8807,7 +8853,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.06";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.07";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
