@@ -158,6 +158,8 @@ li.past .chip{color:var(--mut)}
 #jw .jwh{flex:none;display:flex;align-items:center;gap:10px;padding:2px 14px 8px}
 #jw .jwh h2{flex:1;margin:0;font:600 19px var(--fd);color:#f4e3b0}
 #jw button{font:inherit;cursor:pointer}
+#jwf{padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f1ead8;font-weight:600;font-size:13px;white-space:nowrap}
+#jwf.on{background:#e0b24f;color:#201a08;border-color:#e0b24f}
 #jwx{padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f1ead8;font-weight:600;font-size:14px}
 #jwv{flex:1 1 0;min-height:0;margin:0 10px;width:auto;max-width:none;align-self:stretch;border-radius:18px;overflow:hidden;background:#101c18;touch-action:none;position:relative}
 @media(min-width:500px){#jwv{margin:0 auto;width:480px}}
@@ -3656,7 +3658,7 @@ html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
 </div></div>
 <div class="sheet" id="tqm"><div class="box"><div class="gr"></div><div id="tqmb"></div></div></div>
 <div class="sheet" id="tqs"><div class="box tqrb"><div class="tqrh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg><span>Taqvim eslatmasi</span></div><div id="tqrl"></div><button id="tqro" type="button">Taqvimda ko‘rish</button><button id="tqrx" class="tqrg" type="button">Yopish</button></div></div>
-<div id="jw" role="dialog" aria-label="Zikr bog‘i"><div class="jwh"><h2>Zikr bog‘i</h2><button id="jwx" type="button">Yopish</button></div><div id="jwv"><div id="jwl" hidden></div></div><div class="jwp"><div class="jwrow"><div id="jwgc" class="jwch"></div><span class="jwsep"></span><div id="jwpc" class="jwch"></div></div><div class="jwc" id="jwi"></div></div></div>
+<div id="jw" role="dialog" aria-label="Zikr bog‘i"><div class="jwh"><h2>Zikr bog‘i</h2><button id="jwf" type="button" aria-pressed="true">Faqat tanlangan</button><button id="jwx" type="button">Yopish</button></div><div id="jwv"><div id="jwl" hidden></div></div><div class="jwp"><div class="jwrow"><div id="jwgc" class="jwch"></div><span class="jwsep"></span><div id="jwpc" class="jwch"></div></div><div class="jwc" id="jwi"></div></div></div>
 <div id="toast"></div>
 <div class="sheet" id="zvs"><div class="box rgb" role="dialog" aria-label="Tasbeh ko‘rinishi">
   <h2>Tasbeh ko‘rinishi</h2>
@@ -4475,10 +4477,18 @@ const ZP={on:0,pt:{},lp:0,wl:null,bk:0};
 function zpkNum(){const d=zd(),m=zmax();$("zpkn").textContent=String(d.n)}
 async function zpkWake(){try{if(navigator.wakeLock&&ZP.on&&!document.hidden){ZP.wl=await navigator.wakeLock.request("screen");ZP.wl.addEventListener("release",()=>{ZP.wl=null})}}catch(e){}}
 function zpkOpen(){
-  if(ZP.on)return;ZP.on=1;ZP.pt={};const o=$("zpkt");o.hidden=false;o.classList.remove("ex");o.classList.add("on");zpkNum();zpkWake();vib(30);
+  if(ZP.on)return;ZP.on=1;ZP.pt={};const o=$("zpkt");o.hidden=false;o.classList.remove("ex");o.classList.add("on");zpkNum();zpkWake();zpkFs(1);vib(30);
+}
+function zpkFs(on){
+  /* to‘liq ekran: Android pastki tugmalari (uch belgi) yashirinadi */
+  try{
+    const d=document,e=d.documentElement;
+    if(on){const f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&!(d.fullscreenElement||d.webkitFullscreenElement)){const r=f.call(e,{navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}}
+    else{const x=d.exitFullscreen||d.webkitExitFullscreen;if(x&&(d.fullscreenElement||d.webkitFullscreenElement)){const r=x.call(d);if(r&&r.catch)r.catch(()=>{})}}
+  }catch(x){}
 }
 function zpkClose(){
-  if(!ZP.on)return;ZP.on=0;clearTimeout(ZP.lp);ZP.pt={};const o=$("zpkt");o.hidden=true;o.classList.remove("on");
+  if(!ZP.on)return;ZP.on=0;zpkFs(0);clearTimeout(ZP.lp);ZP.pt={};const o=$("zpkt");o.hidden=true;o.classList.remove("on");
   try{if(ZP.wl)ZP.wl.release()}catch(e){}ZP.wl=null;vib([40,60,40]);showT()
 }
 $("zpk").onclick=zpkOpen;
@@ -4498,7 +4508,7 @@ $("zpk").onclick=zpkOpen;
   };
   o.addEventListener("pointerup",e=>end(e,true));o.addEventListener("pointercancel",e=>end(e,false));
   o.addEventListener("contextmenu",e=>e.preventDefault());
-  document.addEventListener("visibilitychange",()=>{if(ZP.on&&!document.hidden)zpkWake()});
+  document.addEventListener("visibilitychange",()=>{if(ZP.on&&!document.hidden){zpkWake();zpkFs(1)}});
 })();
 $("reset").onclick=()=>{BOGP=0;BOGH=0;const d=zd();d.n=0;d.r=0;d.t=0;vib(40);showT();toast("Nolga qaytarildi")};
 /* Muallimi soniy (ms.js faqat ochilganda yuklanadi) */
@@ -4576,7 +4586,14 @@ function jwDraw(){
     <span class="jwt">${done?"Saroy qurilgan":"Tasbehda: <b>"+Math.max(0,have)+"</b> / "+x.u+(have>=x.u?"":" · yana "+(x.u-Math.max(0,have))+" ta kerak")}</span>`;
   }
   $("jwi").innerHTML=h;
+  jwFoc();
 }
+let JF=1;try{JF=localStorage.getItem("jwfoc")==="0"?0:1}catch(e){}
+function jwFoc(){
+  const b=$("jwf");b.classList.toggle("on",!!JF);b.setAttribute("aria-pressed",JF?"true":"false");
+  try{if(window.JNT&&JLD===2&&JNT.setFocus)JNT.setFocus(JF&&JSEL[0]==="g"?JG[JSEL[1]].k:null)}catch(e){}
+}
+$("jwf").onclick=()=>{JF=JF?0:1;try{localStorage.setItem("jwfoc",String(JF))}catch(e){}jwFoc()};
 function jwDo(){
   if(JLD!==2)return;
   if(JSEL[0]==="g"){
@@ -4877,7 +4894,7 @@ function zskUp(anim){
   if(ZV==="bog"){const pc=Math.round(bogFrac()*100);T(".zs-st",pc>=100?"Bog‘ to‘liq yashnadi":pc<6?"Quruq yer":pc<22?"Suv tushmoqda":pc<42?"Ko‘lmak to‘lmoqda":pc<62?"Yoriqlarga suv kirdi":pc<82?"Daraxtlar o‘smoqda":"Bog‘ yashnamoqda");if(window.BOG&&BOG.mounted){BOG.setText(lng?"":A);BOG.set(bogFrac());const nn=zd().n;if(anim===undefined&&nn>BOGN)BOG.pulse();BOGN=nn}}
   const fk=ZV+"|"+Z.sel;if(anim!==undefined||fk!==zsFit){zsFit=fk;zskFit()}
   if(ZV==="zargar"){const M=m===100?100:33,L=inf?n%33:Math.min(n,M);zskJewels(M);const js=zsE.querySelectorAll(".j"),pv=+(zsE.dataset.jl||0);zsE.dataset.jl=L;if(anim!==undefined||js.length!==M||Math.abs(L-pv)>3)js.forEach((e,i)=>e.classList.toggle("l",i<L));else zskMark(js,L,"l",pv)}
-  if(ZV==="zanjir"){const M=inf?33:m,rb=zbgE.querySelector(".inn")?.dataset.m!=M;zskBeads(M);const idx=Math.min(inf?n%33:n,M-1),bs=zbgE.querySelectorAll(".bd"),pv=+(zbgE.dataset.bl||0);zbgE.dataset.bl=idx;zskPos();if(anim!==undefined||rb||Math.abs(idx-pv)>3){bs.forEach((e,i)=>{e.classList.toggle("l",i<idx);e.classList.toggle("c",i===idx)})}else{zskMark(bs,idx,"l",pv);zskMark(bs,idx,"c",pv)}}
+  if(ZV==="zanjir"){const M=inf?33:m,rb=(zbgE.querySelector(".inn")||{dataset:{}}).dataset.m!=M;zskBeads(M);const idx=Math.min(inf?n%33:n,M-1),bs=zbgE.querySelectorAll(".bd"),pv=+(zbgE.dataset.bl||0);zbgE.dataset.bl=idx;zskPos();if(anim!==undefined||rb||Math.abs(idx-pv)>3){bs.forEach((e,i)=>{e.classList.toggle("l",i<idx);e.classList.toggle("c",i===idx)})}else{zskMark(bs,idx,"l",pv);zskMark(bs,idx,"c",pv)}}
   if(ZV==="sayqal")sqUp();
   if(anim===undefined&&zsE.animate)zsE.querySelectorAll(".zs-n").forEach(e=>e.animate([{transform:"scale(.94)"},{transform:"scale(1.04)",offset:.6},{transform:"scale(1)"}],{duration:200}))
 }
@@ -8853,7 +8870,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.07";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.08";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
@@ -11231,7 +11248,7 @@ class Layer{
 const AUT=[[.66,.16,.07],[.84,.4,.08],[.9,.66,.15],[.52,.12,.06],[.6,.35,.1],[.78,.3,.07],[.46,.1,.07],[.88,.52,.1]];
 const LEAF=[[.78,.4,.1],[.66,.24,.07],[.86,.6,.14],[.52,.17,.06],[.72,.48,.12],[.8,.3,.08],[.84,.62,.16],[.6,.33,.1]];
 const PET=[[1,1,.98],[.98,.96,.92],[.99,.94,.92],[.96,.98,.94]];
-function coords(){try{const v=JSON.parse(localStorage.getItem(LK)||'null');const la=Number(v?.latitude??v?.lat),lo=Number(v?.longitude??v?.lon??v?.lng);return Number.isFinite(la)&&Number.isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180?{latitude:la,longitude:lo}:null;}catch(_){return null;}}
+function coords(){try{const v=JSON.parse(localStorage.getItem(LK)||'null');const la=Number(v&&v.latitude!=null?v.latitude:(v?v.lat:undefined)),lo=Number(v&&v.longitude!=null?v.longitude:(v&&v.lon!=null?v.lon:(v?v.lng:undefined)));return Number.isFinite(la)&&Number.isFinite(lo)&&Math.abs(la)<=90&&Math.abs(lo)<=180?{latitude:la,longitude:lo}:null;}catch(_){return null;}}
 let pin=false;const TK='app_weather_tier_v1';
 const effLevel=()=>level==='off'||(reduced&&!pin)||(tierOff&&!forced&&level==='full')?'off':(level==='light'||(degraded&&!forced))?'light':'full';
 const isGL=()=>L.length===2&&!fx;
@@ -11255,7 +11272,7 @@ async function refresh(force){const now=Date.now();if(!force&&now-lastFetch<TTL)
  try{cached=JSON.parse(localStorage.getItem(CK)||'null');}catch(_){}
  const useCache=()=>{if(!cached)return;let w=null;try{w=fromCache(cached);}catch(_){}weather=w||cached.data||weather;};
  const co=coords();
- if(!force&&cached?.timestamp&&now-cached.timestamp<TTL&&co&&cached.la===co.latitude&&cached.lo===co.longitude){useCache();lastFetch=cached.timestamp;return;}
+ if(!force&&cached&&cached.timestamp&&now-cached.timestamp<TTL&&co&&cached.la===co.latitude&&cached.lo===co.longitude){useCache();lastFetch=cached.timestamp;return;}
  if(!co||!navigator.onLine){useCache();return;}
  const u=new URL(URL_W);u.search=new URLSearchParams({latitude:co.latitude,longitude:co.longitude,current:'temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,precipitation,snowfall',hourly:'temperature_2m,weather_code,precipitation,precipitation_probability,wind_speed_10m,snowfall',daily:'weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum',forecast_days:'7',timezone:'auto'});
  let tm;try{const ct=new AbortController();tm=setTimeout(()=>ct.abort(),8000);const r=await fetch(u,{signal:ct.signal,cache:'no-store'});if(!r.ok)throw 0;const j=await r.json();if(!j.current)throw 0;
@@ -11263,7 +11280,7 @@ async function refresh(force){const now=Date.now();if(!force&&now-lastFetch<TTL)
   weather=classify(j.current,hr.time?hr:null,hr.time?hIdx(hr,j.current):-1);lastFetch=now;
   try{localStorage.setItem(CK,JSON.stringify({timestamp:now,la:co.latitude,lo:co.longitude,data:weather,cur:j.current,hourly:hr.time?hr:null,daily:j.daily||null}));}catch(_){}}
  catch(_){useCache();}finally{clearTimeout(tm);}}
-function chooseScene(){const rem=window.APP_CONFIG?.weather?.mode;const sel=MODES.includes(rem)?rem:mode;if(sel!=='auto')return sel;
+function chooseScene(){const rem=window.APP_CONFIG&&window.APP_CONFIG.weather&&window.APP_CONFIG.weather.mode;const sel=MODES.includes(rem)?rem:mode;if(sel!=='auto')return sel;
  if(weather){if(weather.kind==='rain'||weather.kind==='snow')return weather.kind;if(weather.wind>=32)return 'wind';if(weather.season)return weather.season;}return dateSeason();}
 function tempVals(){let cold=0,hot=0;if(override.temp==='cold')cold=1;else if(override.temp==='hot')hot=1;else if(override.temp==='normal'){}
  else if(weather){cold=clamp((8-weather.temp)/14,0,1);hot=clamp((weather.temp-28)/10,0,2.2);}return{cold,hot};}
@@ -11405,7 +11422,7 @@ function pause(){if(raf)cancelAnimationFrame(raf);raf=0;lastT=0;jellyOn=false;if
 function update(){const ps=scene;scene=chooseScene();if(ps!==scene)sceneT0=T;if(L.length)resize();else buildSprites();visibility();}
 async function start(){if(running)return;running=true;try{const sv=localStorage.getItem(SK);level=LEVELS.includes(sv)?sv:'full';forced=sv==='full';pin=sv==='full'||sv==='light';}catch(_){level='full';}
  if(level==='full'&&!forced){try{const tr=JSON.parse(localStorage.getItem(TK)||'null');if(tr&&Date.now()-tr.ts<6048e5){if(tr.t==='light')degraded=true;else if(tr.t==='off')tierOff=true;}else if(tr)localStorage.removeItem(TK);}catch(_){}}
- mq=window.matchMedia?.('(prefers-reduced-motion: reduce)');reduced=!!mq?.matches;mq?.addEventListener?.('change',e=>{reduced=e.matches;update();});
+ mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):undefined;reduced=!!(mq&&mq.matches);if(mq&&mq.addEventListener)mq.addEventListener('change',e=>{reduced=e.matches;update();});
  if(navigator.getBattery){try{battery=await navigator.getBattery();battery.addEventListener('levelchange',update);battery.addEventListener('chargingchange',update);}catch(_){}}
  if(!setup()){running=false;return;}resize();
  if('ResizeObserver'in window){ro=new ResizeObserver(()=>resize());ro.observe(host);}window.addEventListener('resize',resize);
@@ -11417,7 +11434,7 @@ async function start(){if(running)return;running=true;try{const sv=localStorage.
  setInterval(()=>{if(running&&!document.hidden)sync(false);},300000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync(false);});
  window.addEventListener('online',()=>sync(true));}
-function stop(){running=false;pause();ro?.disconnect();mo?.disconnect();document.removeEventListener('visibilitychange',visibility);killLayers();sprites=[];host=null;}
+function stop(){running=false;pause();if(ro)ro.disconnect();if(mo)mo.disconnect();document.removeEventListener('visibilitychange',visibility);killLayers();sprites=[];host=null;}
 function setMode(v){if(MODES.includes(v)){mode=v;update();}}
 function setLevel(v){if(v==='auto'){level='full';forced=false;pin=false;degraded=false;tierOff=false;try{localStorage.removeItem(SK);localStorage.removeItem(TK);}catch(_){}rebuild();update();return;}if(LEVELS.includes(v)){level=v;forced=v==='full';pin=v==='full'||v==='light';degraded=false;tierOff=false;try{localStorage.setItem(SK,v);localStorage.removeItem(TK);}catch(_){}rebuild();update();}}
 function simulate(o){weather=Object.assign({kind:'clear',temp:15,wind:8,direction:270,intensity:0,storm:false},o);mode='auto';override.temp=null;update();}

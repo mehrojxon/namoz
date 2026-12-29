@@ -7,7 +7,7 @@ const TH={xurmo:1,anor:1,sidr:.95,uzum:.8,banan:.75};
 const PJ={"w":1100,"h":2208,"s":{"jannat":{"x":0,"y":0,"w":1100,"h":709},"orta":{"x":0,"y":717,"w":1100,"h":755},"katta":{"x":0,"y":1480,"w":1100,"h":728}}};
 const PKEY=['jannat','orta','katta'],TYPES=Object.keys(SL);
 const HC=8;let S=null,host=null,R=null,sc,cam,mat,pm,shm,ovs,sph,pal=[],merged={},gc={};
-let OFF=[];const on=(t,ty,f)=>{t.addEventListener(ty,f);OFF.push(()=>t.removeEventListener(ty,f))};
+let FOC=null,matDim=null;let OFF=[];const on=(t,ty,f)=>{t.addEventListener(ty,f);OFF.push(()=>t.removeEventListener(ty,f))};
 let yaw=-Math.PI/2,pitch=-.04,anim=null,running=false,raf=0,drag=false,lx=0,ly=0,lost=false,onLost=null;
 const THREE_=()=>window.THREE;
 function loadTex(L,url,opt){return new Promise((ok,no)=>{const t=L.load(url,()=>ok(t),undefined,()=>no(new Error("tex")));t.encoding=THREE.sRGBEncoding;if(opt&&opt.nomip){t.generateMipmaps=false;t.minFilter=THREE.LinearFilter}else t.anisotropy=4})}
@@ -21,7 +21,7 @@ function rebuildType(t,skip){
  const n=S.pl[t]||0,pos=[],uv=[],idx=[];let k=0;
  for(let i=0;i<n;i++){if(i===skip||!SL[t][i])continue;const q=quad(SL[t][i],t,i);q.pos.forEach(v=>pos.push(v[0],v[1],v[2]));q.uv.forEach(v=>uv.push(v[0],v[1]));idx.push(k,k+1,k+2,k+1,k+3,k+2);k+=4}
  let m=merged[t];if(!m){m=merged[t]=new THREE.Mesh(new THREE.BufferGeometry(),mat);m.frustumCulled=false;sc.add(m)}
- m.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);m.geometry=g}
+ m.material=(FOC&&FOC!==t&&matDim)?matDim:mat;m.geometry.dispose();const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);m.geometry=g}
 const SDX=.79,SDZ=.61;
 function rebuildShadows(skipT,skipI){const pos=[],uv=[],idx=[];let k=0;
  TYPES.forEach(t=>{for(let i=0,n=S.pl[t]||0;i<n;i++){if((t===skipT&&i===skipI)||!SL[t][i])continue;const p=SL[t][i],f=treeH(p,i,t)/4.8,cx=p[0]+SDX*2.4*f,cz=p[1]+SDZ*2.4*f,L=6.2*f,Wd=2.8*f,hx=SDX*L/2,hz=SDZ*L/2,wx=-SDZ*Wd/2,wz=SDX*Wd/2,y=.05;
@@ -64,6 +64,7 @@ function init(h,state,cb){
   ovs=new THREE.Mesh(new THREE.SphereGeometry(880,96,2,0,Math.PI*2,955/2048*Math.PI,64/2048*Math.PI),new THREE.MeshBasicMaterial({map:ovt,transparent:true,depthTest:false,depthWrite:false,side:THREE.BackSide}));
   ovs.scale.x=-1;ovs.rotation.y=Math.PI;ovs.position.y=HC;ovs.renderOrder=10;sc.add(ovs);
   mat=new THREE.MeshBasicMaterial({map:at,alphaTest:.3,side:THREE.DoubleSide,color:0xfff2e0});
+  matDim=new THREE.MeshBasicMaterial({map:at,alphaTest:.05,transparent:true,opacity:.14,depthWrite:false,side:THREE.DoubleSide,color:0xfff2e0});
   const shc=document.createElement('canvas');shc.width=128;shc.height=64;{const x=shc.getContext('2d'),g=x.createRadialGradient(64,32,2,64,32,60);g.addColorStop(0,'rgba(0,0,0,.55)');g.addColorStop(.6,'rgba(0,0,0,.22)');g.addColorStop(1,'rgba(0,0,0,0)');x.translate(64,32);x.scale(1,.5);x.translate(-64,-32);x.fillStyle=g;x.fillRect(0,0,128,64)}
   shm=new THREE.Mesh(new THREE.BufferGeometry(),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(shc),transparent:true,depthWrite:false,color:0x1a1208,opacity:.8}));shm.frustumCulled=false;shm.renderOrder=1;sc.add(shm);
   const PL=[657,3461,2048],PANG=[33,35.2,45.3],D=130,VB=1001,PW=PANG.map(a=>2*D*Math.tan(a*Math.PI/360));
@@ -79,5 +80,6 @@ function init(h,state,cb){
   on(window,'resize',size);
   refresh();size();resume();
  })}
-window.JNT={destroy,init,resume,pause,size,plant,buildPalace,focusGarden,focusPalace,refresh,cap:t=>SL[t]?SL[t].length:0,types:TYPES,setState:s=>{S=s}};
+function setFocus(t){FOC=t||null;TYPES.forEach(x=>{const m=merged[x];if(m)m.material=(FOC&&FOC!==x&&matDim)?matDim:mat})}
+window.JNT={setFocus,destroy,init,resume,pause,size,plant,buildPalace,focusGarden,focusPalace,refresh,cap:t=>SL[t]?SL[t].length:0,types:TYPES,setState:s=>{S=s}};
 })();
