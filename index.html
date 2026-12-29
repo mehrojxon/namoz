@@ -160,6 +160,8 @@ li.past .chip{color:var(--mut)}
 #jw button{font:inherit;cursor:pointer}
 #jwf{padding:8px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:#f1ead8;font-weight:600;font-size:13px;white-space:nowrap}
 #jwf.on{background:#e0b24f;color:#201a08;border-color:#e0b24f}
+#jwzm{position:absolute;right:12px;bottom:12px;z-index:3;display:flex;flex-direction:column;gap:8px}
+#jwzm button{width:44px;height:44px;border-radius:14px;border:1px solid rgba(255,255,255,.3);background:rgba(12,22,18,.7);color:#f1ead8;font:600 24px/1 system-ui;padding:0}
 #jwx{padding:8px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#f1ead8;font-weight:600;font-size:14px}
 #jwv{flex:1 1 0;min-height:0;margin:0 10px;width:auto;max-width:none;align-self:stretch;border-radius:18px;overflow:hidden;background:#101c18;touch-action:none;position:relative}
 @media(min-width:500px){#jwv{margin:0 auto;width:480px}}
@@ -2736,6 +2738,8 @@ body.scrd #scr0{display:none}
 #zvb{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:9px 13px;font-size:14px;font-weight:600;white-space:nowrap}
 #zvb svg,#zpk svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8}
 #zvr{gap:8px}
+#zpk{order:-1}
+#t2.zsm #zpk span{display:none}#t2.zsm #zpk{padding:9px 11px}#t2.zsm #zpk svg{width:19px;height:19px}
 #zpk{display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:9px 13px;font-size:14px;font-weight:600;white-space:nowrap}
 #zpkt{position:fixed;inset:0;z-index:2147483000;background:#000;color:#3b3b3b;display:flex;flex-direction:column;align-items:center;justify-content:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;font-family:system-ui,sans-serif}
 #zpkt[hidden]{display:none}
@@ -2875,7 +2879,7 @@ body[data-scr=t2][data-zk=bog] #stt{color:#eef5e6}
 #zs .zk-kiswa .trf{position:absolute;left:0;top:0;bottom:0;width:100%;transform:scaleX(var(--f));transform-origin:100% 50%;will-change:transform;border-radius:8px;background:repeating-linear-gradient(55deg,#b88a2a 0 2px,#f1d58a 2px 3.5px,#8a6416 3.5px 5px);box-shadow:0 0 14px rgba(255,220,130,.7);transition:transform .7s ease}
 #zs .zk-kiswa .zs-ma{position:absolute;left:16px;right:16px;top:244px;height:34px;color:#a39366}
 #zs .zk-kiswa .cb{top:284px}
-#zs.sm .zk-kiswa .band{height:152px}#zs.sm .zk-kiswa .kt{height:70px}#zs.sm .zk-kiswa .zs-ma{top:192px}#zs.sm .zk-kiswa .cb{top:232px}#zs.sm .zk-kiswa .zs-n{font-size:86px}#zs.sm .zk-zulol .zs-n,#zs.sm .zk-zanjir .zs-n{font-size:88px}
+#zs.sm .zk-kiswa .band{height:152px}#zs.sm .zk-kiswa .kt{height:70px}#zs.sm .zk-kiswa .zs-ma{top:192px}#zs.sm .zk-kiswa .cb{top:232px}#zs.sm .zk-kiswa .zs-n{font-size:86px}#zs.sm .zk-zulol .zs-n{font-size:88px}#zs.sm .zk-zanjir .zs-n{font-size:calc(var(--zfs,104px)*.846)}
 #zs .zk-kiswa .zs-n{font-size:112px;line-height:1.05;font-weight:200;background:linear-gradient(#fff6d6,#e2bd62 60%,#9c6f1a);-webkit-background-clip:text;background-clip:text;color:transparent}
 #zs .zk-kiswa .zs-sub{font-size:14px;color:#c0ac7a;margin-top:4px}
 /* ===== Sahar ===== */
@@ -2909,7 +2913,7 @@ body[data-scr=t2][data-zk=bog] #stt{color:#eef5e6}
 #zs .zk-zanjir .tx .zs-ar{height:106px;background:linear-gradient(#fff3cc,#d8a948);-webkit-background-clip:text;background-clip:text;color:transparent}
 #zs .zk-zanjir .tx .zs-ma{height:34px;color:#e8cda6;margin-top:8px}
 #zs .zk-zanjir .cb{left:18px;right:auto;width:206px;top:150px}
-#zs .zk-zanjir .zs-n{font-size:104px;line-height:1;font-weight:200;color:#fff6e0;text-shadow:0 3px 10px rgba(0,0,0,.5)}
+#zs .zk-zanjir .zs-n{font-size:var(--zfs,104px);line-height:1;font-weight:200;color:#fff6e0;text-shadow:0 3px 10px rgba(0,0,0,.5)}
 #zs .zk-zanjir .zs-sub{font-size:14.5px;color:#e8cda6;margin-top:6px}
 #zs .zk-zanjir .zs-h{left:18px;right:auto;width:206px}
 /* ===== Sayqal ko‘rinishi ===== */
@@ -3658,7 +3662,7 @@ html[lang="uz-Cyrl"] .mhd .mpl{margin-left:76px}
 </div></div>
 <div class="sheet" id="tqm"><div class="box"><div class="gr"></div><div id="tqmb"></div></div></div>
 <div class="sheet" id="tqs"><div class="box tqrb"><div class="tqrh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.8 6.8 0 0 0 10.5 10.5z"/></svg><span>Taqvim eslatmasi</span></div><div id="tqrl"></div><button id="tqro" type="button">Taqvimda ko‘rish</button><button id="tqrx" class="tqrg" type="button">Yopish</button></div></div>
-<div id="jw" role="dialog" aria-label="Zikr bog‘i"><div class="jwh"><h2>Zikr bog‘i</h2><button id="jwf" type="button" aria-pressed="true">Faqat tanlangan</button><button id="jwx" type="button">Yopish</button></div><div id="jwv"><div id="jwl" hidden></div></div><div class="jwp"><div class="jwrow"><div id="jwgc" class="jwch"></div><span class="jwsep"></span><div id="jwpc" class="jwch"></div></div><div class="jwc" id="jwi"></div></div></div>
+<div id="jw" role="dialog" aria-label="Zikr bog‘i"><div class="jwh"><h2>Zikr bog‘i</h2><button id="jwf" type="button" aria-pressed="true">Faqat tanlangan</button><button id="jwx" type="button">Yopish</button></div><div id="jwv"><div id="jwl" hidden></div><div id="jwzm"><button type="button" id="jwzi" aria-label="Yaqinlashtirish">+</button><button type="button" id="jwzo" aria-label="Uzoqlashtirish">−</button></div></div><div class="jwp"><div class="jwrow"><div id="jwgc" class="jwch"></div><span class="jwsep"></span><div id="jwpc" class="jwch"></div></div><div class="jwc" id="jwi"></div></div></div>
 <div id="toast"></div>
 <div class="sheet" id="zvs"><div class="box rgb" role="dialog" aria-label="Tasbeh ko‘rinishi">
   <h2>Tasbeh ko‘rinishi</h2>
@@ -3918,7 +3922,7 @@ const LO_ST={
  el:[["asl","Hozirgi"],["sariq","Sariq banner"],["xabarnoma","Bildirishnoma"],["axborot","Axborot"],["tasma","Ingichka tasma"]],
  jm:[["asl","Qator"],["plakat","Plakat"],["chip","Ixcham chip"],["moviy","Moviy"],["bilet","Bilet"]],
  rz:[["asl","Ikki vaqt"],["hilol","Hilol"],["fonus","Fonus"],["tongshom","Tong va shom"],["tunosmon","Tungi osmon"]],
- ndh:[["asl","Doiralar"],["tasbeh","Tasbeh"],["kapsula","Kapsula"],["segment","Segment"],["royxat","Halqa va ro‘yxat"]],
+ ndh:[["kapsula","Kapsula"],["asl","Doiralar"],["tasbeh","Tasbeh"],["segment","Segment"],["royxat","Halqa va ro‘yxat"]],
  bol:[["asl","Katakchalar"],["mehrob","Mehrob"],["naqsh","Naqshli"],["bento","Bento"],["dok","Dok"]],
  hk:[["asl","Chiziqli"],["osmon","Tun osmoni"],["qogoz","Qog‘oz"],["muharrir","Muharrir"],["plakat","Plakat"]]
 };
@@ -3930,7 +3934,7 @@ function loGet(){
   const o=Array.isArray(k.o)?k.o.filter((x,i,a)=>LO_ID.includes(x)&&a.indexOf(x)===i):[];
   LO_ID.forEach(x=>{if(!o.includes(x))o.push(x)});
   const off=Array.isArray(k.off)?k.off.filter(x=>LO_ID.includes(x)&&x!=="el"):[];
-  const s={};LO_ID.forEach(x=>{const v=k.s&&typeof k.s==="object"?k.s[x]:null;s[x]=LO_ST[x].some(z=>z[0]===v)&&SK[x]&&SK[x][v]?v:"asl"});
+  const s={};LO_ID.forEach(x=>{const v=k.s&&typeof k.s==="object"?k.s[x]:null;const ok=v&&(v==="asl"||(LO_ST[x].some(z=>z[0]===v)&&SK[x]&&SK[x][v])),df=x==="ndh"&&SK[x]&&SK[x].kapsula?"kapsula":"asl";s[x]=ok?v:df});
   return{o,off,s};
 }
 function loSkin(id){
@@ -4412,7 +4416,9 @@ let JW=get("jw2",null);if(!JW||typeof JW!=="object")JW={};JW.c=JW.c||{};JW.pl=JW
 const jwSave=()=>{try{localStorage.setItem("jw2",JSON.stringify(JW))}catch(e){}};
 const jwCnt=i=>+JW.c[i]||0;
 const jwTick=i=>{JW.c[i]=jwCnt(i)+1;jwSave()};
-const jwReady=g=>Math.max(0,Math.floor(jwCnt(g.zi)/g.u)-(+JW.pl[g.k]||0));
+const JCAP={xurmo:200,anor:142,banan:187,sidr:396,uzum:290};
+const jwFull=g=>(+JW.pl[g.k]||0)>=(JCAP[g.k]||1e9);
+const jwReady=g=>jwFull(g)?0:Math.max(0,Math.floor(jwCnt(g.zi)/g.u)-(+JW.pl[g.k]||0));
 const jwPal=i=>jwCnt(JP[i].zi)-(JW.pal[i]?JP[i].u:0);
 function jwBadge(){let n=0;JG.forEach(g=>n+=jwReady(g));JP.forEach((p,i)=>{if(!JW.pal[i]&&jwPal(i)>=p.u)n++});const b=$("jwn");if(b){b.hidden=!n;b.textContent=n}}
 const zd=()=>Z.d[Z.sel]||(Z.d[Z.sel]={n:0,r:0,t:0});
@@ -4437,7 +4443,7 @@ function zFit(){
     if(w>lim){const fs=parseFloat(getComputedStyle(el).fontSize);el.style.fontSize=Math.max(min,fs*lim/w*.97).toFixed(1)+"px"}};
   ["zr","zt","zg"].forEach(i=>{const e=$(i);if(e&&e.parentElement)q(e,8,e.parentElement.getBoundingClientRect().width-14)});
   const t=$("ztap");if(t&&t.getBoundingClientRect().width)q($("cnt"),22,t.getBoundingClientRect().width*.5);
-  const sz=zsE.querySelector(".zs-n");if(sz&&zsE.getBoundingClientRect().width)q(sz,26,zsE.getBoundingClientRect().width*.9)}
+  const sz=zsE.querySelector(".zs-n");if(sz&&zsE.getBoundingClientRect().width)q(sz,26,ZV==="zanjir"&&sz.parentElement?sz.parentElement.getBoundingClientRect().width-6:zsE.getBoundingClientRect().width*.9)}
 try{document.fonts&&document.fonts.ready.then(()=>setTimeout(zFit,50))}catch(e){}
 addEventListener("resize",()=>zFit());
 function showT(anim){
@@ -4484,7 +4490,7 @@ function zpkFs(on){
   try{
     const d=document,e=d.documentElement;
     if(on){const f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&!(d.fullscreenElement||d.webkitFullscreenElement)){const r=f.call(e,{navigationUI:"hide"});if(r&&r.catch)r.catch(()=>{})}}
-    else{const x=d.exitFullscreen||d.webkitExitFullscreen;if(x&&(d.fullscreenElement||d.webkitFullscreenElement)){const r=x.call(d);if(r&&r.catch)r.catch(()=>{})}}
+    else{const x=d.exitFullscreen||d.webkitExitFullscreen;if(x){const r=x.call(d);if(r&&r.catch)r.catch(()=>{})}}
   }catch(x){}
 }
 function zpkClose(){
@@ -4576,8 +4582,8 @@ function jwDraw(){
     const x=JG[ix],c=jwCnt(x.zi),r=jwReady(x),n=+JW.pl[x.k]||0,cap=window.JNT&&JLD===2?JNT.cap(x.k):0,full=cap>0&&n>=cap,rest=x.u-(c%x.u);
     h=`<b class="jwn">${x.n} bog‘i</b><span class="jwz">${ZK[x.zi].sh}</span>
     <button type="button" id="jwdo" ${r<=0||full||JLD!==2?"disabled":""}>${full?"To‘lgan":"Ekish"}</button>
-    <div class="jwbar"><i style="width:${c%x.u*100/x.u}%"></i></div>
-    <span class="jwt">Tayyor: <b>${r}</b> · Ekilgan: <b>${n}${cap?" / "+cap:""}</b>${r>0?"":" · Tasbehda yana "+rest+" ta kerak"}</span>`;
+    <div class="jwbar"><i style="width:${full?100:c%x.u*100/x.u}%"></i></div>
+    <span class="jwt">${full?"":"Tayyor: <b>"+r+"</b> · "}Ekilgan: <b>${n}${cap?" / "+cap:""}</b>${full?" · Bog‘ to‘liq ekilgan":(r>0?"":" · Tasbehda yana "+rest+" ta kerak")}</span>`;
   }else{
     const x=JP[ix],have=jwPal(ix),done=!!JW.pal[ix];
     h=`<b class="jwn">${x.n}</b><span class="jwz">${ZK[x.zi].sh}</span>
@@ -4593,6 +4599,7 @@ function jwFoc(){
   const b=$("jwf");b.classList.toggle("on",!!JF);b.setAttribute("aria-pressed",JF?"true":"false");
   try{if(window.JNT&&JLD===2&&JNT.setFocus)JNT.setFocus(JF&&JSEL[0]==="g"?JG[JSEL[1]].k:null)}catch(e){}
 }
+$("jwzi").onclick=()=>{if(window.JNT&&JLD===2&&JNT.zoom)JNT.zoom(.75)};$("jwzo").onclick=()=>{if(window.JNT&&JLD===2&&JNT.zoom)JNT.zoom(1.33)};
 $("jwf").onclick=()=>{JF=JF?0:1;try{localStorage.setItem("jwfoc",String(JF))}catch(e){}jwFoc()};
 function jwDo(){
   if(JLD!==2)return;
@@ -4873,11 +4880,13 @@ function zskTx(){
   set(fs);while(sp.offsetHeight>maxH&&fs>15){fs-=2;set(fs)}
   zsFK=key;
 }
-function zskBeads(M){const inn=zbgE.querySelector(".inn");if(!inn||inn.dataset.m==M)return;inn.dataset.m=M;let h=`<div class="im" style="top:-80px"></div>`;for(let k=0;k<M;k++)h+=`<i class="bd" style="top:${(M-1-k)*76+3}px"></i>`;h+=`<svg class="tl" style="top:${M*76+4}px" viewBox="0 0 20 44" preserveAspectRatio="none">${[0,1,2,3,4].map(i=>`<path d="M${3+i*3.5} 0Q${i*4} 22 ${2+i*4} 42" stroke="#e8c36a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join("")}</svg>`;inn.style.height=(M*76+90)+"px";inn.innerHTML=h}
+function zskBeads(M,inf){const inn=zbgE.querySelector(".inn"),key=inf?"i":String(M);if(!inn||inn.dataset.m===key)return;inn.dataset.m=key;const T=inf?99:M;let h=inf?"":`<div class="im" style="top:-80px"></div>`;for(let k=0;k<T;k++)h+=`<i class="bd" style="top:${(T-1-k)*76+3}px"></i>`;if(!inf)h+=`<svg class="tl" style="top:${T*76+4}px" viewBox="0 0 20 44" preserveAspectRatio="none">${[0,1,2,3,4].map(i=>`<path d="M${3+i*3.5} 0Q${i*4} 22 ${2+i*4} 42" stroke="#e8c36a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`).join("")}</svg>`;inn.style.height=(T*76+90)+"px";inn.innerHTML=h}
 function zskPos(){
   if(ZV!=="zanjir")return;const inn=zbgE.querySelector(".inn");if(!inn)return;
-  const d=zd(),m=zmax(),inf=m===Infinity,M=inf?33:m,idx=Math.min(inf?d.n%33:d.n,M-1),py=parseFloat($("t2").style.getPropertyValue("--py"))||300;
-  inn.style.transform=`translateY(${(py-((M-1-idx)*76+38)).toFixed(0)}px)`;
+  const d=zd(),m=zmax(),inf=m===Infinity,T=inf?99:m,idx=inf?33+d.n%33:Math.min(d.n,T-1),py=parseFloat($("t2").style.getPropertyValue("--py"))||300,pv=+(inn.dataset.ip||idx);
+  const jump=Math.abs(idx-pv)>3;inn.dataset.ip=idx;if(jump)inn.style.transition="none";
+  inn.style.transform=`translateY(${(py-((T-1-idx)*76+38)).toFixed(0)}px)`;
+  if(jump){void inn.offsetHeight;inn.style.transition=""}
 }
 function zskUp(anim){
   const on=ZV!=="klassik",t2=$("t2");t2.classList.toggle("zsm",on);if(on)document.body.dataset.zk=ZV;else delete document.body.dataset.zk;zskE.hidden=!on;if(on)t2.dataset.z=ZV;else delete t2.dataset.z;
@@ -4894,7 +4903,7 @@ function zskUp(anim){
   if(ZV==="bog"){const pc=Math.round(bogFrac()*100);T(".zs-st",pc>=100?"Bog‘ to‘liq yashnadi":pc<6?"Quruq yer":pc<22?"Suv tushmoqda":pc<42?"Ko‘lmak to‘lmoqda":pc<62?"Yoriqlarga suv kirdi":pc<82?"Daraxtlar o‘smoqda":"Bog‘ yashnamoqda");if(window.BOG&&BOG.mounted){BOG.setText(lng?"":A);BOG.set(bogFrac());const nn=zd().n;if(anim===undefined&&nn>BOGN)BOG.pulse();BOGN=nn}}
   const fk=ZV+"|"+Z.sel;if(anim!==undefined||fk!==zsFit){zsFit=fk;zskFit()}
   if(ZV==="zargar"){const M=m===100?100:33,L=inf?n%33:Math.min(n,M);zskJewels(M);const js=zsE.querySelectorAll(".j"),pv=+(zsE.dataset.jl||0);zsE.dataset.jl=L;if(anim!==undefined||js.length!==M||Math.abs(L-pv)>3)js.forEach((e,i)=>e.classList.toggle("l",i<L));else zskMark(js,L,"l",pv)}
-  if(ZV==="zanjir"){const M=inf?33:m,rb=(zbgE.querySelector(".inn")||{dataset:{}}).dataset.m!=M;zskBeads(M);const idx=Math.min(inf?n%33:n,M-1),bs=zbgE.querySelectorAll(".bd"),pv=+(zbgE.dataset.bl||0);zbgE.dataset.bl=idx;zskPos();if(anim!==undefined||rb||Math.abs(idx-pv)>3){bs.forEach((e,i)=>{e.classList.toggle("l",i<idx);e.classList.toggle("c",i===idx)})}else{zskMark(bs,idx,"l",pv);zskMark(bs,idx,"c",pv)}}
+  if(ZV==="zanjir"){const M=inf?99:m,rb=(zbgE.querySelector(".inn")||{dataset:{}}).dataset.m!==(inf?"i":String(m));zskBeads(m,inf);zsE.style.setProperty("--zfs",(String(n).length<=3?104:String(n).length===4?90:String(n).length===5?72:String(n).length===6?60:50)+"px");const idx=inf?33+n%33:Math.min(n,M-1),bs=zbgE.querySelectorAll(".bd"),pv=+(zbgE.dataset.bl||0);zbgE.dataset.bl=idx;zskPos();if(anim!==undefined||rb||Math.abs(idx-pv)>3){bs.forEach((e,i)=>{e.classList.toggle("l",i<idx);e.classList.toggle("c",i===idx)})}else{zskMark(bs,idx,"l",pv);zskMark(bs,idx,"c",pv)}}
   if(ZV==="sayqal")sqUp();
   if(anim===undefined&&zsE.animate)zsE.querySelectorAll(".zs-n").forEach(e=>e.animate([{transform:"scale(.94)"},{transform:"scale(1.04)",offset:.6},{transform:"scale(1)"}],{duration:200}))
 }
@@ -7947,7 +7956,7 @@ $("lms").onclick=e=>{
 };
 $("lmx").onclick=()=>$("lms").classList.remove("on");
 $("mlm").onclick=()=>{loaInit();$("lms").classList.add("on");$("lms").querySelector(".box").scrollTop=0};
-function loaInit0(){LOA={o:LO_ID.slice(),off:[],s:Object.fromEntries(LO_ID.map(x=>[x,"asl"]))};loaRender()}
+function loaInit0(){LOA={o:LO_ID.slice(),off:[],s:Object.fromEntries(LO_ID.map(x=>[x,x==="ndh"&&SK.ndh&&SK.ndh.kapsula?"kapsula":"asl"]))};loaRender()}
 function aOpen(k){
   $("abody").onchange=null;AS=k;const s=ASEC[k];$("att").textContent=s.t;$("aback").style.visibility="visible";
   $("abody").onclick=null;$("abody").oninput=null;$("abody").innerHTML=s.html();s.init();try{aClr()}catch(e){}$("afoot").classList.toggle("on",!s.ns);$("asav").style.display="";$("amsg").textContent="";$("abody").scrollTop=0;
@@ -8870,7 +8879,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.08";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.09";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);

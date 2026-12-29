@@ -7,7 +7,7 @@ const TH={xurmo:1,anor:1,sidr:.95,uzum:.8,banan:.75};
 const PJ={"w":1100,"h":2208,"s":{"jannat":{"x":0,"y":0,"w":1100,"h":709},"orta":{"x":0,"y":717,"w":1100,"h":755},"katta":{"x":0,"y":1480,"w":1100,"h":728}}};
 const PKEY=['jannat','orta','katta'],TYPES=Object.keys(SL);
 const HC=8;let S=null,host=null,R=null,sc,cam,mat,pm,shm,ovs,sph,pal=[],merged={},gc={};
-let FOC=null,matDim=null;let OFF=[];const on=(t,ty,f)=>{t.addEventListener(ty,f);OFF.push(()=>t.removeEventListener(ty,f))};
+let FOC=null,matDim=null;const FOVD=75;let fov=FOVD;let OFF=[];const on=(t,ty,f)=>{t.addEventListener(ty,f);OFF.push(()=>t.removeEventListener(ty,f))};
 let yaw=-Math.PI/2,pitch=-.04,anim=null,running=false,raf=0,drag=false,lx=0,ly=0,lost=false,onLost=null;
 const THREE_=()=>window.THREE;
 function loadTex(L,url,opt){return new Promise((ok,no)=>{const t=L.load(url,()=>ok(t),undefined,()=>no(new Error("tex")));t.encoding=THREE.sRGBEncoding;if(opt&&opt.nomip){t.generateMipmaps=false;t.minFilter=THREE.LinearFilter}else t.anisotropy=4})}
@@ -40,8 +40,9 @@ function plant(t,i){
  anim={m,t0:performance.now(),d:2500,tree:1,done:()=>{sc.remove(m);g.dispose();rebuildType(t,-1);rebuildShadows(-1,-1)}};lookAt(p[0],p[1],hh*.4)}
 function buildPalace(i){pal.forEach((m,j)=>m.visible=!!S.pal[j]);const m=pal[i];if(anim)finishAnim();anim={m,t0:performance.now(),d:3200,pal:1,done:()=>m.scale.set(1,1,1)};const u=m.userData;lookAt(u.x,u.z,m.position.y+u.h*.4)}
 function finishAnim(){const a=anim;anim=null;try{a.done()}catch(e){}}
-function focusGarden(t){const c=gc[t];if(!c)return;lookAt(c[0],c[1],1);pitch=Math.max(pitch,-.25)}
+function focusGarden(t){let c=gc[t];if(!c)return;const n=Math.min(S&&S.pl&&S.pl[t]||0,SL[t].length);if(n>0){let x=0,z=0;for(let i=0;i<n;i++){x+=SL[t][i][0];z+=SL[t][i][1]}c=[x/n,z/n]}lookAt(c[0],c[1],1);pitch=Math.max(pitch,-.25);if(fov>50)setFov(50)}
 function focusPalace(i){const u=pal[i].userData;lookAt(u.x,u.z,pal[i].position.y+u.h*.4)}
+function setFov(f){fov=Math.max(16,Math.min(FOVD,f));if(cam){cam.fov=fov;cam.updateProjectionMatrix()}}
 function size(){if(!host||!R)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
 function frame(){
  raf=0;if(!running)return;
@@ -74,12 +75,18 @@ function init(h,state,cb){
    const u0=q.x/PJ.w,u1=(q.x+q.w)/PJ.w,v0=1-(q.y+q.h)/PJ.h,v1=1-q.y/PJ.h,uv=g.attributes.uv;uv.setXY(0,u0,v1);uv.setXY(1,u1,v1);uv.setXY(2,u0,v0);uv.setXY(3,u1,v0);
    const m=new THREE.Mesh(g,pm),X=D*Math.cos(az),Zp=D*Math.sin(az);m.position.set(X,HC+D*Math.tan(el),Zp);m.rotation.y=Math.atan2(-X,-Zp);m.visible=false;sc.add(m);m.userData={x:X,z:Zp,h:hh};return m});
   TYPES.forEach(t=>{const a=SL[t];let x=0,y=0;a.forEach(p=>{x+=p[0];y+=p[1]});gc[t]=[x/a.length,y/a.length]});
-  on(host,'pointerdown',e=>{drag=true;lx=e.clientX;ly=e.clientY;try{host.setPointerCapture(e.pointerId)}catch(x){}});
-  const up=()=>{drag=false};on(host,'pointerup',up);on(host,'pointercancel',up);
-  on(host,'pointermove',e=>{if(!drag)return;yaw+=(e.clientX-lx)*.005;pitch=Math.max(-.9,Math.min(.9,pitch+(e.clientY-ly)*.004));lx=e.clientX;ly=e.clientY});
+  host.style.touchAction='none';
+  const PT=new Map();let pd=0,pf=FOVD;
+  const pdist=()=>{const a=[...PT.values()];return Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)};
+  on(host,'pointerdown',e=>{if(e.target.closest&&e.target.closest('button'))return;PT.set(e.pointerId,{x:e.clientX,y:e.clientY});try{host.setPointerCapture(e.pointerId)}catch(x){}if(PT.size===2){pd=pdist()||1;pf=fov}drag=PT.size===1;lx=e.clientX;ly=e.clientY});
+  const up=e=>{PT.delete(e.pointerId);drag=PT.size===1;if(PT.size===1){const q=[...PT.values()][0];lx=q.x;ly=q.y}};on(host,'pointerup',up);on(host,'pointercancel',up);
+  on(host,'pointermove',e=>{const q=PT.get(e.pointerId);if(!q)return;q.x=e.clientX;q.y=e.clientY;
+   if(PT.size>=2){setFov(pf*pd/(pdist()||1));return}
+   if(!drag)return;const k=fov/FOVD;yaw+=(e.clientX-lx)*.005*k;pitch=Math.max(-.9,Math.min(.9,pitch+(e.clientY-ly)*.004*k));lx=e.clientX;ly=e.clientY});
+  on(host,'wheel',e=>{e.preventDefault();setFov(fov*(e.deltaY>0?1.1:.9))});
   on(window,'resize',size);
   refresh();size();resume();
  })}
 function setFocus(t){FOC=t||null;TYPES.forEach(x=>{const m=merged[x];if(m)m.material=(FOC&&FOC!==x&&matDim)?matDim:mat})}
-window.JNT={setFocus,destroy,init,resume,pause,size,plant,buildPalace,focusGarden,focusPalace,refresh,cap:t=>SL[t]?SL[t].length:0,types:TYPES,setState:s=>{S=s}};
+window.JNT={zoom:k=>setFov(fov*k),setFocus,destroy,init,resume,pause,size,plant,buildPalace,focusGarden,focusPalace,refresh,cap:t=>SL[t]?SL[t].length:0,types:TYPES,setState:s=>{S=s}};
 })();
