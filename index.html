@@ -7710,6 +7710,7 @@ function aHome(){
    ${tl("duo",nd?na+" ta ko‘rinadi":"Hali yo‘q",nd||"")}
    ${tl("turkum",DU.g.length+" guruh · "+DU.t.length+" turkum","")}
    ${tl("hikmat","Bosh sahifada ko‘rinadi","")}
+   ${tl("asma","99 ism matnini tahrirlash","")}
    ${tl("hijri","Kunlik yozuvlar",nh||"")}
    ${tl("zakot",miss?miss+" ta bo‘lim to‘liq emas":"Nisob, fitr, fidya","",!!miss)}
   </div>
@@ -7717,6 +7718,7 @@ function aHome(){
   <div class="adgrid">
    ${tl("nazorat",nzo.length?nzo.length+" ta bo‘lim o‘chirilgan":"Hammasi yoqilgan","",!!nzo.length)}
    ${tl("tarix","Qaytarish mumkin","")}
+   ${tl("xavf",(()=>{try{return localStorage.getItem("apin")?"PIN yoqilgan":"PIN o‘rnatilmagan"}catch(e){return"PIN kod, barmoq izi"}})(),"")}
    <button class="adtl x" type="button" id="out"><span class="adi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4M14 8l4 4-4 4M18 12H9"/></svg></span><b>Chiqish</b><small>Tizimdan chiqish</small></button>
   </div>`;
   aStats();aToday();
@@ -7995,7 +7997,7 @@ $("abody").addEventListener("input",e=>{
   zSt();
 });
 $("abody").addEventListener("change",()=>zSt());
-$("aback").onclick=()=>{if(AS==="vaqt"&&window.VBACK&&window.VBACK())return;aHome()};
+$("aback").onclick=()=>{if(AS==="vaqt"&&window.VBACK&&window.VBACK())return;if(AS==="asma"&&window.ABACK&&window.ABACK())return;aHome()};
 $("asav").onclick=()=>{if(AS)ASEC[AS].save()};
 $("adc").onclick=()=>$("adm").classList.remove("on");
 $("adc2").onclick=()=>$("adm").classList.remove("on");
@@ -8879,7 +8881,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.09";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.10";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
@@ -11535,6 +11537,299 @@ function boot(){try{
   if(window.Weather){window.__wxOn=1;window.Weather.start()}
 }catch(e){}}
 if(document.readyState==="complete")setTimeout(boot,1200);else addEventListener("load",()=>setTimeout(boot,1200));
+})();
+</script>
+<style>
+#abody .am-sum{display:flex;gap:8px;margin:0 0 10px}
+#abody .am-sum div{flex:1;padding:9px 6px;border-radius:14px;background:rgba(3,24,22,.5);border:1px solid rgba(90,205,185,.28);text-align:center}
+#abody .am-sum b{display:block;font:700 19px var(--fd);color:#fff}
+#abody .am-sum span{font-size:11px;color:var(--mut)}
+#abody .am-ch{display:flex;gap:6px;margin:8px 0}
+#abody .am-ch button{flex:1;padding:9px 4px;border-radius:12px;border:1px solid rgba(90,205,185,.28);background:rgba(3,24,22,.4);color:var(--mut);font-size:13px}
+#abody .am-ch button.on{background:rgba(18,167,156,.22);color:#fff;border-color:rgba(90,205,185,.7)}
+#abody .am-r{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 4px;border:0;border-top:1px solid rgba(90,205,185,.16);background:none;color:inherit}
+#abody .am-r i{font-style:normal;min-width:26px;color:var(--mut);font-size:13px}
+#abody .am-r b{flex:1;min-width:0;font-weight:600}
+#abody .am-r small{display:block;font-weight:400;font-size:11px;color:var(--mut);margin-top:1px}
+#abody .am-r small.m{color:#f0c969}
+#abody .am-r span{font:400 22px/1.5 "QPC Hafs","Noto Naskh Arabic",serif;direction:rtl}
+#abody .am-ar{direction:rtl;text-align:center;font:400 30px/1.8 "QPC Hafs","Noto Naskh Arabic",serif}
+#abody .am-h{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(90,205,185,.16)}
+#abody .am-h>div{flex:1;min-width:0;font-size:13px}
+#abody .am-h small{display:block;color:var(--mut);font-size:11px}
+#abody .am-lb{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
+#apl{display:none;text-align:center;padding:8px 0}
+#apl img{border-radius:22px;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+#apl input{text-align:center;letter-spacing:4px;font-size:20px}
+#apl .al2{background:none;color:var(--mut);margin-top:6px}
+</style>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}return null};
+const J=(s,d)=>{try{const x=JSON.parse(s);return x==null?d:x}catch(e){return d}};
+
+/* ================= 1. Admin PIN va barmoq izi ================= */
+let APU=false,HID=0;
+const bioOk=()=>{try{return !!(window.JannatApp&&window.JannatApp.bioState&&window.JannatApp.bioState()===1)}catch(e){return false}};
+const pinOn=()=>!!J(LS("apin"),null);
+const bioOn=()=>LS("abio")==="1"&&bioOk();
+const lockOn=()=>pinOn()||bioOn();
+async function hsh(p,salt){
+  try{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(salt+":"+p));return Array.prototype.map.call(new Uint8Array(b),x=>("0"+x.toString(16)).slice(-2)).join("")}
+  catch(e){let h=5381;const s=salt+":"+p;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return "w"+h}
+}
+function bio(title){
+  return new Promise(res=>{
+    if(!bioOk()){res(false);return}
+    const to=setTimeout(()=>{window.__bio=null;res(false)},60000);
+    window.__bio=ok=>{clearTimeout(to);window.__bio=null;res(!!ok)};
+    try{window.JannatApp.bioAuth(title||"Tasdiqlang")}catch(e){clearTimeout(to);window.__bio=null;res(false)}
+  });
+}
+const lgEl=document.createElement("div");lgEl.id="apl";
+lgEl.innerHTML='<img src="icon-192.png" alt="" width="84" height="84"><h2>Boshqaruv paneli</h2><p class="mut" id="apm" style="margin:0 0 12px;font-size:13px">Kirish uchun PIN kodni kiriting</p>'+
+ '<input id="api" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN kod" maxlength="32">'+
+ '<button id="apk" type="button" style="width:100%;margin-top:10px">Kirish</button>'+
+ '<button id="apb" type="button" class="al2" style="display:none;width:100%">Barmoq izi bilan kirish</button>'+
+ '<p class="mut" id="ape" style="min-height:18px;margin:8px 0 0;font-size:13px"></p>'+
+ '<button id="apf" type="button" class="al2" style="width:100%;font-size:13px">Parol bilan kirish</button>';
+$("abox").insertBefore(lgEl,$("lg"));
+let APT=0;
+function tries(){return J(LS("apt"),{n:0,u:0})}
+function lockMsg(){
+  const t=tries(),w=Math.ceil((t.u-Date.now())/1000);
+  clearInterval(APT);
+  if(w>0){$("ape").textContent="Juda ko‘p xato. "+w+" soniyadan keyin urinib ko‘ring";$("apk").disabled=true;
+    APT=setInterval(()=>{const r=Math.ceil((tries().u-Date.now())/1000);if(r<=0){clearInterval(APT);$("apk").disabled=false;$("ape").textContent=""}else $("ape").textContent="Juda ko‘p xato. "+r+" soniyadan keyin urinib ko‘ring"},1000)}
+  else $("apk").disabled=false;
+}
+function showLock(auto){
+  $("pn").style.display="none";$("lg").style.display="none";$("abox").classList.remove("full");lgEl.style.display="block";
+  const p=pinOn(),b=bioOn();
+  $("api").style.display=p?"":"none";$("apk").style.display=p?"":"none";$("apb").style.display=b?"":"none";
+  $("apm").textContent=p?"Kirish uchun PIN kodni kiriting":"Barmoq izi bilan kiring";
+  $("api").value="";$("ape").textContent="";lockMsg();
+  if(b&&auto)setTimeout(tryBio,250);
+}
+async function tryBio(){
+  if(await bio("Boshqaruv paneliga kirish")){unlock()}
+}
+function unlock(){
+  LS("apt",JSON.stringify({n:0,u:0}));APU=true;lgEl.style.display="none";showAdm();
+}
+async function tryPin(){
+  const t=tries();if(t.u>Date.now())return;
+  const v=$("api").value,s=J(LS("apin"),null);if(!s)return;
+  if(v&&(await hsh(v,s.s))===s.h){unlock();return}
+  const n=(t.n||0)+1,k=Math.floor(n/5);
+  const u=n%5===0?Date.now()+Math.min(600,30*Math.pow(2,k-1))*1000:0;
+  LS("apt",JSON.stringify({n:n,u:u}));$("api").value="";
+  $("ape").textContent="PIN noto‘g‘ri";lockMsg();
+}
+$("apk").onclick=tryPin;
+$("api").addEventListener("keydown",e=>{if(e.key==="Enter")tryPin()});
+$("apb").onclick=tryBio;
+$("apf").onclick=()=>{
+  /* PIN esdan chiqsa: tizimdan chiqiladi, PIN o‘chadi, parol bilan kiriladi */
+  LS("apin",null);LS("abio",null);LS("apt",null);LS("ses",null);try{ses=null;AS=null}catch(e){}
+  APU=false;lgEl.style.display="none";showAdm();
+};
+const _show=showAdm;
+showAdm=async function(){
+  lgEl.style.display="none";
+  await _show();
+  if(APU||!lockOn())return;
+  if($("pn").style.display==="flex")showLock(true);
+};
+const lockNow=()=>{APU=false};
+$("adc").addEventListener("click",lockNow);$("adc2").addEventListener("click",lockNow);
+document.addEventListener("visibilitychange",()=>{
+  if(document.hidden){HID=Date.now();return}
+  if(HID&&Date.now()-HID>60000&&$("adm").classList.contains("on")&&lockOn()&&APU){APU=false;showAdm()}
+  HID=0;
+});
+
+/* Xavfsizlik bo‘limi */
+let XV="";
+function xvHtml(){
+  const p=pinOn(),bo=bioOk(),b=LS("abio")==="1";
+  return '<div class="ac"><div class="ag">PIN kod</div><div class="ah">'+(p?"PIN <b>o‘rnatilgan</b>. Boshqaruv paneli har safar PIN so‘raydi.":"PIN o‘rnatilmagan. Ixtiyoriy: kamida 4 ta raqam, xohlagancha uzun bo‘lishi mumkin.")+'</div>'+
+   '<span class="am-lb">'+(p?"Yangi PIN":"PIN")+'</span><input id="xp1" type="password" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="Kamida 4 ta raqam">'+
+   '<span class="am-lb">Takrorlang</span><input id="xp2" type="password" inputmode="numeric" autocomplete="off" maxlength="32" placeholder="PIN ni qayta kiriting">'+
+   '<button class="abt" type="button" id="xps" style="margin-top:12px">'+(p?"PINni almashtirish":"PINni o‘rnatish")+'</button>'+
+   (p?'<button class="abt" type="button" id="xpd" style="margin-top:8px;background:none">PINni o‘chirish</button>':'')+'</div>'+
+  '<div class="ac"><div class="ag">Barmoq izi</div><div class="ah">'+(bo?(b?"Barmoq izi bilan kirish <b>yoqilgan</b>.":"Telefondagi barmoq izi bilan kirish mumkin."):"Bu qurilmada barmoq izi mavjud emas yoki ilovada yoqilmagan.")+'</div>'+
+   (bo?'<button class="abt" type="button" id="xbt" style="margin-top:10px">'+(b?"Barmoq izini o‘chirish":"Barmoq izini yoqish")+'</button>':'')+'</div>'+
+  '<div class="ac"><div class="ah">PIN va barmoq izi faqat shu telefonda qulf vazifasini bajaradi. Asosiy himoya — elektron pochta va parol.</div></div>';
+}
+function xvInit(){
+  const b=$("abody");
+  b.onclick=async e=>{
+    const id=e.target.id;
+    if(id==="xps"){
+      const a=$("xp1").value,c=$("xp2").value;
+      if(!/^\d{4,32}$/.test(a)){asay("PIN kamida 4 ta raqamdan iborat bo‘lsin");return}
+      if(a!==c){asay("Ikki PIN bir xil emas");return}
+      const s=Math.random().toString(36).slice(2)+Date.now().toString(36);
+      LS("apin",JSON.stringify({s:s,h:await hsh(a,s)}));LS("apt",null);APU=true;
+      asay("PIN saqlandi ✓");aOpen("xavf");
+    }else if(id==="xpd"){
+      if(await aconfirm("PIN o‘chirilsa, panel PIN so‘ramaydi.","O‘chirish")){LS("apin",null);if(!bioOn())APU=false;asay("PIN o‘chirildi");aOpen("xavf")}
+    }else if(id==="xbt"){
+      if(LS("abio")==="1"){LS("abio",null);asay("Barmoq izi o‘chirildi");aOpen("xavf")}
+      else if(await bio("Barmoq izini tasdiqlang")){LS("abio","1");asay("Barmoq izi yoqildi ✓");aOpen("xavf")}
+      else asay("Tasdiqlanmadi");
+    }
+  };
+}
+
+/* ================= 2. Asmaul husna tahrirlagichi ================= */
+const D0=AS99.map(r=>r.slice());
+let AMD={v:{},h:[]},AMERR="",AMV="list",AMN=0,AMF="all",AMQ="";
+const LIM={l:60,a:80,m:200,q:4000};
+function clean(o){
+  if(!o||typeof o!=="object")return null;const r={};
+  ["l","a","m","q"].forEach(k=>{if(typeof o[k]==="string")r[k]=o[k].slice(0,LIM[k])});
+  return Object.keys(r).length?r:null;
+}
+function amApply(){
+  for(let i=0;i<AS99.length;i++){
+    const row=AS99[i],d=D0[i],o=clean(AMD.v[row[0]])||{};
+    row[1]=o.l?o.l:d[1];row[2]=o.a?o.a:d[2];row[3]=o.m?o.m:d[3];row[4]=typeof o.q==="string"?o.q:d[4];
+  }
+}
+function amCache(){LS("asma",JSON.stringify({v:AMD.v}))}
+const c0=J(LS("asma"),null);if(c0&&c0.v&&typeof c0.v==="object")AMD.v=c0.v;
+amApply();
+async function amSync(adm){
+  try{
+    const t=adm?await tok():null;
+    const r=await fetch(SB+"/rest/v1/settings?select=asma&id=eq.1",{headers:H(t||undefined),cache:"no-store"});
+    if(!r.ok){AMERR=r.status===400?"col":"net";return false}
+    const a=await r.json(),x=a[0]&&a[0].asma;AMERR="";
+    if(x&&typeof x==="object"){AMD.v=x.v&&typeof x.v==="object"?x.v:{};AMD.h=Array.isArray(x.h)?x.h:[];amCache();amApply();
+      try{if(typeof asRender==="function"&&document.getElementById("asr")&&document.getElementById("asr").offsetParent)asRender()}catch(e){}}
+    return true;
+  }catch(e){AMERR="net";return false}
+}
+setTimeout(()=>{amSync(false)},2500);
+addEventListener("online",()=>amSync(false));
+const nrm=s=>String(s||"").replace(/[ \t]+/g," ").replace(/\n{3,}/g,"\n\n").trim();
+function apos(s){return s.replace(/([oOgGoOgG])['`ʻʼ’‘]/g,"$1‘").replace(/['`ʼ]/g,"’")}
+function fixTxt(s,multi){
+  let t=String(s||"");
+  if(/[Ѐ-ӿ]/.test(t)&&typeof cyl2lat==="function")t=cyl2lat(t);
+  t=multi?t.split("\n").map(x=>x.replace(/[ \t]+/g," ").trim()).join("\n"):t.replace(/\s+/g," ");
+  return apos(t).trim().replace(/\n{3,}/g,"\n\n");
+}
+const rowOf=n=>AS99.find(r=>r[0]===n),defOf=n=>D0.find(r=>r[0]===n);
+const isMod=n=>!!clean(AMD.v[n]);
+const fmtT=iso=>{try{const d=new Date(iso);return d.toLocaleDateString("sv")+" "+d.toLocaleTimeString("uz",{hour:"2-digit",minute:"2-digit"})}catch(e){return""}};
+function amHtml(){return '<div id="amw"></div>'}
+function amList(){
+  AMV="list";AMN=0;$("att").textContent="Asmaul husna";
+  const noq=AS99.filter(r=>!r[4]).length,mod=AS99.filter(r=>isMod(r[0])).length;
+  $("amw").innerHTML=
+   (AMERR==="col"?'<div class="ac"><div class="ah">Bazada «asma» ustuni yo‘q. <b>asma.sql</b> faylini Supabase’da bir marta ishga tushiring, shundan keyin o‘zgartirishlar hammada ko‘rinadi.</div></div>':AMERR==="net"?'<div class="ac"><div class="ah">Bazadan o‘qib bo‘lmadi. Internetni tekshiring.</div></div>':'')+
+   '<div class="am-sum"><div><b>99</b><span>ism</span></div><div><b>'+noq+'</b><span>izohi yo‘q</span></div><div><b>'+mod+'</b><span>o‘zgartirilgan</span></div></div>'+
+   '<input id="amq" type="search" placeholder="Raqam yoki nom" autocomplete="off" value="'+esc(AMQ)+'">'+
+   '<div class="am-ch" id="amc"><button type="button" data-f="all">Hammasi</button><button type="button" data-f="noq">Izohsiz</button><button type="button" data-f="mod">O‘zgargan</button></div>'+
+   '<div id="amr"></div>'+
+   '<button class="abt" type="button" id="amh" style="margin-top:12px;background:none">O‘zgarishlar tarixi'+(AMD.h.length?" ("+AMD.h.length+")":"")+'</button>';
+  amRows();
+}
+function amRows(){
+  document.querySelectorAll("#amc button").forEach(b=>b.classList.toggle("on",b.dataset.f===AMF));
+  const q=AMQ.trim().toLowerCase();
+  const a=AS99.filter(r=>{
+    if(AMF==="noq"&&r[4])return false;if(AMF==="mod"&&!isMod(r[0]))return false;
+    if(!q)return true;return String(r[0])===q||String(r[1]).toLowerCase().includes(q)||String(r[3]).toLowerCase().includes(q)
+  });
+  $("amr").innerHTML=a.length?a.map(r=>'<button type="button" class="am-r" data-n="'+r[0]+'"><i>'+r[0]+'</i><b>'+esc(r[1])+'<small'+(isMod(r[0])?' class="m">o‘zgartirilgan':'>'+(r[4]?"izoh bor":"izoh yo‘q"))+'</small></b><span lang="ar">'+esc(r[2])+'</span></button>').join(""):'<p class="mut" style="text-align:center;padding:16px 0">Topilmadi</p>';
+}
+function amEdit(n){
+  const r=rowOf(n);if(!r)return;AMV="edit";AMN=n;$("att").textContent=n+"-ism";
+  $("amw").innerHTML=
+   '<div class="ac"><span class="am-lb" style="margin-top:0">Arabcha yozilishi</span><input id="ame_a" class="am-ar" dir="rtl" lang="ar" maxlength="'+LIM.a+'" value="'+esc(r[2])+'">'+
+   '<span class="am-lb">O‘qilishi (lotincha)</span><input id="ame_l" maxlength="'+LIM.l+'" value="'+esc(r[1])+'">'+
+   '<span class="am-lb">Ma’nosi</span><input id="ame_m" maxlength="'+LIM.m+'" value="'+esc(r[3])+'">'+
+   '<span class="am-lb">Izoh <small>(bo‘sh qoldirsangiz, ilovada ko‘rinmaydi)</small></span><textarea id="ame_q" rows="9" maxlength="'+LIM.q+'" style="width:100%">'+esc(r[4])+'</textarea>'+
+   '<button class="abt" type="button" id="ame_s" style="margin-top:14px">Saqlash</button>'+
+   (isMod(n)?'<button class="abt" type="button" id="ame_r" style="margin-top:8px;background:none">Asl holiga qaytarish</button>':'')+'</div>';
+  $("abody").scrollTop=0;
+}
+const amVals=()=>({a:$("ame_a").value,l:$("ame_l").value,m:$("ame_m").value,q:$("ame_q").value});
+function amDirty(){
+  if(AMV!=="edit")return false;const r=rowOf(AMN),v=amVals();
+  return !r||fixTxt(v.a)!==r[2]||fixTxt(v.l)!==r[1]||fixTxt(v.m)!==r[3]||fixTxt(v.q,true)!==(r[4]||"");
+}
+window.ABACK=function(){
+  if(AS!=="asma"||AMV==="list")return false;
+  if(AMV==="edit"&&amDirty()){aconfirm("Saqlanmagan o‘zgarishlar bor. Chiqasizmi?","Chiqish").then(ok=>{if(ok)amList()});return true}
+  amList();return true;
+};
+async function amSave(n,ov){
+  const t=await tok();if(!t){showAdm();return false}
+  let cur;
+  try{
+    const r=await fetch(SB+"/rest/v1/settings?select=asma&id=eq.1",{headers:H(t),cache:"no-store"});
+    if(r.status===400){asay("Bazada «asma» ustuni yo‘q. asma.sql ni ishga tushiring");return false}
+    if(!r.ok)throw 0;const a=await r.json();cur=(a[0]&&a[0].asma)||{};
+  }catch(e){asay("Internetga ulanib bo‘lmadi. Saqlanmadi");return false}
+  const v=Object.assign({},cur.v&&typeof cur.v==="object"?cur.v:{}),old=v[n]||null;
+  if(ov)v[n]=ov;else delete v[n];
+  const h=(Array.isArray(cur.h)?cur.h:[]).slice(0,39);h.unshift({t:new Date().toISOString(),n:n,o:old});
+  try{
+    const r=await fetch(SB+"/rest/v1/settings?id=eq.1",{method:"PATCH",headers:Object.assign({},H(t),{Prefer:"return=representation"}),body:JSON.stringify({asma:{v:v,h:h}})});
+    const a=await r.json();if(!r.ok||!a.length)throw 0;
+  }catch(e){asay("Saqlanmadi. Qaytadan urinib ko‘ring");return false}
+  AMD={v:v,h:h};AMERR="";amCache();amApply();
+  try{if(typeof asRender==="function"&&document.getElementById("asr"))asRender()}catch(e){}
+  asay("Saqlandi ✓");return true;
+}
+function amHist(){
+  AMV="hist";$("att").textContent="O‘zgarishlar tarixi";
+  $("amw").innerHTML=AMD.h.length?AMD.h.map((x,i)=>{const r=rowOf(x.n);return '<div class="am-h"><div><b>'+x.n+" · "+esc(r?r[1]:"")+'</b><small>'+esc(fmtT(x.t))+(x.o?" · oldingi: "+esc(x.o.m||x.o.l||"matn"):" · oldingi: asl matn")+'</small></div><button type="button" class="abt" data-hr="'+i+'" style="width:auto;padding:0 14px;height:38px">Qaytarish</button></div>'}).join(""):'<p class="mut" style="text-align:center;padding:16px 0">Hali o‘zgarish yo‘q</p>';
+}
+function amInit(){
+  amList();amSync(true).then(ok=>{if(AMV==="list"&&AS==="asma"&&$("amw"))amList()});
+  const b=$("abody");
+  b.oninput=e=>{if(e.target.id==="amq"){AMQ=e.target.value;amRows()}};
+  b.onclick=async e=>{
+    const t=e.target,btn=t.closest("button");if(!btn)return;
+    if(btn.dataset.f){AMF=btn.dataset.f;amRows();return}
+    if(btn.dataset.n){amEdit(+btn.dataset.n);return}
+    if(btn.id==="amh"){amHist();return}
+    if(btn.dataset.hr!==undefined){
+      const x=AMD.h[+btn.dataset.hr];if(!x)return;
+      if(await aconfirm(x.n+"-ism matni oldingi holatiga qaytariladi.","Qaytarish")){if(await amSave(x.n,x.o))amHist()}
+      return;
+    }
+    if(btn.id==="ame_s"){
+      const v=amVals(),d=defOf(AMN);
+      const a=fixTxt(v.a),l=fixTxt(v.l),m=fixTxt(v.m),q=fixTxt(v.q,true);
+      if(!/[\u0600-\u06FF\u0750-\u077F]/.test(a)){asay("Arabcha yozuv bo‘sh yoki noto‘g‘ri");return}
+      if(!l){asay("O‘qilishi bo‘sh bo‘lmasin");return}
+      if(!m){asay("Ma’nosi bo‘sh bo‘lmasin");return}
+      const o={};if(l!==d[1])o.l=l;if(a!==d[2])o.a=a;if(m!==d[3])o.m=m;if(q!==(d[4]||""))o.q=q;
+      const nov=Object.keys(o).length?o:null;
+      if(!amDirty()&&(!nov===!isMod(AMN))){asay("O‘zgarish yo‘q");return}
+      if(!(await aconfirm(AMN+"-ism ("+l+") matni o‘zgartiriladi. Saqlagach hamma foydalanuvchida darhol o‘zgaradi. Oldingi matn tarixda saqlanadi.","Saqlash")))return;
+      if(await amSave(AMN,nov))amList();
+      return;
+    }
+    if(btn.id==="ame_r"){
+      if(await aconfirm(AMN+"-ism ilovadagi asl matniga qaytariladi.","Qaytarish")){if(await amSave(AMN,null))amList()}
+    }
+  };
+}
+const ic={asma:'<circle cx="12" cy="12" r="8.5"/><path d="M12 6.500l1.600 3.600 3.900.4-2.900 2.600.8 3.800-3.400-2-3.400 2 .8-3.800-2.900-2.600 3.900-.4z"/>',
+ xavf:'<rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500M12 14.500v2"/>'};
+AI.asma=ic.asma;AI.xavf=ic.xavf;
+ASEC.asma={t:"Asmaul husna",d:"99 ism matnini tahrirlash",ns:1,html:amHtml,init:amInit,save:()=>{}};
+ASEC.xavf={t:"Kirish himoyasi",d:"PIN kod va barmoq izi",ns:1,html:xvHtml,init:xvInit,save:()=>{}};
 })();
 </script>
 </body>
