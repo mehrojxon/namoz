@@ -8881,7 +8881,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.11";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.12";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
@@ -11850,7 +11850,8 @@ ASEC.xavf={t:"Kirish himoyasi",d:"PIN kod va barmoq izi",ns:1,html:xvHtml,init:x
         t.push(v)
       }
       if(!ok)return null;
-      days.push({d:dStr(d),t:t,j:(d.getDay()===5&&/^\d\d:\d\d$/.test(jt))?jt:""})
+      var hs="";try{var hh=hj(d);if(hh&&HM[hh.m-1])hs=hh.d+"-"+HM[hh.m-1]}catch(e){}
+      days.push({d:dStr(d),t:t,j:(d.getDay()===5&&/^\d\d:\d\d$/.test(jt))?jt:"",h:hs})
     }
     return days
   }
@@ -11869,6 +11870,44 @@ ASEC.xavf={t:"Kirish himoyasi",d:"PIN kod va barmoq izi",ns:1,html:xvHtml,init:x
   document.addEventListener("visibilitychange",function(){if(document.hidden)push()});
   window.addEventListener("pagehide",push);
   try{if(typeof sync==="function"){var _s=sync;sync=async function(){var r=await _s.apply(this,arguments);setTimeout(push,800);return r}}}catch(e){}
+})();
+</script>
+<script id="wg-tz">/* Tasbeh vidjeti: sanoqni telefonga (native) yozadi va vidjetdagi bosishlarni ilovaning o‘z sanog‘iga qo‘shadi. Eski ilovada hech narsa qilmaydi. */
+(function(){
+  var B=window.JannatApp,last="",tm=0;
+  function can(){return B&&typeof B.setTasbehData==="function"&&typeof B.takeTasbehPending==="function"}
+  function merge(){
+    if(!can())return;
+    var r;try{r=JSON.parse(B.takeTasbehPending()||"{}")}catch(e){return}
+    if(!r||(!r.c&&!r.r))return;
+    try{
+      var i=+r.sel;if(!(i>=0&&i<ZK.length))i=Z.sel;
+      var d=Z.d[i]||(Z.d[i]={n:0,r:0,t:0});
+      if(r.r){d.n=0;d.r=0;d.t=0}
+      var c=Math.max(0,Math.min(+r.c||0,1000000));
+      if(c){
+        var mx=Z.max||0,tot=d.n+c;
+        if(mx>0){d.r+=Math.floor(tot/mx);d.n=tot%mx}else d.n=tot;
+        d.t+=c;Z.grand+=c;
+        JW.c[i]=jwCnt(i)+c;jwSave();
+      }
+      showT();
+    }catch(e){}
+  }
+  function push(){
+    if(!can())return;
+    try{
+      var d=zd(),o={v:1,ts:Date.now(),sel:Z.sel,n:d.n,max:Z.max||0,r:d.r,t:d.t,tot:Z.grand};
+      var key=[o.sel,o.n,o.max,o.r,o.t,o.tot].join("|");
+      if(key===last)return;last=key;
+      B.setTasbehData(JSON.stringify(o))
+    }catch(e){}
+  }
+  window.__tzMerge=merge;window.__tzPush=push;
+  try{var _s=showT;showT=function(){var r=_s.apply(this,arguments);clearTimeout(tm);tm=setTimeout(push,300);return r}}catch(e){}
+  setTimeout(function(){merge();push()},1200);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)merge();else push()});
+  window.addEventListener("pageshow",merge);window.addEventListener("focus",merge);window.addEventListener("pagehide",push);
 })();
 </script>
 </body>
