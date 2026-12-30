@@ -8881,16 +8881,29 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.12";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.13";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
-    if(m&&m[1]!==APPV){$("upd").classList.add("on");$("updv").textContent="Yangi versiya "+m[1]+" tayyor"}}catch(e){}
+    if(m&&m[1]!==APPV&&UPDMODE!=="app"){UPDMODE="web";$("upd").querySelector("b").textContent="Ilovaga yangilanish keldi";$("updv").textContent="Yangi versiya "+m[1]+" tayyor";$("upd").classList.add("on")}}catch(e){}
 }
-$("updb").onclick=()=>$("mupd").click();
-$("updx").onclick=()=>{nzUpdDis=true;$("upd").classList.remove("on")};try{nazApply()}catch(e){}
-let lastChk=0;document.addEventListener("visibilitychange",()=>{if(!document.hidden&&Date.now()-lastChk>6e5){lastChk=Date.now();chkUpd()}});
+/* Play'da yangi versiya chiqqanda: yozuv ko‘rsatiladi, bosilsa Play Market ochiladi (havola ko‘rinmaydi). Eski ilovada hech narsa qilmaydi. */
+let UPDMODE="",appUpdDis=false;
+function chkApp(){
+  try{
+    const B=window.JannatApp;if(!B||typeof B.appUpdate!=="function"||typeof B.openPlay!=="function")return;
+    const u=$("upd");
+    if(B.appUpdate()!=="1"){if(UPDMODE==="app"){UPDMODE="";u.classList.remove("on")}return}
+    if(appUpdDis||UPDMODE==="app")return;
+    if(u.classList.contains("on"))return;
+    UPDMODE="app";u.querySelector("b").textContent="Ilova yangilanishi bor";$("updv").textContent="Play Market’da yangi versiya chiqdi";u.classList.add("on")
+  }catch(e){}
+}
+$("updb").onclick=()=>{if(UPDMODE==="app"){try{window.JannatApp.openPlay()}catch(e){}return}$("mupd").click()};
+$("updx").onclick=()=>{nzUpdDis=true;if(UPDMODE==="app"){appUpdDis=true;UPDMODE=""}$("upd").classList.remove("on")};try{nazApply()}catch(e){}
+let lastChk=0;document.addEventListener("visibilitychange",()=>{if(!document.hidden){setTimeout(chkApp,2500);if(Date.now()-lastChk>6e5){lastChk=Date.now();chkUpd()}}});
 setTimeout(()=>{lastChk=Date.now();chkUpd()},4000);
+[3500,9000,20000].forEach(t=>setTimeout(chkApp,t));
 
 /* Tinglab takrorlash */
 const TKR=[3,5,10,20,40];
