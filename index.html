@@ -8881,7 +8881,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.10";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.11";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
@@ -11830,6 +11830,45 @@ const ic={asma:'<circle cx="12" cy="12" r="8.5"/><path d="M12 6.500l1.600 3.600 
 AI.asma=ic.asma;AI.xavf=ic.xavf;
 ASEC.asma={t:"Asmaul husna",d:"99 ism matnini tahrirlash",ns:1,html:amHtml,init:amInit,save:()=>{}};
 ASEC.xavf={t:"Kirish himoyasi",d:"PIN kod va barmoq izi",ns:1,html:xvHtml,init:xvInit,save:()=>{}};
+})();
+</script>
+<script id="wg-push">/* Vidjet: namoz vaqtlarini telefonga (native) yozib turadi. Eski ilovada (ko‘prik yo‘q) hech narsa qilmaydi. */
+(function(){
+  var B=window.JannatApp,last="",busy=0;
+  function can(){return B&&typeof B.setWidgetData==="function"}
+  function build(){
+    if(typeof calcT!=="function"||typeof EL==="undefined"||!EL||typeof N==="undefined")return null;
+    var K=["bomdod","peshin","asr","shom","xufton"],jt="",days=[],now=new Date();
+    try{jt=eJuma()||""}catch(e){}
+    for(var i=0;i<7;i++){
+      var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,12),T=calcT(EL,d),t=[],ok=true;
+      for(var j=0;j<K.length;j++){
+        var v=T&&T[K[j]];
+        if(!/^\d\d:\d\d$/.test(v||"")){ok=false;break}
+        var a=0;try{a=+(UA&&UA[K[j]])||0}catch(e){}
+        if(a){var m=v.split(":");v=fT(+m[0]*60+ +m[1]+a)}
+        t.push(v)
+      }
+      if(!ok)return null;
+      days.push({d:dStr(d),t:t,j:(d.getDay()===5&&/^\d\d:\d\d$/.test(jt))?jt:""})
+    }
+    return days
+  }
+  function push(){
+    if(!can()||busy)return;busy=1;
+    try{
+      var days=build();if(!days)return;
+      var key=JSON.stringify(days);if(key===last)return;
+      last=key;
+      B.setWidgetData(JSON.stringify({v:1,ts:Date.now(),days:days}))
+    }catch(e){}finally{busy=0}
+  }
+  window.__wgPush=push;
+  setTimeout(push,4000);
+  setInterval(function(){if(!document.hidden)push()},600000);
+  document.addEventListener("visibilitychange",function(){if(document.hidden)push()});
+  window.addEventListener("pagehide",push);
+  try{if(typeof sync==="function"){var _s=sync;sync=async function(){var r=await _s.apply(this,arguments);setTimeout(push,800);return r}}}catch(e){}
 })();
 </script>
 </body>
