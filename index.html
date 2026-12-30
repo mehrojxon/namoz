@@ -4270,9 +4270,14 @@ const DEGR=Math.PI/180,gpsLoc=()=>{const q=get("qloc",null);return q&&q.gps?q:nu
 let MINT=get("mint",{m:"auto"});
 const tzOff=d=>-d.getTimezoneOffset();
 function sunEv(dt,lat,lon,off){if(off===undefined)off=300;
-  const n=Math.round((Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())-Date.UTC(dt.getFullYear(),0,0))/864e5),g=2*Math.PI/365*(n-1);
-  const eq=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
-  const de=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  /* Aniq quyosh holati (Meeus): mahalliy peshin payti uchun; eski qator 3 daqiqagacha xato berar edi */
+  const T=(Date.UTC(dt.getFullYear(),dt.getMonth(),dt.getDate())/864e5+2440587.5+0.5-off/1440-2451545)/36525;
+  const L0=(280.46646+T*(36000.76983+T*0.0003032))%360,M=357.52911+T*(35999.05029-0.0001537*T),e=0.016708634-T*(0.000042037+0.0000001267*T);
+  const C=Math.sin(M*DEGR)*(1.914602-T*(0.004817+0.000014*T))+Math.sin(2*M*DEGR)*(0.019993-0.000101*T)+Math.sin(3*M*DEGR)*0.000289;
+  const om=125.04-1934.136*T,lam=L0+C-0.00569-0.00478*Math.sin(om*DEGR);
+  const eps=23+(26+(21.448-T*(46.815+T*(0.00059-T*0.001813)))/60)/60+0.00256*Math.cos(om*DEGR);
+  const de=Math.asin(Math.sin(eps*DEGR)*Math.sin(lam*DEGR)),y=Math.pow(Math.tan(eps*DEGR/2),2);
+  const eq=4/DEGR*(y*Math.sin(2*L0*DEGR)-2*e*Math.sin(M*DEGR)+4*e*y*Math.sin(M*DEGR)*Math.cos(2*L0*DEGR)-0.5*y*y*Math.sin(4*L0*DEGR)-1.25*e*e*Math.sin(2*M*DEGR));
   const f=lat*DEGR,noon=720-4*lon-eq+off;
   const H=a=>{const c=(Math.sin(a*DEGR)-Math.sin(f)*Math.sin(de))/(Math.cos(f)*Math.cos(de));return Math.acos(Math.max(-1,Math.min(1,c)))/DEGR*4};
   const asrA=Math.atan(1/(2+Math.tan(Math.abs(f-de))))/DEGR;
@@ -4291,7 +4296,7 @@ const fT=m=>{m=((Math.round(m)%1440)+1440)%1440;return p2(m/60|0)+":"+p2(m%60)};
 /* Viloyat jadvali: muftiylik vaqti butun viloyat uchun bitta kiritiladi */
 function calcV(vl,loc,today,ov,v){
   const vid=VOF[loc.id],c=VC[vid];let bd=new Date(vl.sana||"");
-  if(isNaN(bd)||Math.abs(today-bd)>400*864e5)bd=today;else bd=new Date(bd.getFullYear(),bd.getMonth(),bd.getDate());
+  if(isNaN(bd))bd=today;else bd=new Date(bd.getFullYear(),bd.getMonth(),bd.getDate());
   const A=sunEv(today,vl.tuman?loc.lat:c[0],vl.tuman?loc.lon:c[1]),B=sunEv(bd,c[0],c[1]),adj=ov===null?{}:(ov||(v.mint||{})[loc.id]||{}),qt=vl.qot||{},o={};
   for(const[k]of N){const[h,m]=String(vl[k]||"00:00").split(":");o[k]=qt[k]&&vl[k]?fT(+h*60+ +m):fT(+h*60+ +m+(A[k]-B[k])+(+adj[k]||0))}
   return o;
@@ -4300,7 +4305,7 @@ function calcT(loc,when,ov){
   /* O‘zbekistondan tashqarida (eng yaqin mintaqagacha 150 km dan uzoq): faqat quyosh geometriyasi va qurilmaning vaqt mintaqasi */
   if(loc.far){const td=when||new Date(),A=sunEv(td,loc.lat,loc.lon,tzOff(new Date(td.getFullYear(),td.getMonth(),td.getDate(),12))),o={};for(const[k]of N)o[k]=fT(A[k]);return o}
   const v=D.vaqtlar||{},b=baseReg(),today=when||new Date();
-  if(v.h){let bd=new Date(v.bazaSana||D.yangilangan||"");if(isNaN(bd)||Math.abs(today-bd)>400*864e5)bd=today;else bd=new Date(bd.getFullYear(),bd.getMonth(),bd.getDate());
+  if(v.h){let bd=new Date(v.bazaSana||D.yangilangan||"");if(isNaN(bd))bd=today;else bd=new Date(bd.getFullYear(),bd.getMonth(),bd.getDate());
     const A=sunEv(today,loc.lat,loc.lon),B=sunEv(bd,b[2],b[3]),o={},sc=["*","v:"+VOF[loc.id],loc.id],mm=s=>{const[h,m]=String(s||"00:00").split(":");return+h*60+ +m};
     for(const[k]of N){let x=mm(v[k])+(A[k]-B[k]);
       for(const s of sc){if(s===loc.id){if(ov===null)continue;if(ov){x+=+ov[k]||0;continue}}
@@ -4308,7 +4313,7 @@ function calcT(loc,when,ov){
       o[k]=fT(x)}
     return o}
   {const vl=(v.vil||{})[VOF[loc.id]];if(vl&&vl.bomdod)return calcV(vl,loc,today,ov,v)}
-  let bd=new Date(v.bazaSana||D.yangilangan||"");if(isNaN(bd)||Math.abs(today-bd)>400*864e5)bd=today;
+  let bd=new Date(v.bazaSana||D.yangilangan||"");if(isNaN(bd))bd=today;
   else bd=new Date(bd.getFullYear(),bd.getMonth(),bd.getDate());
   const A=sunEv(today,loc.lat,loc.lon),B=sunEv(bd,b[2],b[3]),adj=ov===null?{}:(ov||(v.mint||{})[loc.id]||{}),o={};
   const qt=v.qot||{};
@@ -11853,18 +11858,19 @@ ASEC.xavf={t:"Kirish himoyasi",d:"PIN kod va barmoq izi",ns:1,html:xvHtml,init:x
     if(typeof calcT!=="function"||typeof EL==="undefined"||!EL||typeof N==="undefined")return null;
     var K=["bomdod","peshin","asr","shom","xufton"],jt="",days=[],now=new Date();
     try{jt=eJuma()||""}catch(e){}
-    for(var i=0;i<7;i++){
-      var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,12),T=calcT(EL,d),t=[],ok=true;
-      for(var j=0;j<K.length;j++){
+    function adj(v,k){var a=0;try{a=+(UA&&UA[k])||0}catch(e){}if(a){var m=v.split(":");v=fT(+m[0]*60+ +m[1]+a)}return v}
+    for(var i=0;i<40;i++){
+      var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i,12),T=null,t=[],ok=true,q="";
+      try{T=calcT(EL,d)}catch(e){T=null}
+      for(var j=0;j<K.length&&ok;j++){
         var v=T&&T[K[j]];
         if(!/^\d\d:\d\d$/.test(v||"")){ok=false;break}
-        var a=0;try{a=+(UA&&UA[K[j]])||0}catch(e){}
-        if(a){var m=v.split(":");v=fT(+m[0]*60+ +m[1]+a)}
-        t.push(v)
+        t.push(adj(v,K[j]))
       }
-      if(!ok)return null;
+      if(!ok){if(i===0)return null;break}
+      if(T&&/^\d\d:\d\d$/.test(T.quyosh||""))q=adj(T.quyosh,"quyosh");
       var hs="";try{var hh=hj(d);if(hh&&HM[hh.m-1])hs=hh.d+"-"+HM[hh.m-1]}catch(e){}
-      days.push({d:dStr(d),t:t,j:(d.getDay()===5&&/^\d\d:\d\d$/.test(jt))?jt:"",h:hs})
+      days.push({d:dStr(d),t:t,q:q,j:(d.getDay()===5&&/^\d\d:\d\d$/.test(jt))?jt:"",h:hs})
     }
     return days
   }
