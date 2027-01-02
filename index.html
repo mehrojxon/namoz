@@ -5182,8 +5182,8 @@ function pkShow(){
   if(h.y<1300||h.y>1600)n.textContent="Bu oraliqda hisob taxminiy bo‘lishi mumkin (±1 kun).";
 }
 /* v6.15: telefonning “orqaga” tugmasi: avval ochiq oynani yopadi */
-const BKI=["zpkt","jw","qrs","qtk","ucf","qdm","im","tqs","qam","uas","lms","rgs","xt","nd","qz","xb","fb","ab","tqm","adm"];
-const BKC={zpkt:()=>{const t=Date.now();if(t-ZP.bk<1800){ZP.bk=0;zpkClose()}else{ZP.bk=t;toast("Chiqish uchun Orqaga tugmasini yana bosing")}},jw:()=>jwClose(),qrs:()=>$("qrx").click(),qtk:()=>qtkClose(),nd:()=>ndClose(),qz:()=>qzClose(),xt:()=>xtClose(),xb:()=>xbClose(),fb:()=>fbClose(),im:()=>$("imcl").click(),ab:()=>$("cl").click(),tqm:()=>$("tqm").classList.remove("on"),tqs:()=>$("tqrx").click(),uas:()=>$("uax").click(),lms:()=>$("lmx").click(),rgs:()=>rgClose(),qam:()=>$("qamx").click(),ucf:()=>$("ucfn").click(),
+const BKI=["mqs","zpkt","jw","qrs","qtk","ucf","qdm","im","tqs","qam","uas","lms","rgs","xt","nd","qz","xb","fb","ab","tqm","adm"];
+const BKC={mqs:()=>{if(window.MQ)MQ.back();else $("mqs").classList.remove("on")},zpkt:()=>{const t=Date.now();if(t-ZP.bk<1800){ZP.bk=0;zpkClose()}else{ZP.bk=t;toast("Chiqish uchun Orqaga tugmasini yana bosing")}},jw:()=>jwClose(),qrs:()=>$("qrx").click(),qtk:()=>qtkClose(),nd:()=>ndClose(),qz:()=>qzClose(),xt:()=>xtClose(),xb:()=>xbClose(),fb:()=>fbClose(),im:()=>$("imcl").click(),ab:()=>$("cl").click(),tqm:()=>$("tqm").classList.remove("on"),tqs:()=>$("tqrx").click(),uas:()=>$("uax").click(),lms:()=>$("lmx").click(),rgs:()=>rgClose(),qam:()=>$("qamx").click(),ucf:()=>$("ucfn").click(),
   qdm:()=>{const n=$("qdn");if(n&&n.style.display!=="none")n.click()},
   adm:()=>{if($("abox").classList.contains("full")&&AS&&$("aback").style.visibility==="visible")$("aback").click();else $("adm").classList.remove("on")}};
 let BKH=null;
@@ -5959,6 +5959,32 @@ $("uas").onclick=e=>{
   localStorage.setItem("uadj",JSON.stringify(UA));draw();uaDraw();
 };
 $("mabout").onclick=()=>$("ab").classList.add("on");
+/* Masjid jamoasi (mq.js faqat kerak bo‘lganda yuklanadi). Yashirin kirish: “Ilova haqida” oynasida versiya yozuvini 7 marta bosing */
+let MQLD=0,MQTRY=0;
+function mqLoad(ok,fail){
+  if(window.MQ){try{ok()}catch(x){fail&&fail("Bo‘lim ochilmadi ("+String(x&&x.message||"xato").slice(0,60)+").")}return}
+  if(MQLD)return;
+  MQLD=1;let done=0,el=null;
+  const u="mq.js?v="+APPV+(MQTRY?"&r="+Date.now():"");MQTRY++;
+  const fin=m=>{
+    if(done)return;done=1;MQLD=0;clearTimeout(tm);
+    if(m){try{if(el&&el.parentNode)el.parentNode.removeChild(el)}catch(x){}try{caches.open("namoz-v1").then(c=>c.delete("mq.js?v="+APPV)).catch(()=>{})}catch(x){}if(fail)fail(m);else toast(m);return}
+    try{ok()}catch(x){if(fail)fail("Bo‘lim ochilmadi ("+String(x&&x.message||"xato").slice(0,60)+").");else toast("Bo‘lim ochilmadi")}
+  };
+  const tm=setTimeout(()=>fin("Yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring."),15000);
+  el=document.createElement("script");el.src=u;
+  el.onload=()=>fin(window.MQ?"":"Fayl to‘liq kelmadi. Qayta urinib ko‘ring.");
+  el.onerror=()=>fin("Yuklanmadi. Internetni tekshirib, qayta urinib ko‘ring.");
+  document.head.appendChild(el);
+}
+(function(){
+  const e=document.querySelector("#ab .appv");if(!e)return;
+  let n=0,t=0;
+  e.addEventListener("click",()=>{
+    const now=Date.now();if(now-t>2000)n=0;t=now;n++;
+    if(n>=7){n=0;$("ab").classList.remove("on");mqLoad(()=>MQ.enter())}
+  });
+})();
 /* ===== Fikr bildirish ===== */
 const FBT=[["taklif","Taklif"],["xato","Xato"],["savol","Savol"],["rahmat","Tashakkur"]],FBM=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
 const FBS={t:"taklif",tab:"w",list:null,busy:false,chk:0};
@@ -7319,6 +7345,7 @@ const AI={
  zakot:'<path d="M12 14V9"/><path d="M12 11c0-3 2-5 5.5-5 0 3-2 5-5.5 5z"/><path d="M12 12.5c0-2.200-1.600-3.700-4.200-3.700 0 2.200 1.600 3.700 4.200 3.700z"/><path d="M4 15c0 3 3.600 5.500 8 5.500s8-2.500 8-5.500z"/>',
  qibla:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/>',
  hikmat:'<path d="M5 5h14v10H9l-4 4z"/>',
+ masjid:'<path d="M3 20h18M5 20v-7a7 7 0 0 1 14 0v7M12 6V3M10 20v-4a2 2 0 0 1 4 0v4"/>',
  elon:'<path d="M4 10v4h3l7 4V6L7 10H4z"/><path d="M17 9a4 4 0 0 1 0 6"/>',
  stat:'<path d="M5 20V11M12 20V4M19 20v-6"/>',
  tarix:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/><path d="M3 5v4h4"/>',
@@ -7681,7 +7708,8 @@ const ASEC={
  namoz:{t:"Namoz statistikasi",d:"Daftarda anonim qo‘shilganlarning haftalik natijasi",ns:1,
   html:()=>`<section class="adst"><div class="adrg"><div class="adrh"><b>Anonim namoz statistikasi</b></div><div class="ah" style="margin:6px 0 0">Faqat daftarda “Anonimlik”ni o‘zi yoqqan foydalanuvchilarning haftalik (juma — payshanba) umumiy sonlari. Ism, joylashuv va kunlik belgilar yuborilmaydi.</div></div><div id="nsb"><div class="adrg"><div class="adrn">Yuklanmoqda…</div></div></div></section>`,
   init:()=>nsInit(),save:()=>{}},
- hikmat:{t:"Kun hikmati",d:"Ombor va avtomatik chiqarish",ns:1,html:hkHtml,init:hkInit,save:()=>{}}
+ hikmat:{t:"Kun hikmati",d:"Ombor va avtomatik chiqarish",ns:1,html:hkHtml,init:hkInit,save:()=>{}},
+ masjid:{t:"Masjid jamoasi",d:"Xodimlar kirishi, kod va lavozimlar",ns:1,html:()=>'<div id="mqad"><div style="padding:20px 4px;color:var(--mut)">Yuklanmoqda…</div></div>',init:()=>mqLoad(()=>MQ.adInit(),m=>{const b=$("mqad");if(b)b.innerHTML='<div style="padding:8px 4px;color:var(--mut)">'+m+'</div><button type="button" id="mqar" style="margin-top:8px;padding:12px 18px;border-radius:14px;border:1px solid var(--line);background:none;color:var(--ink);font:600 14px system-ui">Qayta urinish</button>';const r=$("mqar");if(r)r.onclick=()=>aOpen("masjid")}),save:()=>{}}
 };
 let AST=0,AE=null,AEUP=null,AS=null,AD={},AS_SV=null,LKS={},AV={},VS=null,VINIT=null;
 function aHome(){
@@ -7723,6 +7751,7 @@ function aHome(){
   <div class="adg">Tizim</div>
   <div class="adgrid">
    ${tl("nazorat",nzo.length?nzo.length+" ta bo‘lim o‘chirilgan":"Hammasi yoqilgan","",!!nzo.length)}
+   ${tl("masjid","Xodimlar, kod, lavozimlar","")}
    ${tl("tarix","Qaytarish mumkin","")}
    ${tl("xavf",(()=>{try{return localStorage.getItem("apin")?"PIN yoqilgan":"PIN o‘rnatilmagan"}catch(e){return"PIN kod, barmoq izi"}})(),"")}
    <button class="adtl x" type="button" id="out"><span class="adi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h4M14 8l4 4-4 4M18 12H9"/></svg></span><b>Chiqish</b><small>Tizimdan chiqish</small></button>
@@ -8887,7 +8916,7 @@ $("dls").addEventListener("click",e=>{
   const d=DU.d.find(x=>x.id===+b.dataset.di);if(!d)return;
   imOpen({kind:"DUO",ar:d.arab||"",tl:nap(d.oqilishi)||"",uz:nap(d.manosi)||"",ref:nap(d.manba)||nap(d.sarlavha)||""})
 });
-const APPV="7.13";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
+const APPV="7.14";document.querySelectorAll(".appv").forEach(e=>e.textContent=APPV);
 async function chkUpd(){
   try{const r=await fetch(location.pathname.replace(/[^\/]*$/,"")+"index.html?c="+Date.now(),{cache:"no-store"});if(!r.ok)return;
     const m=(await r.text()).match(/^const APPV="([^"]+)"/m);
